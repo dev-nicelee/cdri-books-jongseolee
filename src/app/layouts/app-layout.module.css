@@ -29,9 +29,9 @@
 
 .logo {
   color: var(--color-title);
-  font-size: var(--font-size-subtitle);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.02em;
+  font-size: var(--font-title1-size);
+  font-weight: var(--font-title1-weight);
+  line-height: var(--font-title1-line);
 }
 
 .nav {
@@ -45,8 +45,9 @@
   display: flex;
   align-items: center;
   color: var(--color-title);
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-body1-size);
+  font-weight: var(--font-body1-weight);
+  line-height: var(--font-body1-line);
   border-bottom: 2px solid transparent;
 }
 

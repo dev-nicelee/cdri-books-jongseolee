@@ -7,9 +7,9 @@
 .title {
   margin: 0;
   color: var(--color-title);
-  font-size: var(--font-size-title);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-size: var(--font-title2-size);
+  font-weight: var(--font-title2-weight);
+  line-height: var(--font-title2-line);
   text-align: center;
 }
 
@@ -22,12 +22,13 @@
 .count {
   margin: 0;
   color: var(--color-title);
-  font-size: var(--font-size-body);
+  font-size: var(--font-body-regular-size);
   font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-regular-line);
 }
 
 .countValue {
-  color: var(--color-primary-strong);
+  color: var(--color-title);
 }
 
 .status {

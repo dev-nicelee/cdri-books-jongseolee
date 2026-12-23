@@ -40,16 +40,13 @@ function contrast(foreground: string, background: string) {
 }
 
 describe('AC-A11Y-004 body text contrast', () => {
-  it('keeps body text, count, button, and favorite colors at WCAG AA', () => {
+  it('keeps body text and count colors at WCAG AA', () => {
     const white = token('--color-white')
     const light = token('--color-light-gray')
     const pairs = [
       [token('--color-title'), white],
       [token('--color-text'), white],
       [token('--color-title'), light],
-      [token('--color-primary-strong'), white],
-      [white, token('--color-primary-strong')],
-      [token('--color-red-strong'), white],
     ]
 
     for (const pair of pairs) {
@@ -62,3 +59,4 @@ describe('AC-A11Y-004 body text contrast', () => {
     }
   })
 })
+

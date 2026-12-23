@@ -17,7 +17,7 @@
   border: 0;
   background: transparent;
   color: var(--color-text);
-  font-size: var(--font-size-subtitle);
+  font-size: var(--font-body1-size);
   line-height: 1;
   cursor: pointer;
 }
@@ -33,7 +33,9 @@
   align-items: center;
   gap: var(--space-12);
   color: var(--color-title);
-  font-size: var(--font-size-caption);
+  font-size: var(--font-caption-medium-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-caption-medium-line);
 }
 
 .select,
@@ -47,6 +49,9 @@
   border-radius: var(--radius-4);
   background: var(--color-white);
   color: var(--color-title);
+  font-size: var(--font-caption-medium-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-caption-medium-line);
 }
 
 .srOnly {
