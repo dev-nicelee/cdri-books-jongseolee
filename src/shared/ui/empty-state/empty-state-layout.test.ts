@@ -93,4 +93,25 @@ describe('empty state layout', () => {
     expect(favoritesCss).toContain('left: 910px;')
     expect(favoritesCss).toContain('top: 345px;')
   })
+
+  it('AC-EMPTY-WIDE-001: centers NoData on the content column above 1920px', () => {
+    const searchCss = readFileSync(
+      resolve(
+        import.meta.dirname,
+        '../../../pages/book-search/ui/book-search-page.module.css',
+      ),
+      'utf8',
+    )
+    const favoritesCss = readFileSync(
+      resolve(
+        import.meta.dirname,
+        '../../../pages/favorites/ui/favorites-page.module.css',
+      ),
+      'utf8',
+    )
+    expect(searchCss).toContain('@media (min-width: 1921px)')
+    expect(searchCss).toContain('left: calc(50vw - 80px + 36px);')
+    expect(favoritesCss).toContain('@media (min-width: 1921px)')
+    expect(favoritesCss).toContain('left: calc(50vw - 80px);')
+  })
 })

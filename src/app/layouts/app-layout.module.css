@@ -1,6 +1,9 @@
 .layout {
   position: relative;
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
   background: var(--color-white);
 }
 
@@ -21,7 +24,10 @@
 
 /* Figma Header 1920×80. 로고·메뉴 left는 프레임 대비 % (8.33%→160px, 39.95%→767px, 46.98%→902px). */
 .header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  flex: none;
   height: var(--header-height);
   background: var(--color-white);
 }
@@ -74,14 +80,50 @@
 /* Figma 본문 960px. 찜 화면 wrap은 left 480px로 가운데 정렬과 같다.
    검색 화면 wrap·SearchBox·목록은 Figma 1920 스펙 left 516px. */
 .main {
+  flex: 1;
   width: min(100%, var(--content-max-width));
+  min-height: 0;
   margin: 0 auto;
   padding: var(--space-48) 0;
+  overflow: auto;
 }
 
 @media (max-width: 960px) {
   .main {
     padding: var(--space-48) var(--space-24);
+  }
+}
+
+/* 1920 Figma % 배치는 유지하고, 그보다 좁으면 메뉴 간격을 고정한다. */
+@media (max-width: 1919px) and (min-width: 769px) {
+  .header {
+    display: flex;
+    align-items: center;
+    padding: 0 max(24px, 8.33%);
+  }
+
+  .logo {
+    position: static;
+    transform: none;
+    flex: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .link {
+    position: relative;
+    top: auto;
+  }
+
+  .linkActive::after {
+    top: auto;
+    bottom: -8px;
   }
 }
 
@@ -94,7 +136,8 @@
     gap: var(--space-12);
     height: auto;
     min-height: var(--header-height);
-    padding: var(--space-12) var(--space-16);
+    padding: var(--space-12) var(--space-16) var(--space-16);
+    overflow: hidden;
   }
 
   .logo {
@@ -117,7 +160,7 @@
 
   .linkActive::after {
     top: auto;
-    bottom: -4px;
+    bottom: 2px;
   }
 
   .main {

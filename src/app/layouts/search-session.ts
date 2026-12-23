@@ -56,9 +56,19 @@ export function noteSearchScroll(scrollY: number) {
   lastScrollAt = now
 }
 
+export function readPageScrollY() {
+  const main = document.getElementById('main-content')
+  if (main) {
+    return main.scrollTop
+  }
+
+  return window.scrollY
+}
+
 export function readScrollYToRemember() {
-  if (window.scrollY > 0) {
-    return window.scrollY
+  const scrollY = readPageScrollY()
+  if (scrollY > 0) {
+    return scrollY
   }
 
   if (scrollBeforeJump > 0 && performance.now() - lastScrollAt < 300) {
@@ -77,5 +87,11 @@ export function resetSearchSession() {
 }
 
 export function scrollWindowTo(scrollY: number) {
+  const main = document.getElementById('main-content')
+  if (main) {
+    main.scrollTo(0, scrollY)
+    return
+  }
+
   window.scrollTo(0, scrollY)
 }
