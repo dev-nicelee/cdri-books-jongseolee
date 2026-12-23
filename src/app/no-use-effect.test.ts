@@ -1,0 +1,83 @@
+import { spawnSync } from 'node:child_process'
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
+import { afterEach, describe, expect, it } from 'vitest'
+
+const repoRoot = resolve(import.meta.dirname, '../..')
+const srcRoot = resolve(repoRoot, 'src')
+const productLayers = ['app', 'pages', 'features', 'entities', 'shared']
+const probePath = resolve(
+  srcRoot,
+  'features/search-books/ui/use-effect-lint-probe.tsx',
+)
+
+function collectProductFiles(directory: string): string[] {
+  const files: string[] = []
+
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) {
+      if (entry.name === 'test') {
+        continue
+      }
+      files.push(...collectProductFiles(path))
+      continue
+    }
+
+    if (!/\.(ts|tsx)$/.test(entry.name) || /\.test\.(ts|tsx)$/.test(entry.name)) {
+      continue
+    }
+
+    files.push(path)
+  }
+
+  return files
+}
+
+function lintFile(path: string) {
+  return spawnSync(resolve(repoRoot, 'node_modules/.bin/oxlint'), [path], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  })
+}
+
+afterEach(() => {
+  rmSync(probePath, { force: true })
+})
+
+describe('no useEffect in product code', () => {
+  it('AC-EFF-001: product slices do not contain useEffect', () => {
+    const files = productLayers.flatMap((layer) =>
+      collectProductFiles(join(srcRoot, layer)),
+    )
+
+    expect(files.length).toBeGreaterThan(0)
+
+    const offenders = files.filter((file) =>
+      /\buseEffect\b/.test(readFileSync(file, 'utf8')),
+    )
+
+    expect(offenders.map((file) => relative(repoRoot, file))).toEqual([])
+  })
+
+  it('AC-EFF-002: lint blocks useEffect import in a product slice', () => {
+    writeFileSync(
+      probePath,
+      [
+        "import { useEffect } from 'react'",
+        'export function Probe() {',
+        '  useEffect(() => {}, [])',
+        '  return null',
+        '}',
+        '',
+      ].join('\n'),
+    )
+
+    const result = lintFile(probePath)
+    const output = `${result.stdout}${result.stderr}`
+
+    expect(result.status).not.toBe(0)
+    expect(output).toContain('no-restricted-imports')
+    expect(output).toContain('useEffect')
+  })
+})
