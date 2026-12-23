@@ -41,7 +41,7 @@ describe('favorite toggle', () => {
     renderApp('/?query=용기')
     const heart = await screen.findByRole('button', { name: '미움받을 용기 찜하기' })
     expect(heart.querySelector('svg path')?.getAttribute('d')).toContain(
-      'M16.5 3c-1.74 0-3.41.81-4.5 2.09',
+      'M1 9.5C1 5.91017 3.91015 3 7.5 3',
     )
     await user.click(heart)
     expect(
@@ -52,7 +52,7 @@ describe('favorite toggle', () => {
         .getByRole('button', { name: '미움받을 용기 찜 해제' })
         .querySelector('svg path')
         ?.getAttribute('d'),
-    ).toContain('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5')
+    ).toContain('M7.5 4C4.46244 4 2 6.46245 2 9.5')
 
     await user.click(screen.getByRole('button', { name: '미움받을 용기 찜 해제' }))
     expect(

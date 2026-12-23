@@ -11,11 +11,13 @@ describe('ToggleFavorite heart icon', () => {
 
     const button = screen.getByRole('button', { name: '미움받을 용기 찜하기' })
     const icon = button.querySelector('svg')
+    const path = icon?.querySelector('path')
     expect(button).toHaveAttribute('aria-pressed', 'false')
     expect(icon).not.toBeNull()
-    expect(icon?.querySelector('path')?.getAttribute('d')).toContain(
-      'M16.5 3c-1.74 0-3.41.81-4.5 2.09',
+    expect(path?.getAttribute('d')).toContain(
+      'M1 9.5C1 5.91017 3.91015 3 7.5 3',
     )
+    expect(path?.getAttribute('fill-rule')).toBe('evenodd')
     expect(button).not.toHaveTextContent('♡')
   })
 
@@ -26,10 +28,13 @@ describe('ToggleFavorite heart icon', () => {
 
     const button = screen.getByRole('button', { name: '미움받을 용기 찜 해제' })
     const icon = button.querySelector('svg')
+    const path = icon?.querySelector('path')
     expect(button).toHaveAttribute('aria-pressed', 'true')
-    expect(icon?.querySelector('path')?.getAttribute('d')).toContain(
-      'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5',
+    expect(path?.getAttribute('d')).toContain(
+      'M7.5 4C4.46244 4 2 6.46245 2 9.5',
     )
+    expect(path?.getAttribute('stroke-width')).toBe('2')
+    expect(path?.getAttribute('stroke')).toBe('currentColor')
     expect(button).not.toHaveTextContent('♥')
   })
 
