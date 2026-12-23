@@ -3,6 +3,7 @@ import { formatPrice } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 import type { Book } from '../model/types'
 import { BookCover } from './book-cover'
+import { DetailChevron } from './detail-chevron'
 import styles from './book-detail.module.css'
 
 type BookDetailProps = {
@@ -48,9 +49,7 @@ export function BookDetail({
         onClick={onToggle}
       >
         상세보기
-        <span className={styles.chevron} aria-hidden="true">
-          ⌃
-        </span>
+        <DetailChevron expanded />
       </Button>
       <p className={styles.priceRow}>
         <span className={styles.priceLabel}>원가</span>

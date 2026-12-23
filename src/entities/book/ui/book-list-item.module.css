@@ -96,12 +96,15 @@
   padding: 0;
 }
 
+/* Figma 상세보기 115×48. 글자 left 20 top 16, 화살표는 버튼 안 absolute. */
 .action.detail {
+  position: relative;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0;
+  padding: 16px 0 0 20px;
   color: var(--color-text);
-}
-
-.chevron {
-  color: var(--color-ui-gray);
+  line-height: 16px;
 }
 
 @media (max-width: 768px) {

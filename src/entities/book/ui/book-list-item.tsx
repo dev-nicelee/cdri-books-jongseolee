@@ -4,6 +4,7 @@ import { Button } from '@/shared/ui'
 import type { Book } from '../model/types'
 import { BookCover } from './book-cover'
 import { BookDetail } from './book-detail'
+import { DetailChevron } from './detail-chevron'
 import styles from './book-list-item.module.css'
 
 type BookListItemProps = {
@@ -61,9 +62,7 @@ export function BookListItem({ book, favoriteSlot }: BookListItemProps) {
               onClick={() => setExpanded(true)}
             >
               상세보기
-              <span className={styles.chevron} aria-hidden="true">
-                ⌄
-              </span>
+              <DetailChevron expanded={false} />
             </Button>
           </div>
         </div>

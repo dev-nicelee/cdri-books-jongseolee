@@ -88,18 +88,19 @@
   line-height: var(--font-intro-line);
 }
 
+/* Figma 펼친 상세보기 115×48 right 16 top 26. 글자 left 20 top 13, line 22. */
 .detailToggle {
   position: absolute;
   top: 26px;
   right: 16px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0;
   width: 115px;
   height: 48px;
-  padding: 0;
+  padding: 13px 0 0 20px;
   color: var(--color-text);
-}
-
-.chevron {
-  color: var(--color-ui-gray);
+  line-height: 22px;
 }
 
 .priceRow {
@@ -194,6 +195,10 @@
   .detailToggle,
   .buy {
     align-self: flex-end;
+  }
+
+  .detailToggle {
+    position: relative;
   }
 
   .priceRow {
