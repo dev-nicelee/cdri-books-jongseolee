@@ -46,7 +46,15 @@ export function SearchHistoryDropdown({
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onRemove(item)}
           >
-            ×
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path
+                d="M3.2 3.2 12.8 12.8M12.8 3.2 3.2 12.8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
           </button>
         </li>
       ))}
