@@ -28,14 +28,14 @@ describe('favorites page', () => {
   it('AC-FAV-001: shows the empty favorites message and zero count', () => {
     renderApp('/favorites')
     expect(screen.getByText('찜한 책이 없습니다.')).toBeInTheDocument()
-    expect(screen.getByText('총 0권')).toBeInTheDocument()
+    expect(screen.getByText('총 0건')).toBeInTheDocument()
     expect(document.querySelector('img[alt=""]')).toBeInTheDocument()
   })
 
   it('AC-FAV-002: count matches the favorite list length', () => {
     localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([favorite]))
     renderApp('/favorites')
-    expect(screen.getByText('총 1권')).toBeInTheDocument()
+    expect(screen.getByText('총 1건')).toBeInTheDocument()
     expect(screen.getByText('미움받을 용기')).toBeInTheDocument()
   })
 
@@ -46,6 +46,6 @@ describe('favorites page', () => {
 
     await user.click(screen.getByRole('button', { name: '미움받을 용기 찜 해제' }))
     expect(screen.getByText('찜한 책이 없습니다.')).toBeInTheDocument()
-    expect(screen.getByText('총 0권')).toBeInTheDocument()
+    expect(screen.getByText('총 0건')).toBeInTheDocument()
   })
 })

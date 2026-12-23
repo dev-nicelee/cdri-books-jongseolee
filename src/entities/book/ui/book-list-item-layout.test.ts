@@ -33,6 +33,7 @@ const searchPage = readFileSync(
 describe('book list row layout', () => {
   it('AC-ROW-001: keeps the row 100px tall with title and author on one line 16px apart', () => {
     expect(rowCss).toContain('height: 100px;')
+    expect(rowCss).toMatch(/\.row\s*\{[^}]*border-bottom:\s*1px solid var\(--color-divider\)/)
     expect(rowCss).toMatch(/\.meta\s*\{[^}]*display:\s*flex/)
     expect(rowCss).toMatch(/\.meta\s*\{[^}]*align-items:\s*center/)
     expect(rowCss).toMatch(/\.meta\s*\{[^}]*gap:\s*var\(--space-16\)/)
