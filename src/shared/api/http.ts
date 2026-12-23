@@ -8,12 +8,16 @@ export class HttpError extends Error {
   }
 }
 
-export async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(url, { signal })
+export async function getJson(
+  url: string,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  const response = await fetch(url, signal ? { signal } : undefined)
 
   if (!response.ok) {
     throw new HttpError(response.status, '요청에 실패했어요')
   }
 
-  return (await response.json()) as T
+  const data: unknown = await response.json()
+  return data
 }

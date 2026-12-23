@@ -65,6 +65,23 @@ describe('search states', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  it('AC-BOUND-002: shows the existing error screen when the search response is invalid', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          meta: { total_count: 1 },
+          documents: [{ title: '미움받을 용기' }],
+        }),
+      }),
+    )
+
+    renderApp('/?query=용기')
+    expect(await screen.findByText('검색에 실패했어요')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '다시 시도' })).toBeInTheDocument()
+  })
+
   it('AC-STATE-003: shows a fallback image when the cover fails to load', async () => {
     vi.stubGlobal(
       'fetch',

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/shared/ui'
 import {
   DETAIL_SEARCH_OPTIONS,
+  isDetailSearchField,
   toBookSearchTarget,
   type DetailSearchField,
 } from '../model/target'
@@ -60,6 +61,10 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
       const last = focusable[focusable.length - 1]
       const active = document.activeElement
 
+      if (!first || !last) {
+        return
+      }
+
       if (event.shiftKey && active === first) {
         event.preventDefault()
         last.focus()
@@ -111,9 +116,12 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           <select
             className={styles.select}
             value={field}
-            onChange={(event) =>
-              setField(event.target.value as DetailSearchField)
-            }
+            onChange={(event) => {
+              const nextField = event.target.value
+              if (isDetailSearchField(nextField)) {
+                setField(nextField)
+              }
+            }}
           >
             {DETAIL_SEARCH_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>

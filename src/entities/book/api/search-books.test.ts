@@ -40,7 +40,7 @@ describe('searchBooks', () => {
 
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/books?query=%EC%9A%A9%EA%B8%B0&page=2&size=10&target=person',
-      { signal: undefined },
+      undefined,
     )
     expect(result.books).toHaveLength(1)
     expect(result.books[0]?.salePrice).toBeNull()
@@ -82,6 +82,59 @@ describe('searchBooks', () => {
   it('builds a full-search query without target', () => {
     expect(buildBookSearchQuery({ query: '책' }).toString()).toBe(
       'query=%EC%B1%85&page=1&size=10',
+    )
+  })
+
+  it('AC-BOUND-001: converts a validated Kakao response into books', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          meta: { total_count: 1, pageable_count: 1, is_end: true },
+          documents: [
+            {
+              title: '테스트 책',
+              contents: '소개',
+              url: 'https://example.com/book',
+              isbn: '9788996991342',
+              datetime: '2014-11-17T00:00:00.000+09:00',
+              authors: ['저자'],
+              publisher: '출판사',
+              translators: [],
+              price: 10000,
+              sale_price: 9000,
+              thumbnail: 'https://example.com/cover.jpg',
+              status: '정상판매',
+            },
+          ],
+        }),
+      }),
+    )
+
+    const result = await searchBooks({ query: '책' })
+
+    expect(result.books[0]).toMatchObject({
+      id: '9788996991342',
+      title: '테스트 책',
+      salePrice: 9000,
+    })
+  })
+
+  it('AC-BOUND-002: rejects a Kakao response that is missing required fields', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          meta: { total_count: 1 },
+          documents: [{ title: '테스트 책' }],
+        }),
+      }),
+    )
+
+    await expect(searchBooks({ query: '책' })).rejects.toThrow(
+      '검색 응답을 읽지 못했어요',
     )
   })
 })

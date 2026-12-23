@@ -9,7 +9,11 @@ function token(name: string) {
   if (!match) {
     throw new Error(`missing ${name}`)
   }
-  return match[1]
+  const value = match[1]
+  if (!value) {
+    throw new Error(`missing ${name}`)
+  }
+  return value
 }
 
 function lin(channel: number) {
@@ -20,7 +24,13 @@ function lin(channel: number) {
 function luminance(hex: string) {
   const value = hex.slice(1)
   const rgb = [0, 2, 4].map((index) => Number.parseInt(value.slice(index, index + 2), 16))
-  return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2])
+  const red = rgb[0]
+  const green = rgb[1]
+  const blue = rgb[2]
+  if (red === undefined || green === undefined || blue === undefined) {
+    throw new Error(`invalid color ${hex}`)
+  }
+  return 0.2126 * lin(red) + 0.7152 * lin(green) + 0.0722 * lin(blue)
 }
 
 function contrast(foreground: string, background: string) {
@@ -42,7 +52,12 @@ describe('AC-A11Y-004 body text contrast', () => {
       [token('--color-red-strong'), white],
     ]
 
-    for (const [foreground, background] of pairs) {
+    for (const pair of pairs) {
+      const foreground = pair[0]
+      const background = pair[1]
+      if (!foreground || !background) {
+        throw new Error('contrast pair missing')
+      }
       expect(contrast(foreground, background), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
     }
   })

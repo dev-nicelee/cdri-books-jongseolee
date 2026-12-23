@@ -1,28 +1,13 @@
-export type FavoriteBook = {
-  id: string
-  title: string
-  authors: string[]
-  publisher: string
-  translators: string[]
-  contents: string
-  url: string
-  isbn: string
-  thumbnail: string
-  price: number
-  salePrice: number | null
-  datetime: string
-  status: string
-}
+import type { Book } from './types'
+import { isBook } from './book'
 
 export const FAVORITES_STORAGE_KEY = 'cdri-books.favorites'
 
-export function favoriteId(
-  book: Pick<FavoriteBook, 'id' | 'isbn' | 'url' | 'title'>,
-) {
+export function favoriteId(book: Pick<Book, 'id' | 'isbn' | 'url' | 'title'>) {
   return book.isbn || book.id || book.url || book.title
 }
 
-export function toggleFavorite(favorites: FavoriteBook[], book: FavoriteBook) {
+export function toggleFavorite(favorites: Book[], book: Book) {
   const id = favoriteId(book)
   if (favorites.some((item) => favoriteId(item) === id)) {
     return favorites.filter((item) => favoriteId(item) !== id)
@@ -32,15 +17,15 @@ export function toggleFavorite(favorites: FavoriteBook[], book: FavoriteBook) {
 }
 
 export function isFavorite(
-  favorites: FavoriteBook[],
-  book: Pick<FavoriteBook, 'id' | 'isbn' | 'url' | 'title'>,
+  favorites: Book[],
+  book: Pick<Book, 'id' | 'isbn' | 'url' | 'title'>,
 ) {
   return favorites.some((item) => favoriteId(item) === favoriteId(book))
 }
 
 export function readFavorites(
   storage: Pick<Storage, 'getItem'> = localStorage,
-): FavoriteBook[] {
+): Book[] {
   try {
     const raw = storage.getItem(FAVORITES_STORAGE_KEY)
     if (!raw) {
@@ -52,24 +37,15 @@ export function readFavorites(
       return []
     }
 
-    return parsed.filter(isBookSnapshot)
+    return parsed.filter(isBook)
   } catch {
     return []
   }
 }
 
 export function writeFavorites(
-  favorites: FavoriteBook[],
+  favorites: Book[],
   storage: Pick<Storage, 'setItem'> = localStorage,
 ) {
   storage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites))
-}
-
-function isBookSnapshot(value: unknown): value is FavoriteBook {
-  if (!value || typeof value !== 'object') {
-    return false
-  }
-
-  const book = value as Partial<FavoriteBook>
-  return typeof book.id === 'string' && typeof book.title === 'string'
 }

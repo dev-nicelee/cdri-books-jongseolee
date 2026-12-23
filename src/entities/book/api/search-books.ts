@@ -1,11 +1,8 @@
 import { BOOK_SEARCH_PATH } from '@/shared/config'
 import { getJson } from '@/shared/api'
 import { normalizeBook } from '../lib/normalize-book'
-import type {
-  BookSearchParams,
-  BookSearchResult,
-  KakaoBookSearchResponse,
-} from '../model/types'
+import type { BookSearchParams, BookSearchResult } from '../model/types'
+import { parseKakaoBookSearchResponse } from './parse-kakao-book-search'
 
 const DEFAULT_PAGE = 1
 const DEFAULT_SIZE = 10
@@ -37,9 +34,11 @@ export async function searchBooks(
     return { books: [], totalCount: 0, pageableCount: 0, isEnd: true }
   }
 
-  const data = await getJson<KakaoBookSearchResponse>(
-    `${BOOK_SEARCH_PATH}?${buildBookSearchQuery({ ...params, query })}`,
-    signal,
+  const data = parseKakaoBookSearchResponse(
+    await getJson(
+      `${BOOK_SEARCH_PATH}?${buildBookSearchQuery({ ...params, query })}`,
+      signal,
+    ),
   )
 
   return {
