@@ -54,7 +54,7 @@ describe('book detail accordion layout', () => {
   })
 
   it('AC-ACCUI-004: swaps the collapsed row for the expanded detail', () => {
-    expect(itemTsx).toMatch(/expanded \? \(/)
+    expect(itemTsx).toMatch(/isExpanded \? \(/)
     expect(itemTsx).toContain('<BookDetail')
     expect(detailCss).toContain('background: var(--color-white);')
   })

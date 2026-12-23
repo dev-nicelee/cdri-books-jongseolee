@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import {
   BOOK_SEARCH_PAGE_SIZE,
   BookListItem,
@@ -9,8 +10,14 @@ import { ToggleFavorite } from '@/features/toggle-favorite'
 import { EmptyState } from '@/shared/ui'
 import styles from './favorites-page.module.css'
 
+type BookAccordionOutletContext = {
+  isBookExpanded: (bookId: string) => boolean
+  toggleBookExpanded: (bookId: string) => void
+}
+
 export function FavoritesPage() {
   const favorites = useFavorites()
+  const accordion = useOutletContext<BookAccordionOutletContext>()
   const [visibleCount, setVisibleCount] = useState(BOOK_SEARCH_PAGE_SIZE)
   const visibleFavorites = favorites.favorites.slice(0, visibleCount)
   const hasMore = visibleCount < favorites.favorites.length
@@ -34,6 +41,8 @@ export function FavoritesPage() {
             <BookListItem
               key={book.id}
               book={book}
+              expanded={accordion.isBookExpanded(book.id)}
+              onToggle={() => accordion.toggleBookExpanded(book.id)}
               favoriteSlot={
                 <ToggleFavorite
                   pressed={favorites.isFavorite(book)}

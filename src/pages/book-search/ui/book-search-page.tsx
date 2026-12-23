@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMachine } from '@xstate/react'
 import { useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useOutletContext, useSearchParams } from 'react-router-dom'
 import {
   BOOK_SEARCH_PAGE_SIZE,
   BookListItem,
@@ -31,11 +31,18 @@ import { searchFlowMachine } from '@/features/search-flow'
 import { EmptyState, ErrorState } from '@/shared/ui'
 import styles from './book-search-page.module.css'
 
+type BookAccordionOutletContext = {
+  isBookExpanded: (bookId: string) => boolean
+  toggleBookExpanded: (bookId: string) => void
+  resetSearchExpandedBooks: () => void
+}
+
 export function BookSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [history, setHistory] = useState(() => readSearchHistory())
   const favorites = useFavorites()
   const [flow, send] = useMachine(searchFlowMachine)
+  const accordion = useOutletContext<BookAccordionOutletContext>()
   const condition = readSearchCondition(searchParams)
   const searchQuery = useInfiniteQuery({
     ...bookSearchInfiniteQueryOptions({
@@ -81,6 +88,7 @@ export function BookSearchPage() {
     setHistory(nextHistory)
     writeSearchHistory(nextHistory)
     send({ type: target ? 'DETAIL_SEARCH' : 'FULL_SEARCH' })
+    accordion.resetSearchExpandedBooks()
     setSearchParams(
       toSearchParams(target ? toDetailSearch(query, target) : toFullSearch(query)),
     )
@@ -170,6 +178,8 @@ export function BookSearchPage() {
               <BookListItem
                 key={book.id}
                 book={book}
+                expanded={accordion.isBookExpanded(book.id)}
+                onToggle={() => accordion.toggleBookExpanded(book.id)}
                 favoriteSlot={
                   <ToggleFavorite
                     pressed={favorites.isFavorite(book)}

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { Book } from '../model/types'
 import { BookListItem } from './book-list-item'
 
@@ -85,6 +85,27 @@ describe('book accordion', () => {
     expect(detail).toHaveTextContent('원가')
     expect(detail).not.toHaveTextContent('할인가')
     expect(detail).not.toHaveTextContent('13,410원')
+  })
+
+  it('AC-ACC-KEEP-CTRL: restores a controlled expanded accordion', async () => {
+    const user = userEvent.setup()
+    const onToggle = vi.fn()
+    const { rerender } = render(
+      <BookListItem book={discounted} expanded={false} onToggle={onToggle} />,
+    )
+
+    await user.click(screen.getByRole('button', { name: /상세보기/ }))
+    expect(onToggle).toHaveBeenCalledTimes(1)
+    expect(screen.queryByText('책 소개 문장')).not.toBeInTheDocument()
+
+    rerender(
+      <BookListItem book={discounted} expanded onToggle={onToggle} />,
+    )
+    expect(screen.getByText('책 소개 문장')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /상세보기/ })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
   })
 
   it('AC-ACCUI-004: replaces the collapsed row with the expanded detail', async () => {
