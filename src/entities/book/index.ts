@@ -10,7 +10,15 @@ export {
   writeFavorites,
 } from './model/favorites'
 export { useFavorites } from './model/use-favorites'
-export { bookQueryKeys, bookSearchQueryOptions } from './model/queries'
+export {
+  BOOK_SEARCH_MAX_PAGE,
+  BOOK_SEARCH_PAGE_SIZE,
+  bookQueryKeys,
+  bookSearchInfiniteQueryOptions,
+  bookSearchQueryOptions,
+  getNextBookSearchPage,
+} from './model/queries'
+export type { BookSearchCondition } from './model/queries'
 export { BookListItem } from './ui/book-list-item'
 export type {
   Book,

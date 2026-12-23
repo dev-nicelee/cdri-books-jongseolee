@@ -1,15 +1,16 @@
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMachine } from '@xstate/react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
+  BOOK_SEARCH_PAGE_SIZE,
   BookListItem,
-  bookSearchQueryOptions,
+  bookSearchInfiniteQueryOptions,
   useFavorites,
-  type BookSearchParams,
   type BookSearchTarget,
 } from '@/entities/book'
 import { DetailSearchPopup } from '@/features/detail-search'
+import { LoadMoreSentinel } from '@/features/load-more-books'
 import { ToggleFavorite } from '@/features/toggle-favorite'
 import {
   addSearchHistory,
@@ -36,22 +37,44 @@ export function BookSearchPage() {
   const favorites = useFavorites()
   const [flow, send] = useMachine(searchFlowMachine)
   const condition = readSearchCondition(searchParams)
-  const searchParamsForQuery: BookSearchParams = isDetailSearch(condition)
-    ? {
-        query: condition.query,
-        page: 1,
-        size: 10,
-        target: condition.target,
-      }
-    : {
-        query: condition?.query ?? '',
-        page: 1,
-        size: 10,
-      }
-  const searchQuery = useQuery({
-    ...bookSearchQueryOptions(searchParamsForQuery),
+  const searchQuery = useInfiniteQuery({
+    ...bookSearchInfiniteQueryOptions({
+      query: condition?.query ?? '',
+      ...(condition && isDetailSearch(condition)
+        ? { target: condition.target }
+        : {}),
+    }),
     enabled: Boolean(condition),
   })
+  const books =
+    searchQuery.data?.pages.flatMap((page) =>
+      page.books.slice(0, BOOK_SEARCH_PAGE_SIZE),
+    ) ?? []
+  const totalCount = searchQuery.data?.pages[0]?.totalCount ?? 0
+  const isInitialError = Boolean(condition && searchQuery.isError && !searchQuery.data)
+  const loadingMoreRef = useRef(false)
+  const canLoadMore = Boolean(
+    condition &&
+      searchQuery.hasNextPage &&
+      !searchQuery.isFetchingNextPage &&
+      !searchQuery.isFetchNextPageError,
+  )
+
+  const loadMore = () => {
+    if (
+      loadingMoreRef.current ||
+      !searchQuery.hasNextPage ||
+      searchQuery.isFetchingNextPage ||
+      searchQuery.isFetchNextPageError
+    ) {
+      return
+    }
+
+    loadingMoreRef.current = true
+    void searchQuery.fetchNextPage({ cancelRefetch: false }).finally(() => {
+      loadingMoreRef.current = false
+    })
+  }
 
   const runSearch = (query: string, target?: BookSearchTarget) => {
     const nextHistory = addSearchHistory(history, query)
@@ -113,7 +136,7 @@ export function BookSearchPage() {
           검색 결과를 불러오는 중이에요
         </p>
       ) : null}
-      {condition && searchQuery.isError ? (
+      {isInitialError ? (
         <ErrorState
           message="검색에 실패했어요"
           onRetry={() => {
@@ -122,28 +145,26 @@ export function BookSearchPage() {
         />
       ) : null}
       {(!condition ||
-        (searchQuery.data && searchQuery.data.books.length === 0)) &&
-      !(condition && (searchQuery.isPending || searchQuery.isError)) ? (
+        (searchQuery.data && books.length === 0)) &&
+      !(condition && (searchQuery.isPending || isInitialError)) ? (
         <div className={styles.emptyResults}>
           <p className={styles.count} aria-live="polite">
             도서 검색 결과{' '}
             <span className={styles.countValue}>
-              총 {condition ? (searchQuery.data?.totalCount ?? 0) : 0}건
+              총 {condition ? totalCount : 0}건
             </span>
           </p>
           <EmptyState message="검색된 결과가 없습니다." />
         </div>
       ) : null}
-      {condition && searchQuery.data && searchQuery.data.books.length > 0 ? (
+      {condition && books.length > 0 ? (
         <div className={styles.results}>
           <p className={styles.count} aria-live="polite">
             도서 검색 결과{' '}
-            <span className={styles.countValue}>
-              총 {searchQuery.data.totalCount}건
-            </span>
+            <span className={styles.countValue}>총 {totalCount}건</span>
           </p>
           <div>
-            {searchQuery.data.books.slice(0, 10).map((book) => (
+            {books.map((book) => (
               <BookListItem
                 key={book.id}
                 book={book}
@@ -157,6 +178,24 @@ export function BookSearchPage() {
               />
             ))}
           </div>
+          <LoadMoreSentinel
+            key={books.length}
+            enabled={canLoadMore}
+            onLoadMore={loadMore}
+          />
+          {searchQuery.isFetchingNextPage ? (
+            <p className={styles.status} role="status">
+              검색 결과를 더 불러오는 중이에요
+            </p>
+          ) : null}
+          {searchQuery.isFetchNextPageError ? (
+            <ErrorState
+              message="검색 결과를 더 불러오지 못했어요"
+              onRetry={() => {
+                void searchQuery.fetchNextPage({ cancelRefetch: false })
+              }}
+            />
+          ) : null}
         </div>
       ) : null}
     </section>

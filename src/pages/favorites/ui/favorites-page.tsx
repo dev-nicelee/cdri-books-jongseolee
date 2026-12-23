@@ -1,10 +1,19 @@
-import { BookListItem, useFavorites } from '@/entities/book'
+import { useState } from 'react'
+import {
+  BOOK_SEARCH_PAGE_SIZE,
+  BookListItem,
+  useFavorites,
+} from '@/entities/book'
+import { LoadMoreSentinel } from '@/features/load-more-books'
 import { ToggleFavorite } from '@/features/toggle-favorite'
 import { EmptyState } from '@/shared/ui'
 import styles from './favorites-page.module.css'
 
 export function FavoritesPage() {
   const favorites = useFavorites()
+  const [visibleCount, setVisibleCount] = useState(BOOK_SEARCH_PAGE_SIZE)
+  const visibleFavorites = favorites.favorites.slice(0, visibleCount)
+  const hasMore = visibleCount < favorites.favorites.length
 
   return (
     <section className={styles.page}>
@@ -18,7 +27,7 @@ export function FavoritesPage() {
         </div>
       ) : (
         <div>
-          {favorites.favorites.map((book) => (
+          {visibleFavorites.map((book) => (
             <BookListItem
               key={book.id}
               book={book}
@@ -31,6 +40,13 @@ export function FavoritesPage() {
               }
             />
           ))}
+          <LoadMoreSentinel
+            key={visibleFavorites.length}
+            enabled={hasMore}
+            onLoadMore={() => {
+              setVisibleCount((count) => count + BOOK_SEARCH_PAGE_SIZE)
+            }}
+          />
         </div>
       )}
     </section>
