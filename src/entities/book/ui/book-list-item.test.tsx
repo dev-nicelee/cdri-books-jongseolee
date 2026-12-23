@@ -28,4 +28,15 @@ describe('BookListItem', () => {
     expect(buyLink).toHaveAttribute('target', '_blank')
     expect(buyLink.getAttribute('rel')).toContain('noopener')
   })
+
+  it('AC-ROW-001: renders the title and authors together in the row', () => {
+    render(<BookListItem book={book} />)
+
+    expect(screen.getByRole('heading', { name: '미움받을 용기' })).toBeInTheDocument()
+    expect(screen.getByText('기시미 이치로, 고가 후미타케')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '구매하기' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: '미움받을 용기 상세보기' }),
+    ).toBeInTheDocument()
+  })
 })

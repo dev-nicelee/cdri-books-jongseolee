@@ -1,0 +1,70 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const tokens = readFileSync(
+  resolve(import.meta.dirname, '../../../app/styles/tokens.css'),
+  'utf8',
+)
+const layoutCss = readFileSync(
+  resolve(import.meta.dirname, '../../../app/layouts/app-layout.module.css'),
+  'utf8',
+)
+const rowCss = readFileSync(
+  resolve(import.meta.dirname, './book-list-item.module.css'),
+  'utf8',
+)
+const rowTsx = readFileSync(
+  resolve(import.meta.dirname, './book-list-item.tsx'),
+  'utf8',
+)
+const favoritesPage = readFileSync(
+  resolve(import.meta.dirname, '../../../pages/favorites/ui/favorites-page.tsx'),
+  'utf8',
+)
+const searchPage = readFileSync(
+  resolve(
+    import.meta.dirname,
+    '../../../pages/book-search/ui/book-search-page.tsx',
+  ),
+  'utf8',
+)
+
+describe('book list row layout', () => {
+  it('AC-ROW-001: keeps the row 100px tall with title and author on one line 16px apart', () => {
+    expect(rowCss).toContain('height: 100px;')
+    expect(rowCss).toMatch(/\.meta\s*\{[^}]*display:\s*flex/)
+    expect(rowCss).toMatch(/\.meta\s*\{[^}]*align-items:\s*center/)
+    expect(rowCss).toMatch(/\.meta\s*\{[^}]*gap:\s*var\(--space-16\)/)
+    expect(tokens).toContain('--space-16: 16px;')
+    expect(rowCss).toMatch(/\.title\s*\{[^}]*white-space:\s*nowrap/)
+    expect(rowCss).toMatch(/\.title\s*\{[^}]*text-overflow:\s*ellipsis/)
+    expect(rowCss).not.toMatch(/\.authors\s*\{[^}]*margin:\s*var\(--space-4\)/)
+  })
+
+  it('AC-ROW-002: places the 48×68 cover 48px from the left and the title group at 144px', () => {
+    expect(rowCss).toMatch(/\.row\s*\{[^}]*padding:\s*16px 16px 16px 48px/)
+    expect(rowCss).toMatch(/\.coverWrap\s*\{[^}]*width:\s*48px/)
+    expect(rowCss).toMatch(/\.coverWrap\s*\{[^}]*height:\s*68px/)
+    expect(rowCss).toMatch(/\.coverWrap\s*\{[^}]*margin-right:\s*48px/)
+    expect(rowCss).toMatch(/\.cover,\s*\n\.coverFallback\s*\{[^}]*width:\s*48px/)
+    expect(rowCss).toMatch(/\.cover,\s*\n\.coverFallback\s*\{[^}]*height:\s*68px/)
+  })
+
+  it('AC-ROW-003: sizes buy and detail buttons at 115×48 on search and favorites', () => {
+    expect(rowCss).toMatch(/\.action\s*\{[^}]*width:\s*115px/)
+    expect(rowCss).toMatch(/\.action\s*\{[^}]*height:\s*48px/)
+    expect(rowTsx).toContain('styles.action')
+    expect(rowTsx).toContain('styles.detail')
+    expect(searchPage).toContain('<BookListItem')
+    expect(favoritesPage).toContain('<BookListItem')
+  })
+
+  it('AC-ROW-004: uses a 960px content column and Primary buy button color', () => {
+    expect(tokens).toContain('--content-max-width: 960px;')
+    expect(tokens).toContain('--color-primary: #4880ee;')
+    expect(layoutCss).toContain('width: min(100%, var(--content-max-width));')
+    expect(layoutCss).toMatch(/\.main\s*\{[^}]*padding:\s*var\(--space-48\) 0/)
+    expect(rowTsx).toContain('variant="primary"')
+  })
+})
