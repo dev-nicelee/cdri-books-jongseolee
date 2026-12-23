@@ -28,14 +28,14 @@ describe('exclusive search', () => {
 
     await user.click(screen.getByRole('button', { name: '상세검색' }))
     await user.selectOptions(screen.getByRole('combobox'), 'person')
-    await user.type(screen.getByPlaceholderText('검색어 입력'), '하루키')
+    await user.type(screen.getByLabelText('상세 검색어'), '하루키')
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 
     await waitFor(() => {
       expect(router.state.location.search).toContain('target=person')
     })
 
-    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    const input = screen.getByPlaceholderText('검색어 입력')
     await user.clear(input)
     await user.type(input, '하루키{Enter}')
 

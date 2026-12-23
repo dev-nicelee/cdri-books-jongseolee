@@ -18,12 +18,12 @@ describe('search history', () => {
     )
 
     const first = renderApp('/')
-    await user.click(screen.getByPlaceholderText('검색어를 입력하세요'))
+    await user.click(screen.getByPlaceholderText('검색어 입력'))
     expect(screen.getByRole('button', { name: '노르웨이 숲' })).toBeInTheDocument()
     first.unmount()
 
     renderApp('/')
-    await user.click(screen.getByPlaceholderText('검색어를 입력하세요'))
+    await user.click(screen.getByPlaceholderText('검색어 입력'))
     expect(screen.getByRole('button', { name: '무라카미 하루키' })).toBeInTheDocument()
   })
 
@@ -35,7 +35,7 @@ describe('search history', () => {
     )
 
     renderApp('/')
-    await user.click(screen.getByPlaceholderText('검색어를 입력하세요'))
+    await user.click(screen.getByPlaceholderText('검색어 입력'))
     await user.click(screen.getByRole('button', { name: '노르웨이 숲 검색 기록 삭제' }))
 
     expect(screen.queryByRole('button', { name: '노르웨이 숲' })).not.toBeInTheDocument()
@@ -58,7 +58,7 @@ describe('search history', () => {
     )
 
     const { router } = renderApp('/')
-    await user.click(screen.getByPlaceholderText('검색어를 입력하세요'))
+    await user.click(screen.getByPlaceholderText('검색어 입력'))
     await user.click(screen.getByRole('button', { name: '노르웨이 숲' }))
 
     expect(router.state.location.search).toContain('query=')
