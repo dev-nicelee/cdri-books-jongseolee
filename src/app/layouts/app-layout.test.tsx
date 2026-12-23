@@ -30,6 +30,10 @@ describe('header navigation', () => {
       'aria-current',
       'page',
     )
+    expect(screen.getByRole('link', { name: '도서 검색' })).toHaveAttribute(
+      'href',
+      '/',
+    )
     expect(screen.getByRole('link', { name: '내가 찜한 책' })).not.toHaveAttribute(
       'aria-current',
     )
