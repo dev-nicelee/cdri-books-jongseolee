@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/shared/ui'
 import {
   DETAIL_SEARCH_OPTIONS,
@@ -13,9 +13,68 @@ type DetailSearchPopupProps = {
   onSearch: (query: string, target: BookSearchTarget) => void
 }
 
+function getFocusable(dialog: HTMLElement) {
+  return [
+    ...dialog.querySelectorAll<HTMLElement>(
+      'button, select, input, [href], [tabindex]:not([tabindex="-1"])',
+    ),
+  ].filter((element) => !element.hasAttribute('disabled'))
+}
+
 export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps) {
   const [field, setField] = useState<DetailSearchField>('title')
   const [query, setQuery] = useState('')
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
+
+  useEffect(() => {
+    inputRef.current?.focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const dialog = dialogRef.current
+      if (!dialog) {
+        return
+      }
+
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onCloseRef.current()
+        return
+      }
+
+      if (event.key !== 'Tab') {
+        return
+      }
+
+      const focusable = getFocusable(dialog)
+      if (focusable.length === 0) {
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+
+      if (event.shiftKey && active === first) {
+        event.preventDefault()
+        last.focus()
+        return
+      }
+
+      if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -27,7 +86,17 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
   }
 
   return (
-    <div className={styles.popup} role="dialog" aria-label="상세 검색">
+    <div
+      ref={dialogRef}
+      id="detail-search-dialog"
+      className={styles.popup}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-search-title"
+    >
+      <h2 id="detail-search-title" className={styles.srOnly}>
+        상세 검색
+      </h2>
       <button
         type="button"
         className={styles.close}
@@ -56,6 +125,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         <label className={styles.row}>
           <span className={styles.srOnly}>상세 검색어</span>
           <input
+            ref={inputRef}
             className={styles.input}
             value={query}
             placeholder="검색어 입력"

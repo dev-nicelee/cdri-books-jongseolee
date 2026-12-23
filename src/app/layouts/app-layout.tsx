@@ -4,6 +4,9 @@ import styles from './app-layout.module.css'
 export function AppLayout() {
   return (
     <div className={styles.layout}>
+      <a className={styles.skip} href="#main-content">
+        본문으로 건너뛰기
+      </a>
       <header className={styles.header}>
         <Link to="/" className={styles.logo}>
           CERTICOS BOOKS
@@ -28,7 +31,7 @@ export function AppLayout() {
           </NavLink>
         </nav>
       </header>
-      <main className={styles.main}>
+      <main id="main-content" className={styles.main} tabIndex={-1}>
         <Outlet />
       </main>
     </div>
