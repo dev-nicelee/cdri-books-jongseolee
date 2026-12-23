@@ -1,6 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { BookListItem, bookSearchQueryOptions } from '@/entities/book'
+import {
+  addSearchHistory,
+  readSearchHistory,
+  removeSearchHistory,
+  SearchHistoryDropdown,
+  writeSearchHistory,
+} from '@/features/manage-search-history'
 import {
   readSearchCondition,
   SearchForm,
@@ -10,6 +18,8 @@ import styles from './book-search-page.module.css'
 
 export function BookSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const [history, setHistory] = useState(() => readSearchHistory())
+  const [historyOpen, setHistoryOpen] = useState(false)
   const condition = readSearchCondition(searchParams)
   const searchQuery = useQuery({
     ...bookSearchQueryOptions({
@@ -21,15 +31,36 @@ export function BookSearchPage() {
     enabled: Boolean(condition),
   })
 
+  const runSearch = (query: string) => {
+    const nextHistory = addSearchHistory(history, query)
+    setHistory(nextHistory)
+    writeSearchHistory(nextHistory)
+    setHistoryOpen(false)
+    setSearchParams(toSearchParams({ query }))
+  }
+
   return (
     <section className={styles.page}>
       <h1 className={styles.title}>도서 검색</h1>
       <SearchForm
         key={condition?.query ?? ''}
         initialQuery={condition?.query ?? ''}
-        onSearch={(query) => {
-          setSearchParams(toSearchParams({ query }))
-        }}
+        onSearch={runSearch}
+        onFocus={() => setHistoryOpen(true)}
+        onBlur={() => setHistoryOpen(false)}
+        historySlot={
+          historyOpen ? (
+            <SearchHistoryDropdown
+              items={history}
+              onSelect={runSearch}
+              onRemove={(query) => {
+                const nextHistory = removeSearchHistory(history, query)
+                setHistory(nextHistory)
+                writeSearchHistory(nextHistory)
+              }}
+            />
+          ) : null
+        }
       />
       {condition && searchQuery.data ? (
         <div className={styles.results}>
