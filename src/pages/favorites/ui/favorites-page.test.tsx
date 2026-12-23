@@ -29,6 +29,7 @@ describe('favorites page', () => {
     renderApp('/favorites')
     expect(screen.getByText('찜한 책이 없습니다.')).toBeInTheDocument()
     expect(screen.getByText('총 0권')).toBeInTheDocument()
+    expect(document.querySelector('img[alt=""]')).toBeInTheDocument()
   })
 
   it('AC-FAV-002: count matches the favorite list length', () => {

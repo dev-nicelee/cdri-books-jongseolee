@@ -121,8 +121,18 @@ export function BookSearchPage() {
           }}
         />
       ) : null}
-      {condition && searchQuery.data && searchQuery.data.books.length === 0 ? (
-        <EmptyState message="검색된 결과가 없습니다." />
+      {(!condition ||
+        (searchQuery.data && searchQuery.data.books.length === 0)) &&
+      !(condition && (searchQuery.isPending || searchQuery.isError)) ? (
+        <div className={styles.emptyResults}>
+          <p className={styles.count} aria-live="polite">
+            도서 검색 결과{' '}
+            <span className={styles.countValue}>
+              총 {condition ? (searchQuery.data?.totalCount ?? 0) : 0}건
+            </span>
+          </p>
+          <EmptyState message="검색된 결과가 없습니다." />
+        </div>
       ) : null}
       {condition && searchQuery.data && searchQuery.data.books.length > 0 ? (
         <div className={styles.results}>

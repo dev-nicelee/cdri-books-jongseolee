@@ -23,3 +23,10 @@
 .countValue {
   color: var(--color-title);
 }
+
+/* Figma 찜 빈 화면: count bottom 228, NoData top 345. 페이지 gap 24px을 뺀 값. */
+.empty {
+  display: flex;
+  justify-content: center;
+  margin-top: 93px;
+}

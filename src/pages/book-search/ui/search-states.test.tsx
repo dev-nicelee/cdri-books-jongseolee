@@ -23,6 +23,7 @@ describe('search states', () => {
 
     renderApp('/?query=없는책')
     expect(await screen.findByText('검색된 결과가 없습니다.')).toBeInTheDocument()
+    expect(screen.getByText('총 0건')).toBeInTheDocument()
   })
 
   it('AC-STATE-002: retries the search after a failed request', async () => {
