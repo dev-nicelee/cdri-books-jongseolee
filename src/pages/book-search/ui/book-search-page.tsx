@@ -1,7 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { BookListItem, bookSearchQueryOptions } from '@/entities/book'
+import {
+  BookListItem,
+  bookSearchQueryOptions,
+  type BookSearchTarget,
+} from '@/entities/book'
+import { DetailSearchPopup } from '@/features/detail-search'
 import {
   addSearchHistory,
   readSearchHistory,
@@ -20,6 +25,7 @@ export function BookSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [history, setHistory] = useState(() => readSearchHistory())
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [detailOpen, setDetailOpen] = useState(false)
   const condition = readSearchCondition(searchParams)
   const searchQuery = useQuery({
     ...bookSearchQueryOptions({
@@ -31,12 +37,13 @@ export function BookSearchPage() {
     enabled: Boolean(condition),
   })
 
-  const runSearch = (query: string) => {
+  const runSearch = (query: string, target?: BookSearchTarget) => {
     const nextHistory = addSearchHistory(history, query)
     setHistory(nextHistory)
     writeSearchHistory(nextHistory)
     setHistoryOpen(false)
-    setSearchParams(toSearchParams({ query }))
+    setDetailOpen(false)
+    setSearchParams(toSearchParams({ query, target }))
   }
 
   return (
@@ -48,6 +55,15 @@ export function BookSearchPage() {
         onSearch={runSearch}
         onFocus={() => setHistoryOpen(true)}
         onBlur={() => setHistoryOpen(false)}
+        onDetailSearch={() => setDetailOpen((open) => !open)}
+        detailSlot={
+          detailOpen ? (
+            <DetailSearchPopup
+              onClose={() => setDetailOpen(false)}
+              onSearch={runSearch}
+            />
+          ) : null
+        }
         historySlot={
           historyOpen ? (
             <SearchHistoryDropdown
