@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cdri-books",
-  "account_id": "1d6e00febaef8f9df78488cd544470e0",
+  "account_id": "b3d8237135a5900f70ce43d916250204",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-23",
   "upload_source_maps": true,

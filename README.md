@@ -112,7 +112,7 @@ npm run test
 
 ## Cloudflare 배포
 
-Cloudflare 계정 `fmz.kr`에 Worker `cdri-books`로 올립니다. Vite로 만든 `dist`는 Workers Static Assets로 제공하고, `/api/books`만 Worker가 처리합니다. `/favorites`처럼 React Router 경로를 새로고침해도 `index.html`이 열립니다.
+Cloudflare 계정 `cdri-books`에 Worker `cdri-books`로 올립니다. Vite로 만든 `dist`는 Workers Static Assets로 제공하고, `/api/books`만 Worker가 처리합니다. `/favorites`처럼 React Router 경로를 새로고침해도 `index.html`이 열립니다.
 
 카카오 키는 Worker secret `KAKAO_REST_API_KEY`로만 둡니다. `wrangler.jsonc`의 `vars`나 브라우저 번들에 넣지 않습니다.
 
