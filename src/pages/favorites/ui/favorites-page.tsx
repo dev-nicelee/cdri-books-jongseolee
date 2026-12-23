@@ -13,7 +13,9 @@ export function FavoritesPage() {
         찜한 책 <span className={styles.countValue}>총 {favorites.favorites.length}권</span>
       </p>
       {favorites.favorites.length === 0 ? (
-        <EmptyState message="찜한 책이 없습니다." />
+        <div className={styles.empty}>
+          <EmptyState message="찜한 책이 없습니다." />
+        </div>
       ) : (
         <div>
           {favorites.favorites.map((book) => (

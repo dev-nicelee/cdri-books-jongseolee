@@ -1,15 +1,20 @@
-import type { ReactNode } from 'react'
+import iconBook from './icon-book.svg'
 import styles from './empty-state.module.css'
 
 type EmptyStateProps = {
   message: string
-  illustration?: ReactNode
 }
 
-export function EmptyState({ message, illustration }: EmptyStateProps) {
+export function EmptyState({ message }: EmptyStateProps) {
   return (
     <div className={styles.empty} role="status">
-      {illustration ?? <div className={styles.illustration} aria-hidden="true" />}
+      <img
+        className={styles.illustration}
+        src={iconBook}
+        alt=""
+        width={80}
+        height={80}
+      />
       <p className={styles.message}>{message}</p>
     </div>
   )

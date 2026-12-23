@@ -1,22 +1,25 @@
+/* Figma NoData 160×120. icon_book 80×80 at top, caption at 86.67%. */
 .empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-16);
-  padding: var(--space-48) 0;
+  width: 160px;
+  height: 120px;
 }
 
 .illustration {
+  display: block;
   width: 80px;
   height: 80px;
-  border-radius: 50%;
-  background: var(--color-light-gray);
 }
 
 .message {
-  margin: 0;
+  margin: 24px 0 0;
+  width: 100%;
   color: var(--color-text);
   font-size: var(--font-caption-size);
   font-weight: var(--font-caption-weight);
   line-height: var(--font-caption-line);
+  text-align: center;
+  white-space: nowrap;
 }

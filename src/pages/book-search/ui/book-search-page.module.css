@@ -29,6 +29,18 @@
   gap: var(--space-8);
 }
 
+/* Figma 초기 화면: SearchCountText bottom 339, NoData top 459. */
+.emptyResults {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 120px;
+}
+
+.emptyResults > :last-child {
+  align-self: center;
+}
+
 .count {
   margin: 0;
   color: var(--color-title);
