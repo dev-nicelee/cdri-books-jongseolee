@@ -29,3 +29,9 @@
 .countValue {
   color: var(--color-primary);
 }
+
+.status {
+  margin: 0;
+  color: var(--color-subtitle);
+  text-align: center;
+}

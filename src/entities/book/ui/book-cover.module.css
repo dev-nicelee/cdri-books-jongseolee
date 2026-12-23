@@ -1,0 +1,15 @@
+.coverSm,
+.fallbackSm {
+  width: 48px;
+  height: 68px;
+  object-fit: cover;
+  background: var(--color-light-gray);
+}
+
+.coverLg,
+.fallbackLg {
+  width: 160px;
+  height: 230px;
+  object-fit: cover;
+  background: var(--color-white);
+}

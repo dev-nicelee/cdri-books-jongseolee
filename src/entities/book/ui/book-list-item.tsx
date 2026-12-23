@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { formatPrice } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 import type { Book } from '../model/types'
+import { BookCover } from './book-cover'
 import { BookDetail } from './book-detail'
 import styles from './book-list-item.module.css'
 
@@ -19,15 +20,7 @@ export function BookListItem({ book, favoriteSlot }: BookListItemProps) {
     <article className={styles.item}>
       <div className={styles.row}>
         <div className={styles.coverWrap}>
-          {book.thumbnail ? (
-            <img
-              className={styles.cover}
-              src={book.thumbnail}
-              alt={`${book.title} 표지`}
-            />
-          ) : (
-            <div className={styles.coverFallback} aria-hidden="true" />
-          )}
+          <BookCover src={book.thumbnail} alt={`${book.title} 표지`} size="sm" />
           {favoriteSlot ? (
             <div className={styles.favorite}>{favoriteSlot}</div>
           ) : null}
