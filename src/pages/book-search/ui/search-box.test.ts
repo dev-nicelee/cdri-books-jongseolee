@@ -56,6 +56,19 @@ describe('search box layout', () => {
     expect(searchFormTsx).toContain('height="30"')
   })
 
+  it('AC-ICON-001: draws the 30×30 search icon to the Figma vector inset', () => {
+    expect(searchFormTsx).toContain('viewBox="0 0 30 30"')
+    expect(searchFormTsx).toContain('cx="13.9"')
+    expect(searchFormTsx).toContain('cy="13.9"')
+    expect(searchFormTsx).toContain('r="7.8"')
+    expect(searchFormTsx).toContain('strokeWidth="2.2"')
+    expect(searchFormTsx).toContain('d="M19.4 19.4 23.8 23.8"')
+    expect(searchFormTsx).toContain('strokeLinecap="round"')
+    expect(searchFormCss).toContain('width: 30px;')
+    expect(searchFormCss).toContain('height: 30px;')
+    expect(searchFormCss).toContain('color: var(--color-title);')
+  })
+
   it('AC-SBOX-003: keeps title, result count, and list on the same left edge', () => {
     expect(searchPageCss).toContain('.searchBox')
     expect(searchPageCss).toContain('width: 568px;')
