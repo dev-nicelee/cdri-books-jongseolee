@@ -113,9 +113,15 @@ describe('search box layout', () => {
     expect(searchFormCss).toContain('min-height: 50px;')
   })
 
-  it('AC-DBTN-003: nudges the detail button to Figma top 249 without moving the input', () => {
+  it('AC-DBTN-003: keeps the detail button nudge at Figma top 249', () => {
     expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
     expect(searchFormCss).toContain('min-height: 50px;')
     expect(searchPageCss).toContain('padding-top: 60px;')
+  })
+
+  it('AC-SBOX-005: lifts only the closed input to Figma pixel top 240', () => {
+    expect(searchFormCss).toMatch(/\.field\s*\{[^}]*top:\s*-0\.890625px/)
+    expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
+    expect(searchFormCss).toContain('min-height: 50px;')
   })
 })

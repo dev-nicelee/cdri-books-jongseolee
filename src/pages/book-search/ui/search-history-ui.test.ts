@@ -90,14 +90,24 @@ describe('search history dropdown layout', () => {
       'utf8',
     )
     expect(searchFormCss).toContain('.field:focus-within')
-    expect(searchFormCss).toContain(
-      '.field.pointerFocus:has(:global(#search-history-list)):focus-within',
-    )
+    expect(searchFormCss).toContain('.field.pointerFocus:focus-within')
     expect(searchFormCss).toMatch(
-      /\.field\.pointerFocus:has\(:global\(#search-history-list\)\):focus-within\s*\{[^}]*outline:\s*none/,
+      /\.field\.pointerFocus:focus-within\s*\{[^}]*outline:\s*none/,
     )
     expect(searchFormTsx).toContain('onPointerDown={() => setPointerFocus(true)}')
     expect(searchFormTsx).toContain('setPointerFocus(false)')
+  })
+
+  it('AC-FOCUS-004: hides the closed mouse-focus outline and keeps the keyboard outline rule', () => {
+    expect(searchFormCss).toMatch(
+      /\.field:focus-within\s*\{[^}]*outline:\s*2px solid var\(--color-primary\)/,
+    )
+    expect(searchFormCss).toMatch(
+      /\.field\.pointerFocus:focus-within\s*\{[^}]*outline:\s*none/,
+    )
+    expect(searchFormCss).not.toContain(
+      '.field.pointerFocus:has(:global(#search-history-list)):focus-within',
+    )
   })
 
   it('AC-HISTPOS-002: keeps the open history panel at 480×153 with 24px radius', () => {
