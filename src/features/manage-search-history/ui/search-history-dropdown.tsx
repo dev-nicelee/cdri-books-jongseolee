@@ -4,19 +4,31 @@ type SearchHistoryDropdownProps = {
   items: string[]
   onSelect: (query: string) => void
   onRemove: (query: string) => void
+  onEscape?: () => void
 }
 
 export function SearchHistoryDropdown({
   items,
   onSelect,
   onRemove,
+  onEscape,
 }: SearchHistoryDropdownProps) {
   if (items.length === 0) {
     return null
   }
 
   return (
-    <ul className={styles.list} aria-label="검색 기록">
+    <ul
+      id="search-history-list"
+      className={styles.list}
+      aria-label="검색 기록"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          onEscape?.()
+        }
+      }}
+    >
       {items.map((item) => (
         <li key={item} className={styles.item}>
           <button
