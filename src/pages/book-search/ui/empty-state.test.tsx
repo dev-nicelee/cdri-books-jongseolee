@@ -15,7 +15,7 @@ describe('search empty state', () => {
     renderApp('/')
 
     expect(screen.getByText('도서 검색 결과')).toBeInTheDocument()
-    expect(screen.getByText('총 0건')).toBeInTheDocument()
+    expect(screen.getByText((_, node) => node?.textContent === '총 0건')).toBeInTheDocument()
     expect(screen.getByText('검색된 결과가 없습니다.')).toBeInTheDocument()
     expect(screen.getByRole('status')).toBeInTheDocument()
     expect(document.querySelector('img[alt=""]')).toHaveAttribute(
@@ -40,7 +40,7 @@ describe('search empty state', () => {
     renderApp('/?query=없는책')
 
     expect(await screen.findByText('검색된 결과가 없습니다.')).toBeInTheDocument()
-    expect(screen.getByText('총 0건')).toBeInTheDocument()
+    expect(screen.getByText((_, node) => node?.textContent === '총 0건')).toBeInTheDocument()
     expect(document.querySelector('img[alt=""]')).toBeInTheDocument()
   })
 })

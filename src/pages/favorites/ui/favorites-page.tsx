@@ -19,7 +19,10 @@ export function FavoritesPage() {
     <section className={styles.page}>
       <h1 className={styles.title}>내가 찜한 책</h1>
       <p className={styles.count} aria-live="polite">
-        찜한 책 <span className={styles.countValue}>총 {favorites.favorites.length}건</span>
+        <span>찜한 책</span>{' '}
+        <span className={styles.countValue}>
+          총 <span className={styles.countNumber}>{favorites.favorites.length}</span>건
+        </span>
       </p>
       {favorites.favorites.length === 0 ? (
         <div className={styles.empty}>

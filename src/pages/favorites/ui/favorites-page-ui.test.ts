@@ -29,11 +29,19 @@ describe('favorites page Figma layout', () => {
 
   it('AC-FAVUI-002: shows 찜한 책 총 N건 12px below the title line', () => {
     expect(pageTsx).toContain('찜한 책')
-    expect(pageTsx).toContain('총 {favorites.favorites.length}건')
+    expect(pageTsx).toContain('총 <span className={styles.countNumber}>{favorites.favorites.length}</span>건')
     expect(pageTsx).not.toContain('권')
     expect(pageCss).toMatch(/\.title\s*\{[^}]*margin:\s*0 0 var\(--space-12\)/)
     expect(tokens).toContain('--space-12: 12px;')
     expect(pageCss).toMatch(/\.count\s*\{[^}]*line-height:\s*var\(--font-body-regular-line\)/)
+  })
+
+  it('AC-COUNT-001: separates the favorites label and count by 16px and colors only the number Primary', () => {
+    expect(tokens).toContain('--space-16: 16px;')
+    expect(tokens).toContain('--color-primary: #4880ee;')
+    expect(pageCss).toMatch(/\.count\s*\{[^}]*gap:\s*var\(--space-16\)/)
+    expect(pageCss).toMatch(/\.countNumber\s*\{[^}]*color:\s*var\(--color-primary\)/)
+    expect(pageTsx).toContain('styles.countNumber')
   })
 
   it('AC-FAVUI-003: keeps list rows at left 480 with 100px divider spacing', () => {

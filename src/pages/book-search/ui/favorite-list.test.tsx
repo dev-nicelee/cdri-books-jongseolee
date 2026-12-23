@@ -42,6 +42,6 @@ describe('favorite list sync', () => {
     await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
 
     expect(screen.getByText('미움받을 용기')).toBeInTheDocument()
-    expect(screen.getByText('총 1건')).toBeInTheDocument()
+    expect(screen.getByText((_, node) => node?.textContent === '총 1건')).toBeInTheDocument()
   })
 })
