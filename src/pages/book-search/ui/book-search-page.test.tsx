@@ -25,6 +25,12 @@ afterEach(() => {
 })
 
 describe('book search page', () => {
+  it('AC-SEARCH-007: uses the written placeholder 검색어 입력 on the main search field', () => {
+    renderApp('/')
+    expect(screen.getByPlaceholderText('검색어 입력')).toBeInTheDocument()
+    expect(screen.queryByPlaceholderText('검색어를 입력하세요')).not.toBeInTheDocument()
+  })
+
   it('AC-SEARCH-001: shows at most 10 books after Enter', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({
@@ -40,7 +46,7 @@ describe('book search page', () => {
 
     renderApp('/')
     await user.type(
-      screen.getByPlaceholderText('검색어를 입력하세요'),
+      screen.getByPlaceholderText('검색어 입력'),
       '테스트{Enter}',
     )
 
@@ -73,7 +79,7 @@ describe('book search page', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     renderApp('/')
-    await user.type(screen.getByPlaceholderText('검색어를 입력하세요'), '   {Enter}')
+    await user.type(screen.getByPlaceholderText('검색어 입력'), '   {Enter}')
 
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -84,7 +90,7 @@ describe('book search page', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     renderApp('/')
-    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    const input = screen.getByPlaceholderText('검색어 입력')
     await user.type(input, '책')
     fireEvent.compositionStart(input)
     fireEvent.keyDown(input, { key: 'Enter', isComposing: true })

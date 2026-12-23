@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '@/test/render-app'
@@ -46,7 +46,12 @@ describe('detail search', () => {
     const { router } = renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))
     await user.selectOptions(screen.getByRole('combobox'), 'person')
-    await user.type(screen.getByPlaceholderText('검색어 입력'), '하루키')
+    await user.type(
+      within(screen.getByRole('dialog', { name: '상세 검색' })).getByPlaceholderText(
+        '검색어 입력',
+      ),
+      '하루키',
+    )
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 
     await waitFor(() => {
@@ -72,7 +77,12 @@ describe('detail search', () => {
 
     renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))
-    await user.type(screen.getByPlaceholderText('검색어 입력'), '용기')
+    await user.type(
+      within(screen.getByRole('dialog', { name: '상세 검색' })).getByPlaceholderText(
+        '검색어 입력',
+      ),
+      '용기',
+    )
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 
     await waitFor(() => {
