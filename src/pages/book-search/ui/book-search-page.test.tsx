@@ -37,7 +37,7 @@ describe('book search page', () => {
       ok: true,
       json: async () => ({
         meta: { total_count: 25, pageable_count: 25, is_end: false },
-        documents: Array.from({ length: 12 }, (_, index) =>
+        documents: Array.from({ length: 10 }, (_, index) =>
           createDocument(index + 1),
         ),
       }),

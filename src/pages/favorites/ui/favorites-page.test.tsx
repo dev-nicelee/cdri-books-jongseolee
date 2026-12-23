@@ -31,17 +31,18 @@ describe('favorites page', () => {
     expect(screen.getByText('총 0권')).toBeInTheDocument()
   })
 
-  it('AC-FAV-002: count matches the favorite list length', () => {
+  it('AC-FAV-002: count matches the favorite list length', async () => {
     localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([favorite]))
     renderApp('/favorites')
     expect(screen.getByText('총 1권')).toBeInTheDocument()
-    expect(screen.getByText('미움받을 용기')).toBeInTheDocument()
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
   })
 
   it('AC-FAV-004: removing a favorite updates the list and count', async () => {
     const user = userEvent.setup()
     localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([favorite]))
     renderApp('/favorites')
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: '미움받을 용기 찜 해제' }))
     expect(screen.getByText('찜한 책이 없습니다.')).toBeInTheDocument()

@@ -35,3 +35,7 @@
   color: var(--color-text);
   text-align: center;
 }
+
+.sentinel {
+  height: 1px;
+}

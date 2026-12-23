@@ -1,11 +1,45 @@
+import { useInfiniteQuery } from '@tanstack/react-query'
+import { useRef } from 'react'
 import { BookListItem } from '@/entities/book'
-import { useFavorites } from '@/entities/favorite'
+import {
+  favoritePageQueryKey,
+  getNextFavoritePage,
+  readFavoritePage,
+  useFavorites,
+} from '@/entities/favorite'
 import { ToggleFavorite } from '@/features/toggle-favorite'
+import { useLoadMoreSentinel } from '@/shared/lib'
 import { EmptyState } from '@/shared/ui'
 import styles from './favorites-page.module.css'
 
 export function FavoritesPage() {
   const favorites = useFavorites()
+  const favoriteQuery = useInfiniteQuery({
+    queryKey: favoritePageQueryKey(favorites.favorites),
+    queryFn: ({ pageParam }) =>
+      readFavoritePage(favorites.favorites, pageParam),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, pages) =>
+      getNextFavoritePage(lastPage, pages.length),
+  })
+  const books = favoriteQuery.data?.pages.flatMap((page) => page.books) ?? []
+  const loadingMoreRef = useRef(false)
+  const canLoadMore = Boolean(
+    favoriteQuery.hasNextPage && !favoriteQuery.isFetchingNextPage,
+  )
+  const sentinelRef = useLoadMoreSentinel(() => {
+    if (
+      loadingMoreRef.current ||
+      !favoriteQuery.hasNextPage ||
+      favoriteQuery.isFetchingNextPage
+    ) {
+      return
+    }
+    loadingMoreRef.current = true
+    void favoriteQuery.fetchNextPage().finally(() => {
+      loadingMoreRef.current = false
+    })
+  }, canLoadMore)
 
   return (
     <section className={styles.page}>
@@ -17,7 +51,7 @@ export function FavoritesPage() {
         <EmptyState message="찜한 책이 없습니다." />
       ) : (
         <div>
-          {favorites.favorites.map((book) => (
+          {books.map((book) => (
             <BookListItem
               key={book.id}
               book={book}
@@ -30,6 +64,9 @@ export function FavoritesPage() {
               }
             />
           ))}
+          {favoriteQuery.hasNextPage ? (
+            <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
+          ) : null}
         </div>
       )}
     </section>
