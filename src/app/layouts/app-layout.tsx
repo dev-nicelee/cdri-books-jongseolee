@@ -16,7 +16,9 @@ export function AppLayout() {
             to="/"
             end
             className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.linkActive}` : styles.link
+              isActive
+                ? `${styles.link} ${styles.linkSearch} ${styles.linkActive}`
+                : `${styles.link} ${styles.linkSearch}`
             }
           >
             도서 검색
@@ -24,7 +26,9 @@ export function AppLayout() {
           <NavLink
             to="/favorites"
             className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.linkActive}` : styles.link
+              isActive
+                ? `${styles.link} ${styles.linkFavorites} ${styles.linkActive}`
+                : `${styles.link} ${styles.linkFavorites}`
             }
           >
             내가 찜한 책

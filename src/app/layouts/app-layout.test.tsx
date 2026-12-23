@@ -1,7 +1,18 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { renderApp } from '@/test/render-app'
+
+const headerCss = readFileSync(
+  resolve(import.meta.dirname, './app-layout.module.css'),
+  'utf8',
+)
+const tokens = readFileSync(
+  resolve(import.meta.dirname, '../styles/tokens.css'),
+  'utf8',
+)
 
 describe('header navigation', () => {
   it('AC-A11Y-004: exposes a skip link to the main content', () => {
@@ -33,6 +44,28 @@ describe('header navigation', () => {
       'aria-current',
     )
     favorites.unmount()
+  })
+
+  it('AC-HDR-001: keeps the header 80px tall with a white background and the logo at 8.33%', () => {
+    expect(tokens).toContain('--header-height: 80px;')
+    expect(tokens).toContain('--color-white: #ffffff;')
+    expect(headerCss).toContain('height: var(--header-height);')
+    expect(headerCss).toContain('background: var(--color-white);')
+    expect(headerCss).toContain('left: 8.33%;')
+  })
+
+  it('AC-HDR-002: places 도서 검색 at 39.95% and 내가 찜한 책 at 46.98%', () => {
+    expect(headerCss).toContain('left: 39.95%;')
+    expect(headerCss).toContain('left: 46.98%;')
+  })
+
+  it('AC-HDR-003: draws the current menu underline as wide as the label in Primary', () => {
+    expect(tokens).toContain('--color-primary: #4880ee;')
+    expect(headerCss).toContain('width: max-content;')
+    expect(headerCss).toContain('.linkActive::after')
+    expect(headerCss).toContain('left: 0;')
+    expect(headerCss).toContain('right: 0;')
+    expect(headerCss).toContain('background: var(--color-primary);')
   })
 
   it('AC-UI-003: moves between the two screens from the header and supports back', async () => {
