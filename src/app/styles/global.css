@@ -1,30 +1,34 @@
-:root {
-  color: #1a1a1a;
-  background: #fff;
-  font-family: sans-serif;
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
+  color: var(--color-title);
+  background: var(--color-white);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
 }
 
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
+button,
+input,
+a {
+  font: inherit;
 }
 
-header p {
-  margin: 0;
-  font-weight: 700;
-}
-
-nav {
-  display: flex;
-  gap: 16px;
-}
-
-main {
-  padding: 24px;
+a {
+  color: inherit;
+  text-decoration: none;
 }

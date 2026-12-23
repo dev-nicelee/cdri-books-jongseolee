@@ -1,6 +1,6 @@
 # CDRI Books
 
-카카오 Daum 책 검색 API로 도서를 찾고, 찜한 책을 모아 보는 웹 앱입니다. 이번 커밋은 Vite + React + TypeScript + React Query 초기 설정과 FSD 개발 규칙만 포함합니다. 검색, 찜, 상세 검색 같은 기능 화면은 아직 없습니다.
+카카오 Daum 책 검색 API로 도서를 찾고, 찜한 책을 모아 보는 웹 앱입니다. 지금은 디자인 토큰, 공통 헤더·레이아웃, 두 라우트 뼈대, 공용 Button까지 있습니다. 검색, 목록, 찜 기능은 아직 없습니다.
 
 ## 실행 방법 및 환경 설정
 
@@ -27,6 +27,7 @@ API 키를 브라우저에서 직접 쓸지, 프록시로 숨길지는 아직 �
 npm run typecheck
 npm run lint
 npm run lint:boundaries
+npm run test
 npm run build
 ```
 
@@ -36,14 +37,18 @@ FSD v2.1을 따릅니다. 지금은 `app`, `pages`, `shared`만 있습니다. `f
 
 ```
 src/
-├─ app/                 # 앱 시작, QueryClient, 공통 레이아웃
-│  ├─ providers/        # QueryClientProvider
-│  ├─ layouts/          # 헤더(CERTICOS BOOKS + 내비게이션)
-│  ├─ styles/           # 전역 스타일
+├─ app/                      # 앱 시작, QueryClient, 라우터, 공통 레이아웃
+│  ├─ providers/             # QueryClientProvider
+│  ├─ layouts/               # 헤더(CERTICOS BOOKS + 내비게이션)
+│  ├─ styles/                # 디자인 토큰(CSS 변수), 전역 스타일
+│  ├─ router.tsx             # / 도서 검색, /favorites 내가 찜한 책
 │  ├─ app.tsx
 │  └─ main.tsx
-├─ pages/               # 라우트 화면. 기능 작업에서 슬라이스를 만듦
-└─ shared/              # 도메인과 상관없는 공용 코드. 기능 작업에서 채움
+├─ pages/
+│  ├─ book-search/           # 도서 검색 페이지 뼈대
+│  └─ favorites/             # 내가 찜한 책 페이지 뼈대
+└─ shared/
+   └─ ui/button/             # 공용 Button
 ```
 
 경로 별칭은 `@/*` → `./src/*` 입니다.
@@ -63,10 +68,14 @@ FSD 경계는 Steiger로 검사합니다. `fsd/forbidden-imports`, `fsd/no-publi
 
 - **Vite + React + TypeScript**: 과제 필수 스택이고, SPA에 필요한 설정이 적습니다.
 - **TanStack Query v5**: 검색 결과 같은 서버 상태를 캐시, 로딩, 에러와 함께 다루기 위해 씁니다.
+- **React Router**: `/`와 `/favorites`를 헤더 메뉴와 뒤로가기로 오가게 합니다.
+- **CSS Modules**: 컴포넌트 스타일을 파일 단위로 나누고, 색과 글자는 CSS 변수 토큰만 씁니다.
 - **Steiger**: FSD 아래 방향 의존, 슬라이스 격리, 공개 API를 자동으로 검사합니다.
 
 목록을 이어서 보는 방식과 상태머신 라이브러리는 아직 정하지 않아 넣지 않았습니다.
 
 ## 강조하고 싶은 기능
 
-기능 화면은 이후 작업에서 구현합니다. 지금은 앱이 React Query와 공통 레이아웃으로 뜨는 초기 설정입니다.
+- Style 보드 색을 CSS 변수 토큰으로 옮겼습니다.
+- 공통 헤더에서 현재 메뉴에 밑줄이 보입니다.
+- 공용 Button은 모양만 맡고, 클릭이나 이동은 쓰는 쪽이 정합니다.
