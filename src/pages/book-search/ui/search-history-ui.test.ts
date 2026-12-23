@@ -81,6 +81,25 @@ describe('search history dropdown layout', () => {
     expect(searchPageCss).toContain('min-height: 102.9px;')
   })
 
+  it('AC-FOCUS-001: hides the mouse-open history outline and keeps keyboard focus visible', () => {
+    const searchFormTsx = readFileSync(
+      resolve(
+        import.meta.dirname,
+        '../../../features/search-books/ui/search-form.tsx',
+      ),
+      'utf8',
+    )
+    expect(searchFormCss).toContain('.field:focus-within')
+    expect(searchFormCss).toContain(
+      '.field.pointerFocus:has(:global(#search-history-list)):focus-within',
+    )
+    expect(searchFormCss).toMatch(
+      /\.field\.pointerFocus:has\(:global\(#search-history-list\)\):focus-within\s*\{[^}]*outline:\s*none/,
+    )
+    expect(searchFormTsx).toContain('onPointerDown={() => setPointerFocus(true)}')
+    expect(searchFormTsx).toContain('setPointerFocus(false)')
+  })
+
   it('AC-HISTPOS-002: keeps the open history panel at 480×153 with 24px radius', () => {
     expect(searchFormCss).toContain('width: 480px;')
     expect(searchFormCss).toContain('border-radius: 24px;')

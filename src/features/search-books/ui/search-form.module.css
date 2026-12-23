@@ -50,6 +50,11 @@
   outline-offset: 2px;
 }
 
+/* Figma 검색기록 열린 면에는 파란 테두리가 없음. 마우스로 연 상태만 숨기고 키보드 포커스는 유지. */
+.field.pointerFocus:has(:global(#search-history-list)):focus-within {
+  outline: none;
+}
+
 .input {
   flex: 1;
   min-width: 0;
