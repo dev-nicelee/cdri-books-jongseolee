@@ -70,10 +70,18 @@
   background: var(--color-primary);
 }
 
+/* Figma 본문 960px. 1920px에서 좌우 패딩을 빼야 행 너비가 960px이 된다.
+   찜 화면 wrap은 left 480px로 가운데 정렬과 같다. 검색 초기 화면만 516px. */
 .main {
   width: min(100%, var(--content-max-width));
   margin: 0 auto;
-  padding: var(--space-48) var(--space-24);
+  padding: var(--space-48) 0;
+}
+
+@media (max-width: 960px) {
+  .main {
+    padding: var(--space-48) var(--space-24);
+  }
 }
 
 /* Figma에는 데스크톱만 있어서, 768px 아래는 헤더가 줄바꿈되고 본문 여백을 줄인다. */
