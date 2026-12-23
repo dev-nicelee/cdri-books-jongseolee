@@ -1,7 +1,12 @@
 export type BookSearchTarget = 'title' | 'person' | 'publisher'
 
+export type BookSearchSort = 'accuracy' | 'latest'
+
 export type BookSearchParams = {
   query: string
+  page?: number
+  size?: number
+  sort?: BookSearchSort
   target?: BookSearchTarget
 }
 
@@ -48,5 +53,6 @@ export type Book = {
 export type BookSearchResult = {
   books: Book[]
   totalCount: number
+  pageableCount: number
   isEnd: boolean
 }

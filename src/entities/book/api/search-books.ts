@@ -1,3 +1,5 @@
+import { BOOK_SEARCH_PATH } from '@/shared/config'
+import { getJson } from '@/shared/api'
 import { normalizeBook } from '../lib/normalize-book'
 import type {
   BookSearchParams,
@@ -5,13 +7,18 @@ import type {
   KakaoBookSearchResponse,
 } from '../model/types'
 
-const PAGE_SIZE = 10
+const DEFAULT_PAGE = 1
+const DEFAULT_SIZE = 10
 
 export function buildBookSearchQuery(params: BookSearchParams) {
   const search = new URLSearchParams()
   search.set('query', params.query)
-  search.set('page', '1')
-  search.set('size', String(PAGE_SIZE))
+  search.set('page', String(params.page ?? DEFAULT_PAGE))
+  search.set('size', String(params.size ?? DEFAULT_SIZE))
+
+  if (params.sort) {
+    search.set('sort', params.sort)
+  }
 
   if (params.target) {
     search.set('target', params.target)
@@ -27,22 +34,18 @@ export async function searchBooks(
   const query = params.query.trim()
 
   if (!query) {
-    return { books: [], totalCount: 0, isEnd: true }
+    return { books: [], totalCount: 0, pageableCount: 0, isEnd: true }
   }
 
-  const response = await fetch(`/api/books?${buildBookSearchQuery({ ...params, query })}`, {
+  const data = await getJson<KakaoBookSearchResponse>(
+    `${BOOK_SEARCH_PATH}?${buildBookSearchQuery({ ...params, query })}`,
     signal,
-  })
-
-  if (!response.ok) {
-    throw new Error('도서 검색에 실패했어요')
-  }
-
-  const data = (await response.json()) as KakaoBookSearchResponse
+  )
 
   return {
     books: data.documents.map(normalizeBook),
     totalCount: data.meta.total_count,
+    pageableCount: data.meta.pageable_count,
     isEnd: data.meta.is_end,
   }
 }

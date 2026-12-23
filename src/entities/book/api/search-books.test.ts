@@ -6,7 +6,7 @@ afterEach(() => {
 })
 
 describe('searchBooks', () => {
-  it('AC-BOOK-002: requests the first 10 books from /api/books', async () => {
+  it('AC-API-001: sends query, page, size, and target in the request URL', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -31,14 +31,20 @@ describe('searchBooks', () => {
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    const result = await searchBooks({ query: '  용기  ', target: 'title' })
+    const result = await searchBooks({
+      query: '  용기  ',
+      page: 2,
+      size: 10,
+      target: 'person',
+    })
 
     expect(fetchMock).toHaveBeenCalledWith(
-      '/api/books?query=%EC%9A%A9%EA%B8%B0&page=1&size=10&target=title',
+      '/api/books?query=%EC%9A%A9%EA%B8%B0&page=2&size=10&target=person',
       { signal: undefined },
     )
     expect(result.books).toHaveLength(1)
     expect(result.books[0]?.salePrice).toBeNull()
+    expect(result.books[0]?.thumbnail).toBe('')
     expect(result.totalCount).toBe(1)
   })
 
@@ -49,6 +55,7 @@ describe('searchBooks', () => {
     await expect(searchBooks({ query: '   ' })).resolves.toEqual({
       books: [],
       totalCount: 0,
+      pageableCount: 0,
       isEnd: true,
     })
     expect(fetchMock).not.toHaveBeenCalled()

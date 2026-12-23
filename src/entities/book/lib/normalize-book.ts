@@ -13,6 +13,10 @@ export function normalizeSalePrice(salePrice: number) {
   return salePrice > 0 ? salePrice : null
 }
 
+export function normalizeThumbnail(thumbnail: string) {
+  return thumbnail.trim()
+}
+
 export function normalizeBook(document: KakaoBookDocument): Book {
   const isbn = normalizeIsbn(document.isbn)
 
@@ -25,7 +29,7 @@ export function normalizeBook(document: KakaoBookDocument): Book {
     contents: document.contents,
     url: document.url,
     isbn,
-    thumbnail: document.thumbnail,
+    thumbnail: normalizeThumbnail(document.thumbnail),
     price: document.price,
     salePrice: normalizeSalePrice(document.sale_price),
     datetime: document.datetime,

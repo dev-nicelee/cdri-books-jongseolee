@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeBook, normalizeIsbn, normalizeSalePrice } from './normalize-book'
+import {
+  normalizeBook,
+  normalizeIsbn,
+  normalizeSalePrice,
+  normalizeThumbnail,
+} from './normalize-book'
 import type { KakaoBookDocument } from '../model/types'
 
 const document: KakaoBookDocument = {
@@ -18,19 +23,20 @@ const document: KakaoBookDocument = {
 }
 
 describe('book normalization', () => {
-  it('AC-BOOK-001: prefers ISBN-13 and treats missing sale price as null', () => {
-    expect(normalizeIsbn('8996991341 9788996991342')).toBe('9788996991342')
+  it('AC-API-002: treats sale_price -1 as no discount price', () => {
     expect(normalizeSalePrice(-1)).toBeNull()
     expect(normalizeSalePrice(0)).toBeNull()
     expect(normalizeSalePrice(13410)).toBe(13410)
+    expect(normalizeBook({ ...document, sale_price: -1 }).salePrice).toBeNull()
   })
 
-  it('maps a Kakao document to a Book snapshot', () => {
-    expect(normalizeBook(document)).toMatchObject({
-      id: '9788996991342',
-      title: '미움받을 용기',
-      salePrice: 13410,
-      isbn: '9788996991342',
-    })
+  it('AC-API-003: normalizes a 10-digit and 13-digit isbn into one identifier', () => {
+    expect(normalizeIsbn('8936433598 9788936433598')).toBe('9788936433598')
+    expect(normalizeBook(document).id).toBe('9788996991342')
+  })
+
+  it('keeps an empty thumbnail as an empty string', () => {
+    expect(normalizeThumbnail('')).toBe('')
+    expect(normalizeBook({ ...document, thumbnail: '  ' }).thumbnail).toBe('')
   })
 })
