@@ -46,14 +46,14 @@ export function SearchHistoryDropdown({
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onRemove(item)}
           >
-            {/* Figma close Union 16×16. 원본 벡터 path는 CSS에 없어 16×16을 채우게 그림. */}
+            {/* Figma close Union 16×16. 원본 path는 없어 선 굵기 1.8·round 끝으로 픽셀을 맞춤. */}
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <path
                 d="M1 1 15 15M15 1 1 15"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="square"
+                strokeWidth="1.8"
+                strokeLinecap="round"
               />
             </svg>
           </button>
