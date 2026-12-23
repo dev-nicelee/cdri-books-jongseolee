@@ -12,14 +12,14 @@ cp .env.example .env
 npm run dev
 ```
 
-`.env`에는 카카오 REST API 키를 넣습니다. `.env`는 커밋하지 않습니다.
+`.env`에는 카카오 REST API 키를 넣습니다. `.env`는 커밋하지 않습니다. 키는 `VITE_` 없이 `KAKAO_REST_API_KEY`로 두고, 브라우저 번들에 넣지 않습니다.
 
 ```bash
 # .env.example
-VITE_KAKAO_REST_API_KEY=
+KAKAO_REST_API_KEY=
 ```
 
-API 키를 브라우저에서 직접 쓸지, 프록시로 숨길지는 아직 정하지 않았습니다.
+프론트는 같은 출처의 `/api/books`로만 요청합니다. 개발 서버와 preview 서버가 허용한 파라미터만 카카오로 넘기고, `Authorization: KakaoAK` 헤더는 서버 쪽에서 붙입니다. 이 저장소에서는 배포하지 않습니다.
 
 자주 쓰는 명령:
 
