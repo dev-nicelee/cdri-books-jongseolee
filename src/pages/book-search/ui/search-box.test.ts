@@ -63,4 +63,11 @@ describe('search box layout', () => {
     expect(searchPageCss).not.toMatch(/\.count\s*\{[^}]*margin-left/)
     expect(searchPageCss).not.toMatch(/\.results\s*\{[^}]*margin-left/)
   })
+
+  it('AC-SBOX-004: places the search column at Figma left 516px on a 1920px screen', () => {
+    expect(searchPageCss).toContain('@media (min-width: 1920px)')
+    expect(searchPageCss).toContain('margin-left: 36px;')
+    expect(searchPageCss).toContain('width: 960px;')
+    expect(searchPageCss).toContain('padding-top: 60px;')
+  })
 })

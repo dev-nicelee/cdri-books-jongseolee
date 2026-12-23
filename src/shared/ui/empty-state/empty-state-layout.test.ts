@@ -70,4 +70,25 @@ describe('empty state layout', () => {
     expect(searchPage).toContain("from '@/shared/ui'")
     expect(favoritesPage).toContain("from '@/shared/ui'")
   })
+
+  it('places NoData at Figma 1920 left 910px and screen-specific top', () => {
+    const searchCss = readFileSync(
+      resolve(
+        import.meta.dirname,
+        '../../../pages/book-search/ui/book-search-page.module.css',
+      ),
+      'utf8',
+    )
+    const favoritesCss = readFileSync(
+      resolve(
+        import.meta.dirname,
+        '../../../pages/favorites/ui/favorites-page.module.css',
+      ),
+      'utf8',
+    )
+    expect(searchCss).toContain('left: 910px;')
+    expect(searchCss).toContain('top: 459px;')
+    expect(favoritesCss).toContain('left: 910px;')
+    expect(favoritesCss).toContain('top: 345px;')
+  })
 })

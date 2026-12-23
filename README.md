@@ -51,8 +51,7 @@ src/
 │  ├─ load-more-books/          # 목록 바닥 감지 sentinel
 │  └─ toggle-favorite/          # 찜 하트
 ├─ entities/
-│  ├─ book/                     # 검색 API, Book 정규화, 도서 행·아코디언
-│  └─ favorite/                 # 찜 스냅샷 저장
+│  └─ book/                     # 검색 API, Book 정규화, 도서 행·아코디언, 찜 스냅샷
 └─ shared/
    ├─ api/                      # fetch 래퍼
    ├─ config/                   # /api/books 경로

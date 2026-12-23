@@ -1,4 +1,5 @@
 .layout {
+  position: relative;
   min-height: 100vh;
   background: var(--color-white);
 }
@@ -70,8 +71,8 @@
   background: var(--color-primary);
 }
 
-/* Figma 본문 960px. 1920px에서 좌우 패딩을 빼야 행 너비가 960px이 된다.
-   찜 화면 wrap은 left 480px로 가운데 정렬과 같다. 검색 초기 화면만 516px. */
+/* Figma 본문 960px. 찜 화면 wrap은 left 480px로 가운데 정렬과 같다.
+   검색 화면 wrap·SearchBox·목록은 Figma 1920 스펙 left 516px. */
 .main {
   width: min(100%, var(--content-max-width));
   margin: 0 auto;
