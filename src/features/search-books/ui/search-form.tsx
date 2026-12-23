@@ -100,17 +100,17 @@ export function SearchForm({
           검색어
         </label>
         <span className={styles.icon} aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20">
+          <svg viewBox="0 0 30 30" width="30" height="30">
             <circle
-              cx="11"
-              cy="11"
-              r="6.5"
+              cx="13.5"
+              cy="13.5"
+              r="7"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"
             />
             <path
-              d="M16 16.5 20 20.5"
+              d="M18.8 18.8 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"
@@ -123,7 +123,7 @@ export function SearchForm({
           id="book-search-query"
           className={styles.input}
           value={query}
-          placeholder="검색어를 입력하세요"
+          placeholder="검색어 입력"
           aria-controls={historySlot ? 'search-history-list' : undefined}
           aria-expanded={historySlot ? true : undefined}
           onChange={(event) => setQuery(event.target.value)}
@@ -154,6 +154,7 @@ export function SearchForm({
           id="detail-search-button"
           type="button"
           variant="outline"
+          className={`${styles.detailButton}`}
           aria-expanded={Boolean(detailSlot)}
           aria-controls="detail-search-dialog"
           aria-haspopup="dialog"

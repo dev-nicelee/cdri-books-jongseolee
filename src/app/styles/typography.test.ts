@@ -33,6 +33,8 @@ describe('AC-TYPO-003 header and page title styles', () => {
     expect(searchPageCss).toContain('font-size: var(--font-title2-size);')
     expect(searchPageCss).toContain('font-weight: var(--font-title2-weight);')
     expect(searchPageCss).toContain('line-height: var(--font-title2-line);')
+    expect(searchPageCss).toContain('color: var(--color-heading);')
+    expect(searchPageCss).toContain('text-align: left;')
   })
 
   it('uses Style board Primary for the buy button and Red for a pressed heart', () => {

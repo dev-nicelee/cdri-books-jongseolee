@@ -1,25 +1,32 @@
+/* Figma SearchBox 행: 입력창 480px + 간격 16px + 상세검색 72px = 568px. */
 .form {
   display: flex;
   align-items: center;
-  gap: var(--space-12);
+  gap: 16px;
+  width: 568px;
+  max-width: 100%;
 }
 
 .field {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 1;
-  min-height: 48px;
-  padding: 0 var(--space-16) 0 var(--space-40);
-  border-radius: 999px;
+  gap: 11px;
+  box-sizing: border-box;
+  width: 480px;
+  max-width: calc(100% - 88px);
+  min-height: 50px;
+  padding: 10px 0 10px 10px;
+  border-radius: 100px;
   background: var(--color-light-gray);
 }
 
 .icon {
-  position: absolute;
-  left: var(--space-16);
   display: inline-flex;
-  color: var(--color-subtitle);
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--color-title);
 }
 
 .field:focus-within {
@@ -28,10 +35,12 @@
 }
 
 .input {
+  flex: 1;
+  min-width: 0;
   width: 100%;
   border: 0;
   background: transparent;
-  color: var(--color-title);
+  color: var(--color-black);
   font-size: var(--font-caption-size);
   font-weight: var(--font-caption-weight);
   line-height: var(--font-caption-line);
@@ -47,6 +56,22 @@
 
 .detail {
   position: relative;
+  flex: none;
+}
+
+.detail .detailButton {
+  box-sizing: border-box;
+  width: 72px;
+  min-height: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--color-subtitle);
+  border-radius: var(--radius-8);
+  color: var(--color-subtitle);
+  background: var(--color-white);
+  font-size: var(--font-body2-size);
+  font-weight: var(--font-body2-weight);
+  line-height: var(--font-body2-line);
+  white-space: nowrap;
 }
 
 .srOnly {
@@ -63,11 +88,16 @@
 
 @media (max-width: 768px) {
   .form {
-    flex-direction: column;
-    align-items: stretch;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    width: 100%;
+    max-width: 100%;
   }
 
   .detail {
-    align-self: flex-end;
+    margin-left: auto;
   }
 }

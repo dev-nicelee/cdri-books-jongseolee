@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const tokens = readFileSync(
+  resolve(import.meta.dirname, '../../../app/styles/tokens.css'),
+  'utf8',
+)
+const searchPageCss = readFileSync(
+  resolve(import.meta.dirname, './book-search-page.module.css'),
+  'utf8',
+)
+const searchFormCss = readFileSync(
+  resolve(
+    import.meta.dirname,
+    '../../../features/search-books/ui/search-form.module.css',
+  ),
+  'utf8',
+)
+const searchFormTsx = readFileSync(
+  resolve(
+    import.meta.dirname,
+    '../../../features/search-books/ui/search-form.tsx',
+  ),
+  'utf8',
+)
+
+describe('search box layout', () => {
+  it('AC-SBOX-001: left-aligns the 도서 검색 title with Title2 and #1A1E27', () => {
+    expect(tokens).toContain('--color-heading: #1a1e27;')
+    expect(tokens).toContain('--font-title2-size: 22px;')
+    expect(tokens).toContain('--font-title2-weight: 700;')
+    expect(searchPageCss).toContain('text-align: left;')
+    expect(searchPageCss).toContain('color: var(--color-heading);')
+    expect(searchPageCss).toContain('font-size: var(--font-title2-size);')
+    expect(searchPageCss).toContain('font-weight: var(--font-title2-weight);')
+    expect(searchPageCss).not.toMatch(/\.title\s*\{[^}]*text-align:\s*center/)
+  })
+
+  it('AC-SBOX-002: sizes the input near 480px and the detail button at 72px', () => {
+    expect(tokens).toContain('--color-light-gray: #f2f4f6;')
+    expect(searchFormCss).toContain('width: 568px;')
+    expect(searchFormCss).toContain('width: 480px;')
+    expect(searchFormCss).toContain('background: var(--color-light-gray);')
+    expect(searchFormCss).toContain('border-radius: 100px;')
+    expect(searchFormCss).toContain('padding: 10px 0 10px 10px;')
+    expect(searchFormCss).toContain('gap: 11px;')
+    expect(searchFormCss).toContain('width: 72px;')
+    expect(searchFormCss).toContain('padding: 5px 10px;')
+    expect(searchFormCss).toContain('white-space: nowrap;')
+    expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
+    expect(searchFormTsx).toContain('placeholder="검색어 입력"')
+    expect(searchFormTsx).toContain('width="30"')
+    expect(searchFormTsx).toContain('height="30"')
+  })
+
+  it('AC-SBOX-003: keeps title, result count, and list on the same left edge', () => {
+    expect(searchPageCss).toContain('.searchBox')
+    expect(searchPageCss).toContain('width: 568px;')
+    expect(searchPageCss).toContain('.results')
+    expect(searchPageCss).toContain('.count')
+    expect(searchPageCss).not.toMatch(/\.title\s*\{[^}]*text-align:\s*center/)
+    expect(searchPageCss).not.toMatch(/\.count\s*\{[^}]*margin-left/)
+    expect(searchPageCss).not.toMatch(/\.results\s*\{[^}]*margin-left/)
+  })
+})
