@@ -1,5 +1,6 @@
+/* Figma BookListItem 960×100. 구분선은 행 높이 안에 둔다. */
 .item {
-  border-bottom: 1px solid var(--color-divider);
+  box-sizing: border-box;
 }
 
 /* Figma BookListItem 960×100. 표지 left 48 / 제목 묶음 left 144 / 버튼 right 16·139. */
@@ -10,6 +11,7 @@
   width: 100%;
   height: 100px;
   padding: 16px 16px 16px 48px;
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .coverWrap {

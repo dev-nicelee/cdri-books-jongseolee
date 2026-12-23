@@ -37,7 +37,7 @@ describe('favorites infinite scroll', () => {
     expect(await screen.findByText('찜한 책 1')).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(10)
     expect(screen.queryByText('찜한 책 11')).not.toBeInTheDocument()
-    expect(screen.getByText('총 25권')).toBeInTheDocument()
+    expect(screen.getByText('총 25건')).toBeInTheDocument()
 
     triggerLoadMore()
     expect(await screen.findByText('찜한 책 11')).toBeInTheDocument()
