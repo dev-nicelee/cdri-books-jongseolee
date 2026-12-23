@@ -7,7 +7,9 @@ import {
   bookSearchQueryOptions,
   type BookSearchTarget,
 } from '@/entities/book'
+import { useFavorites } from '@/entities/favorite'
 import { DetailSearchPopup } from '@/features/detail-search'
+import { ToggleFavorite } from '@/features/toggle-favorite'
 import {
   addSearchHistory,
   readSearchHistory,
@@ -28,6 +30,7 @@ import styles from './book-search-page.module.css'
 export function BookSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [history, setHistory] = useState(() => readSearchHistory())
+  const favorites = useFavorites()
   const [flow, send] = useMachine(searchFlowMachine)
   const condition = readSearchCondition(searchParams)
   const searchQuery = useQuery({
@@ -94,7 +97,17 @@ export function BookSearchPage() {
           </p>
           <div>
             {searchQuery.data.books.slice(0, 10).map((book) => (
-              <BookListItem key={book.id} book={book} />
+              <BookListItem
+                key={book.id}
+                book={book}
+                favoriteSlot={
+                  <ToggleFavorite
+                    pressed={favorites.isFavorite(book)}
+                    title={book.title}
+                    onToggle={() => favorites.toggle(book)}
+                  />
+                }
+              />
             ))}
           </div>
         </div>
