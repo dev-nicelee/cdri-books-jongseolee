@@ -17,8 +17,8 @@
 
 .close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 20px;
+  right: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -38,6 +38,11 @@
   width: 312px;
 }
 
+/* Figma 조건 목록이 열리면 검색하기가 y 90–125로 올라가고 목록이 버튼을 덮는다. */
+.formMenuOpen {
+  gap: 6px;
+}
+
 .row {
   display: flex;
   align-items: stretch;
@@ -48,6 +53,7 @@
 
 .filter {
   position: relative;
+  z-index: 2;
   flex: none;
   width: 100px;
   height: 36px;
@@ -60,7 +66,7 @@
   box-sizing: border-box;
   width: 100px;
   height: 36px;
-  padding: 0;
+  padding: 2px 0 0 8px;
   border: 0;
   border-bottom: 1px solid var(--color-divider);
   background: transparent;
