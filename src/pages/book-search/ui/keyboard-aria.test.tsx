@@ -41,7 +41,7 @@ describe('keyboard and aria', () => {
     )
 
     renderApp('/')
-    const input = screen.getByPlaceholderText('검색어 입력')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
     await user.click(input)
     expect(screen.getByRole('list', { name: '검색 기록' })).toBeInTheDocument()
 

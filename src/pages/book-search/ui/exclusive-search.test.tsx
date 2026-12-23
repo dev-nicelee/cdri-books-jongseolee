@@ -36,7 +36,7 @@ describe('exclusive search', () => {
       expect(router.state.location.search).toContain('target=person')
     })
 
-    const input = screen.getByPlaceholderText('검색어 입력')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
     await user.clear(input)
     await user.type(input, '하루키{Enter}')
 

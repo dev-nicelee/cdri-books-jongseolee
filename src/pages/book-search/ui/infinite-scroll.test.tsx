@@ -150,7 +150,7 @@ describe('search infinite scroll', () => {
     expect(await screen.findByText('테스트 책 11')).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(20)
 
-    const input = screen.getByPlaceholderText('검색어 입력')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
     await user.clear(input)
     await user.type(input, '두번째{Enter}')
 
