@@ -48,8 +48,6 @@ src/
 
 경로 별칭은 `@/*` → `./src/*` 입니다.
 
-공식 FSD 스킬은 `.agents/skills/feature-sliced-design`에 있습니다. 스킬과 `AGENTS.md`가 다르면 `AGENTS.md`를 따릅니다.
-
 FSD 경계는 Steiger로 검사합니다. `fsd/forbidden-imports`, `fsd/no-public-api-sidestep`, `fsd/public-api`만 error입니다.
 
 ### 구조 결정

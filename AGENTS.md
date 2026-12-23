@@ -41,8 +41,6 @@
 ## FSD 구조
 
 - 폴더 구조는 FSD v2.1을 따른다. 레이어는 app, pages, features, entities, shared.
-- 공식 FSD 스킬 `feature-sliced-design`(https://github.com/feature-sliced/skills)을 저장소 `.agents/skills/feature-sliced-design`에 넣어 두고, 코드를 어디에 둘지 정할 때 참고한다.
-- 스킬과 이 문서가 충돌하면 이 문서(AGENTS.md)를 따른다. 이 과제의 예외는 아래에 적는다.
 - 아래 방향 의존: 위 레이어는 아래 레이어만 import한다. 아래 레이어가 위 레이어를 import하지 않는다.
 - 슬라이스 격리: 같은 레이어의 슬라이스끼리 서로 import하지 않는다. 같이 써야 하면 pages나 app에서 연결한다.
 - 공개 API: 슬라이스는 `index.ts`로만 내보내고, 다른 코드는 그 슬라이스의 `index.ts`를 통해서만 가져다 쓴다. 내부 파일 직접 import 금지.
