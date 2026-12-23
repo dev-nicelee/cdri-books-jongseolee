@@ -19,6 +19,7 @@
 - PR 제목은 커밋 메시지와 같은 규칙(Conventional Commits + 한국어 제목)을 따르고, 본문에 `Plane: CDRI-<번호>`를 적는다.
 - PR 본문은 `.github/pull_request_template.md`를 따른다. 워크아이템의 Summary, Context, Goal, Task, Approach, Acceptance Criteria를 최대한 반영한다.
 - 타입 검사, 린트, Steiger, 단위 테스트, 빌드는 CI에서 돌린다. PR 본문의 검증에는 E2E 결과와 화면 스크린샷을 넣는다.
+- PR 화면 스크린샷은 저장소 안 이미지 파일로 커밋하고 GitHub 이미지 주소로 본문에 인라인으로 넣는다. cursor.com 에이전트 아티팩트 링크는 쓰지 않는다.
 - 머지 전에 워크아이템의 완료 조건(Acceptance Criteria)을 하나씩 확인하고, 설계를 바꿨다면 그 결정과 이유를 Plane 워크아이템에 남긴다.
 - 워크아이템에 "결정 필요"로 표시된 항목은 종서님이 결정하기 전에 구현하지 않는다.
 
