@@ -1,10 +1,10 @@
 import { useState } from 'react'
+import type { Book } from './types'
 import {
   isFavorite,
   readFavorites,
   toggleFavorite,
   writeFavorites,
-  type FavoriteBook,
 } from './favorites'
 
 export function useFavorites() {
@@ -12,8 +12,8 @@ export function useFavorites() {
 
   return {
     favorites,
-    isFavorite: (book: FavoriteBook) => isFavorite(favorites, book),
-    toggle: (book: FavoriteBook) => {
+    isFavorite: (book: Book) => isFavorite(favorites, book),
+    toggle: (book: Book) => {
       const next = toggleFavorite(favorites, book)
       setFavorites(next)
       writeFavorites(next)

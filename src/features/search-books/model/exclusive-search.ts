@@ -2,16 +2,18 @@ import type { BookSearchTarget } from '@/entities/book'
 import type { SearchCondition } from './search-params'
 
 export function toFullSearch(query: string): SearchCondition {
-  return { query: query.trim() }
+  return { kind: 'full', query: query.trim() }
 }
 
 export function toDetailSearch(
   query: string,
   target: BookSearchTarget,
 ): SearchCondition {
-  return { query: query.trim(), target }
+  return { kind: 'detail', query: query.trim(), target }
 }
 
-export function isDetailSearch(condition: SearchCondition | null) {
-  return Boolean(condition?.target)
+export function isDetailSearch(
+  condition: SearchCondition | null,
+): condition is Extract<SearchCondition, { kind: 'detail' }> {
+  return condition?.kind === 'detail'
 }

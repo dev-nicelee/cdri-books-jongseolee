@@ -1,6 +1,10 @@
-import type { BookSearchTarget } from '@/entities/book'
+import { isBookSearchTarget, type BookSearchTarget } from '@/entities/book'
 
 export type DetailSearchField = 'title' | 'person' | 'publisher'
+
+export function isDetailSearchField(value: string): value is DetailSearchField {
+  return isBookSearchTarget(value)
+}
 
 export const DETAIL_SEARCH_OPTIONS: Array<{
   value: DetailSearchField

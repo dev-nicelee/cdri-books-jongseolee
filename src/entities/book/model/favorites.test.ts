@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { favoriteId, isFavorite, toggleFavorite, type FavoriteBook } from './favorites'
+import type { Book } from './types'
+import {
+  FAVORITES_STORAGE_KEY,
+  favoriteId,
+  isFavorite,
+  readFavorites,
+  toggleFavorite,
+} from './favorites'
 
-const book: FavoriteBook = {
+const book: Book = {
   id: '9788936433598',
   title: '테스트',
   authors: ['저자'],
@@ -26,5 +33,20 @@ describe('favorites', () => {
     expect(twice).toHaveLength(0)
     expect(favoriteId(book)).toBe('9788936433598')
     expect(isFavorite(once, book)).toBe(true)
+  })
+
+  it('AC-BOUND-003: keeps only favorites that contain every book field', () => {
+    const storage = {
+      getItem: (key: string) =>
+        key === FAVORITES_STORAGE_KEY
+          ? JSON.stringify([
+              book,
+              { id: 'partial', title: '제목만 있는 책' },
+              { ...book, id: 'bad-price', price: '10000' },
+            ])
+          : null,
+    }
+
+    expect(readFavorites(storage)).toEqual([book])
   })
 })
