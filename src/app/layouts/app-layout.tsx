@@ -1,20 +1,36 @@
-import type { ReactNode } from 'react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import styles from './app-layout.module.css'
 
-type AppLayoutProps = {
-  children: ReactNode
-}
-
-export function AppLayout({ children }: AppLayoutProps) {
+export function AppLayout() {
   return (
-    <>
-      <header>
-        <p>CERTICOS BOOKS</p>
-        <nav aria-label="주요 메뉴">
-          <span>도서 검색</span>
-          <span>내가 찜한 책</span>
+    <div className={styles.layout}>
+      <header className={styles.header}>
+        <Link to="/" className={styles.logo}>
+          CERTICOS BOOKS
+        </Link>
+        <nav className={styles.nav} aria-label="주요 메뉴">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              isActive ? `${styles.link} ${styles.linkActive}` : styles.link
+            }
+          >
+            도서 검색
+          </NavLink>
+          <NavLink
+            to="/favorites"
+            className={({ isActive }) =>
+              isActive ? `${styles.link} ${styles.linkActive}` : styles.link
+            }
+          >
+            내가 찜한 책
+          </NavLink>
         </nav>
       </header>
-      <main>{children}</main>
-    </>
+      <main className={styles.main}>
+        <Outlet />
+      </main>
+    </div>
   )
 }
