@@ -17,6 +17,8 @@ import {
 import {
   readSearchCondition,
   SearchForm,
+  toDetailSearch,
+  toFullSearch,
   toSearchParams,
 } from '@/features/search-books'
 import styles from './book-search-page.module.css'
@@ -43,7 +45,9 @@ export function BookSearchPage() {
     writeSearchHistory(nextHistory)
     setHistoryOpen(false)
     setDetailOpen(false)
-    setSearchParams(toSearchParams({ query, target }))
+    setSearchParams(
+      toSearchParams(target ? toDetailSearch(query, target) : toFullSearch(query)),
+    )
   }
 
   return (
