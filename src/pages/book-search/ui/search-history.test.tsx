@@ -42,6 +42,25 @@ describe('search history', () => {
     expect(screen.getByRole('button', { name: '무라카미 하루키' })).toBeInTheDocument()
   })
 
+  it('AC-FOCUS-001: marks pointer focus when history is opened with the mouse', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(
+      SEARCH_HISTORY_STORAGE_KEY,
+      JSON.stringify(['노르웨이 숲', '무라카미 하루키']),
+    )
+
+    renderApp('/')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    await user.click(input)
+
+    const field = input.closest('form')
+    expect(field?.className).toMatch(/pointerFocus/)
+    expect(screen.getByRole('list', { name: '검색 기록' })).toBeInTheDocument()
+
+    await user.keyboard('{ArrowDown}')
+    expect(field?.className).not.toMatch(/pointerFocus/)
+  })
+
   it('searches immediately when a history item is clicked', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({

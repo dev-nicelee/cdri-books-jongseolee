@@ -30,6 +30,7 @@ export function SearchForm({
   detailSlot,
 }: SearchFormProps) {
   const [query, setQuery] = useState(initialQuery)
+  const [pointerFocus, setPointerFocus] = useState(false)
   const composingRef = useRef(false)
   const fieldRef = useRef<HTMLFormElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -51,6 +52,8 @@ export function SearchForm({
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    setPointerFocus(false)
+
     if (event.key === 'Enter' && event.nativeEvent.isComposing) {
       event.preventDefault()
       composingRef.current = true
@@ -80,6 +83,7 @@ export function SearchForm({
     if (next instanceof Node && fieldRef.current?.contains(next)) {
       return
     }
+    setPointerFocus(false)
     onBlur?.()
   }
 
@@ -92,9 +96,10 @@ export function SearchForm({
     <div className={styles.form}>
       <form
         ref={fieldRef}
-        className={styles.field}
+        className={`${styles.field}${pointerFocus ? ` ${styles.pointerFocus}` : ''}`}
         onSubmit={handleSubmit}
         onBlur={handleFieldBlur}
+        onPointerDown={() => setPointerFocus(true)}
       >
         <div className={styles.inputRow}>
           <label className={styles.srOnly} htmlFor="book-search-query">
