@@ -65,3 +65,29 @@
   display: flex;
   gap: var(--space-8);
 }
+
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-areas:
+      'cover meta'
+      'price actions';
+  }
+
+  .coverWrap {
+    grid-area: cover;
+  }
+
+  .meta {
+    grid-area: meta;
+  }
+
+  .price {
+    grid-area: price;
+  }
+
+  .actions {
+    grid-area: actions;
+    justify-content: flex-end;
+  }
+}
