@@ -1,12 +1,31 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { createBookSearchProxyMiddleware } from './server/book-search-proxy.ts'
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url))
 
+function bookSearchProxyPlugin(): Plugin {
+  return {
+    name: 'book-search-proxy',
+    configureServer(server) {
+      const env = loadEnv(server.config.mode, rootDir, '')
+      server.middlewares.use(
+        createBookSearchProxyMiddleware(() => env.KAKAO_REST_API_KEY ?? ''),
+      )
+    },
+    configurePreviewServer(server) {
+      const env = loadEnv(server.config.mode, rootDir, '')
+      server.middlewares.use(
+        createBookSearchProxyMiddleware(() => env.KAKAO_REST_API_KEY ?? ''),
+      )
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), bookSearchProxyPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),
