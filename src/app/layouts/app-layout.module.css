@@ -18,16 +18,18 @@
   top: var(--space-8);
 }
 
+/* Figma Header 1920×80. 로고·메뉴 left는 프레임 대비 % (8.33%→160px, 39.95%→767px, 46.98%→902px). */
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: relative;
   height: var(--header-height);
-  padding: 0 var(--space-40);
-  border-bottom: 1px solid var(--color-light-gray);
+  background: var(--color-white);
 }
 
 .logo {
+  position: absolute;
+  left: 8.33%;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--color-title);
   font-size: var(--font-title1-size);
   font-weight: var(--font-title1-weight);
@@ -35,24 +37,37 @@
 }
 
 .nav {
-  display: flex;
-  align-items: stretch;
-  gap: var(--space-32);
   height: 100%;
 }
 
 .link {
-  display: flex;
-  align-items: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
   color: var(--color-title);
   font-size: var(--font-body1-size);
   font-weight: var(--font-body1-weight);
   line-height: var(--font-body1-line);
-  border-bottom: 2px solid transparent;
 }
 
-.linkActive {
-  border-bottom-color: var(--color-primary);
+.linkSearch {
+  left: 39.95%;
+}
+
+.linkFavorites {
+  left: 46.98%;
+}
+
+/* Figma Active Bar: 메뉴 글자와 같은 left/right, 1px Primary. 헤더 top 70%. */
+.linkActive::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--header-height) * 0.7 - (var(--header-height) - var(--font-body1-line)) / 2);
+  height: 1px;
+  background: var(--color-primary);
 }
 
 .main {
@@ -64,16 +79,35 @@
 /* Figma에는 데스크톱만 있어서, 768px 아래는 헤더가 줄바꿈되고 본문 여백을 줄인다. */
 @media (max-width: 768px) {
   .header {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-12);
     height: auto;
     min-height: var(--header-height);
     padding: var(--space-12) var(--space-16);
   }
 
+  .logo {
+    position: static;
+    transform: none;
+  }
+
+  .link {
+    position: relative;
+    transform: none;
+  }
+
   .nav {
+    display: flex;
+    align-items: center;
     gap: var(--space-16);
     height: auto;
+  }
+
+  .linkActive::after {
+    top: auto;
+    bottom: -4px;
   }
 
   .main {
