@@ -2,7 +2,9 @@
    Figma inspect was unavailable, so typography, spacing, and layout sizes are estimates. */
 :root {
   --color-primary: #4880ee;
+  --color-primary-strong: #2f62c4;
   --color-red: #e84118;
+  --color-red-strong: #c43312;
   --color-gray: #dadada;
   --color-light-gray: #f2f4f6;
   --color-white: #ffffff;

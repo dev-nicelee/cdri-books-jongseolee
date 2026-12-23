@@ -27,11 +27,11 @@
 }
 
 .countValue {
-  color: var(--color-primary);
+  color: var(--color-primary-strong);
 }
 
 .status {
   margin: 0;
-  color: var(--color-subtitle);
+  color: var(--color-text);
   text-align: center;
 }

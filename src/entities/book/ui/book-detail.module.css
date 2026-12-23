@@ -38,12 +38,12 @@
 
 .authors {
   margin: var(--space-8) 0 var(--space-16);
-  color: var(--color-subtitle);
+  color: var(--color-title);
 }
 
 .contents {
   margin: 0;
-  color: var(--color-text);
+  color: var(--color-title);
   font-size: var(--font-size-caption);
 }
 
@@ -63,7 +63,7 @@
 
 .original {
   margin: 0;
-  color: var(--color-subtitle);
+  color: var(--color-title);
   text-decoration: line-through;
 }
 
