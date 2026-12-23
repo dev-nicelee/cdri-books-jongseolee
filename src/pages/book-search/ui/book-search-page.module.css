@@ -15,11 +15,12 @@
   }
 }
 
-/* Figma SearchBox 568×102.9. 제목과 입력창 왼쪽 끝을 본문 960px 왼쪽 선에 맞춤. */
+/* Figma SearchBox 568×102.9. 제목 24px + 간격 28.9px + 입력 50px.
+   검색 기록이 열려도 입력 top은 닫힌 상태와 같게 둔다. */
 .searchBox {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 28.9px;
   width: 568px;
   max-width: 100%;
   min-height: 102.9px;

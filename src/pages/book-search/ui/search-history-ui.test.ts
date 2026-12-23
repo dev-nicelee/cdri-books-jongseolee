@@ -60,4 +60,24 @@ describe('search history dropdown layout', () => {
     expect(historyTsx).toContain('width="16"')
     expect(historyTsx).toContain('height="16"')
   })
+
+  it('AC-HISTPOS-001: keeps the title-to-input gap so opening history does not lift the input', () => {
+    const searchPageCss = readFileSync(
+      resolve(import.meta.dirname, './book-search-page.module.css'),
+      'utf8',
+    )
+    expect(searchPageCss).toMatch(/\.searchBox\s*\{[^}]*gap:\s*28\.9px/)
+    expect(searchPageCss).not.toMatch(
+      /\.searchBox\s*\{[^}]*justify-content:\s*space-between/,
+    )
+    expect(searchPageCss).toContain('min-height: 102.9px;')
+  })
+
+  it('AC-HISTPOS-002: keeps the open history panel at 480×153 with 24px radius', () => {
+    expect(searchFormCss).toContain('width: 480px;')
+    expect(searchFormCss).toContain('border-radius: 24px;')
+    expect(historyCss).toContain('padding: 15px 25px 24px 51px;')
+    expect(historyCss).toContain('height: 24px;')
+    expect(historyCss).toContain('margin-top: 16px;')
+  })
 })
