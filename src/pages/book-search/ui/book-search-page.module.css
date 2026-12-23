@@ -63,7 +63,11 @@
   }
 }
 
+/* Figma SearchCountText: 라벨과 수량 사이 16px, 숫자만 Primary. */
 .count {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
   margin: 0;
   color: var(--color-title);
   font-size: var(--font-body-regular-size);
@@ -73,6 +77,10 @@
 
 .countValue {
   color: var(--color-title);
+}
+
+.countNumber {
+  color: var(--color-primary);
 }
 
 .status {

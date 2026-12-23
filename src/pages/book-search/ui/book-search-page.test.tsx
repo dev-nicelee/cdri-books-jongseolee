@@ -64,7 +64,7 @@ describe('book search page', () => {
 
     renderApp('/?query=테스트')
 
-    expect(await screen.findByText('총 241건')).toBeInTheDocument()
+    expect(await screen.findByText((_, node) => node?.textContent === '총 241건')).toBeInTheDocument()
   })
 
   it('AC-SEARCH-003: does not request when Enter is pressed with only spaces', async () => {

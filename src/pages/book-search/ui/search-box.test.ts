@@ -82,6 +82,18 @@ describe('search box layout', () => {
     expect(searchFormCss).toContain('border-radius: var(--radius-8);')
   })
 
+  it('AC-COUNT-001: separates the search label and count by 16px and colors only the number Primary', () => {
+    const searchPageTsx = readFileSync(
+      resolve(import.meta.dirname, './book-search-page.tsx'),
+      'utf8',
+    )
+    expect(tokens).toContain('--space-16: 16px;')
+    expect(tokens).toContain('--color-primary: #4880ee;')
+    expect(searchPageCss).toMatch(/\.count\s*\{[^}]*gap:\s*var\(--space-16\)/)
+    expect(searchPageCss).toMatch(/\.countNumber\s*\{[^}]*color:\s*var\(--color-primary\)/)
+    expect(searchPageTsx).toContain('styles.countNumber')
+  })
+
   it('AC-PH-001: uses the drawn main placeholder and keeps the popup placeholder', () => {
     const popupTsx = readFileSync(
       resolve(

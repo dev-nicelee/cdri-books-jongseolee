@@ -149,9 +149,9 @@ export function BookSearchPage() {
       !(condition && (searchQuery.isPending || isInitialError)) ? (
         <div className={styles.emptyResults}>
           <p className={styles.count} aria-live="polite">
-            도서 검색 결과{' '}
+            <span>도서 검색 결과</span>{' '}
             <span className={styles.countValue}>
-              총 {condition ? totalCount : 0}건
+              총 <span className={styles.countNumber}>{condition ? totalCount : 0}</span>건
             </span>
           </p>
           <EmptyState message="검색된 결과가 없습니다." />
@@ -160,8 +160,10 @@ export function BookSearchPage() {
       {condition && books.length > 0 ? (
         <div className={styles.results}>
           <p className={styles.count} aria-live="polite">
-            도서 검색 결과{' '}
-            <span className={styles.countValue}>총 {totalCount}건</span>
+            <span>도서 검색 결과</span>{' '}
+            <span className={styles.countValue}>
+              총 <span className={styles.countNumber}>{totalCount}</span>건
+            </span>
           </p>
           <div>
             {books.map((book) => (
