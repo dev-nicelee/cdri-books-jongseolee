@@ -46,6 +46,7 @@ describe('search box layout', () => {
     expect(searchFormCss).toContain('padding: 10px 0 10px 10px;')
     expect(searchFormCss).toContain('gap: 11px;')
     expect(searchFormCss).toContain('width: 72px;')
+    expect(searchFormCss).toContain('height: 35px;')
     expect(searchFormCss).toContain('padding: 5px 10px;')
     expect(searchFormCss).toContain('white-space: nowrap;')
     expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
@@ -69,5 +70,21 @@ describe('search box layout', () => {
     expect(searchPageCss).toContain('margin-left: 36px;')
     expect(searchPageCss).toContain('width: 960px;')
     expect(searchPageCss).toContain('padding-top: 60px;')
+  })
+
+  it('AC-DBTN-001: sizes the detail search button at Figma 72×35', () => {
+    expect(searchFormCss).toContain('width: 72px;')
+    expect(searchFormCss).toContain('height: 35px;')
+    expect(searchFormCss).toContain('min-height: 35px;')
+    expect(searchFormCss).toContain('padding: 5px 10px;')
+    expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
+    expect(searchFormCss).toContain('border-radius: var(--radius-8);')
+  })
+
+  it('AC-DBTN-002: centers the 35px detail button in the 50px search row', () => {
+    expect(searchFormCss).toMatch(/\.detail\s*\{[^}]*height:\s*50px/)
+    expect(searchFormCss).toMatch(/\.detail\s*\{[^}]*align-items:\s*center/)
+    expect(searchFormCss).toMatch(/\.form\s*\{[^}]*align-items:\s*flex-start/)
+    expect(searchFormCss).toContain('min-height: 50px;')
   })
 })
