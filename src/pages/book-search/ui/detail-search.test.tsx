@@ -1,0 +1,84 @@
+import { screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { renderApp } from '@/test/render-app'
+
+afterEach(() => {
+  localStorage.clear()
+  vi.unstubAllGlobals()
+})
+
+describe('detail search', () => {
+  it('AC-DSEARCH-001: opens the popup under the detail search button', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    expect(screen.queryByRole('dialog', { name: '상세 검색' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    expect(screen.getByRole('dialog', { name: '상세 검색' })).toBeInTheDocument()
+  })
+
+  it('AC-DSEARCH-002: lets the user choose title, author, or publisher', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+
+    const select = screen.getByRole('combobox')
+    expect(screen.getByRole('option', { name: '제목' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: '저자명' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: '출판사' })).toBeInTheDocument()
+
+    await user.selectOptions(select, 'person')
+    expect(select).toHaveValue('person')
+  })
+
+  it('AC-DSEARCH-003: sends target=person when searching by author', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        meta: { total_count: 0, pageable_count: 0, is_end: true },
+        documents: [],
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { router } = renderApp('/')
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    await user.selectOptions(screen.getByRole('combobox'), 'person')
+    await user.type(screen.getByPlaceholderText('검색어 입력'), '하루키')
+    await user.click(screen.getByRole('button', { name: '검색하기' }))
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalled()
+    })
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('target=person')
+    expect(router.state.location.search).toContain('target=person')
+    expect(router.state.location.search).toContain('query=')
+  })
+
+  it('AC-DSEARCH-004: closes the popup after 검색하기', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          meta: { total_count: 0, pageable_count: 0, is_end: true },
+          documents: [],
+        }),
+      }),
+    )
+
+    renderApp('/')
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+    await user.type(screen.getByPlaceholderText('검색어 입력'), '용기')
+    await user.click(screen.getByRole('button', { name: '검색하기' }))
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('dialog', { name: '상세 검색' }),
+      ).not.toBeInTheDocument()
+    })
+  })
+})

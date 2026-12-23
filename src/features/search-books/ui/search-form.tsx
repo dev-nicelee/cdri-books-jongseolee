@@ -14,7 +14,9 @@ type SearchFormProps = {
   onSearch: (query: string) => void
   onFocus?: () => void
   onBlur?: () => void
+  onDetailSearch?: () => void
   historySlot?: ReactNode
+  detailSlot?: ReactNode
 }
 
 export function SearchForm({
@@ -22,7 +24,9 @@ export function SearchForm({
   onSearch,
   onFocus,
   onBlur,
+  onDetailSearch,
   historySlot,
+  detailSlot,
 }: SearchFormProps) {
   const [query, setQuery] = useState(initialQuery)
   const composingRef = useRef(false)
@@ -51,8 +55,8 @@ export function SearchForm({
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <div className={styles.field}>
+    <div className={styles.form}>
+      <form className={styles.field} onSubmit={handleSubmit}>
         <label className={styles.srOnly} htmlFor="book-search-query">
           검색어
         </label>
@@ -92,10 +96,13 @@ export function SearchForm({
           }}
         />
         {historySlot}
+      </form>
+      <div className={styles.detail}>
+        <Button type="button" variant="outline" onClick={onDetailSearch}>
+          상세검색
+        </Button>
+        {detailSlot}
       </div>
-      <Button type="button" variant="outline">
-        상세검색
-      </Button>
-    </form>
+    </div>
   )
 }
