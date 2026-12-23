@@ -106,20 +106,21 @@ export function SearchForm({
             검색어
           </label>
           <span className={styles.icon} aria-hidden="true">
+            {/* Figma Icon 30×30, Vector inset 16.67%. 원본 path는 없어 픽셀에 맞춤. */}
             <svg viewBox="0 0 30 30" width="30" height="30">
               <circle
-                cx="13.5"
-                cy="13.5"
-                r="7"
+                cx="13.9"
+                cy="13.9"
+                r="7.8"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="2.2"
               />
               <path
-                d="M18.8 18.8 24 24"
+                d="M19.4 19.4 23.8 23.8"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="2.2"
                 strokeLinecap="round"
               />
             </svg>
