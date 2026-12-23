@@ -61,6 +61,14 @@ describe('search history dropdown layout', () => {
     expect(historyTsx).toContain('height="16"')
   })
 
+  it('AC-CLOSE-001: draws the history close X to fill the 16×16 icon box', () => {
+    expect(historyTsx).toContain('viewBox="0 0 16 16"')
+    expect(historyTsx).toContain('M1 1 15 15M15 1 1 15')
+    expect(historyTsx).toContain('strokeWidth="2.2"')
+    expect(historyCss).toContain('width: 24px;')
+    expect(historyCss).toContain('height: 24px;')
+  })
+
   it('AC-HISTPOS-001: keeps the title-to-input gap so opening history does not lift the input', () => {
     const searchPageCss = readFileSync(
       resolve(import.meta.dirname, './book-search-page.module.css'),
