@@ -109,10 +109,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           />
         </svg>
       </button>
-      <form
-        className={menuOpen ? `${styles.form} ${styles.formMenuOpen}` : styles.form}
-        onSubmit={handleSubmit}
-      >
+      <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.row}>
           <div
             className={styles.filter}
