@@ -8,8 +8,8 @@
 
 .coverLg,
 .fallbackLg {
-  width: 160px;
-  height: 230px;
+  width: 210px;
+  height: 280px;
   object-fit: cover;
   background: var(--color-white);
 }

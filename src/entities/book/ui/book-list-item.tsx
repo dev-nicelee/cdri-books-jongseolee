@@ -18,50 +18,56 @@ export function BookListItem({ book, favoriteSlot }: BookListItemProps) {
 
   return (
     <article className={styles.item}>
-      <div className={styles.row}>
-        <div className={styles.coverWrap}>
-          <BookCover src={book.thumbnail} alt={`${book.title} 표지`} size="sm" />
-          {favoriteSlot ? (
-            <div className={styles.favorite}>{favoriteSlot}</div>
-          ) : null}
-        </div>
-        <div className={styles.meta}>
-          <h2 className={styles.title}>{book.title}</h2>
-          <p className={styles.authors}>{book.authors.join(', ')}</p>
-        </div>
-        <p className={styles.price}>{formatPrice(displayPrice)}</p>
-        <div className={styles.actions}>
-          <Button
-            href={book.url}
-            target="_blank"
-            variant="primary"
-            size="lg"
-            className={`${styles.action}`}
-          >
-            구매하기
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="lg"
-            className={`${styles.action} ${styles.detail}`}
-            aria-expanded={expanded}
-            aria-controls={detailId}
-            aria-label={`${book.title} 상세보기`}
-            onClick={() => setExpanded((open) => !open)}
-          >
-            상세보기
-            <span className={styles.chevron} aria-hidden="true">
-              {expanded ? '⌃' : '⌄'}
-            </span>
-          </Button>
-        </div>
-      </div>
       {expanded ? (
         <div id={detailId}>
-          <BookDetail book={book} favoriteSlot={favoriteSlot} />
+          <BookDetail
+            book={book}
+            favoriteSlot={favoriteSlot}
+            detailId={detailId}
+            onToggle={() => setExpanded(false)}
+          />
         </div>
-      ) : null}
+      ) : (
+        <div className={styles.row}>
+          <div className={styles.coverWrap}>
+            <BookCover src={book.thumbnail} alt={`${book.title} 표지`} size="sm" />
+            {favoriteSlot ? (
+              <div className={styles.favorite}>{favoriteSlot}</div>
+            ) : null}
+          </div>
+          <div className={styles.meta}>
+            <h2 className={styles.title}>{book.title}</h2>
+            <p className={styles.authors}>{book.authors.join(', ')}</p>
+          </div>
+          <p className={styles.price}>{formatPrice(displayPrice)}</p>
+          <div className={styles.actions}>
+            <Button
+              href={book.url}
+              target="_blank"
+              variant="primary"
+              size="lg"
+              className={`${styles.action}`}
+            >
+              구매하기
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="lg"
+              className={`${styles.action} ${styles.detail}`}
+              aria-expanded={expanded}
+              aria-controls={detailId}
+              aria-label={`${book.title} 상세보기`}
+              onClick={() => setExpanded(true)}
+            >
+              상세보기
+              <span className={styles.chevron} aria-hidden="true">
+                ⌄
+              </span>
+            </Button>
+          </div>
+        </div>
+      )}
     </article>
   )
 }
