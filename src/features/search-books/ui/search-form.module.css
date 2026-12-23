@@ -22,11 +22,19 @@
   color: var(--color-subtitle);
 }
 
+.field:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .input {
   width: 100%;
   border: 0;
   background: transparent;
   color: var(--color-title);
+}
+
+.input:focus-visible {
   outline: none;
 }
 

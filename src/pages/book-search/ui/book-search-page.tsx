@@ -54,6 +54,13 @@ export function BookSearchPage() {
     )
   }
 
+  const closePopup = () => {
+    send({ type: 'CLOSE_POPUP' })
+    queueMicrotask(() => {
+      document.getElementById('detail-search-button')?.focus()
+    })
+  }
+
   return (
     <section className={styles.page}>
       <h1 className={styles.title}>도서 검색</h1>
@@ -63,15 +70,16 @@ export function BookSearchPage() {
         onSearch={runSearch}
         onFocus={() => send({ type: 'FOCUS' })}
         onBlur={() => send({ type: 'BLUR' })}
-        onDetailSearch={() =>
-          send({ type: flow.matches('popup') ? 'CLOSE_POPUP' : 'OPEN_POPUP' })
-        }
+        onDetailSearch={() => {
+          if (flow.matches('popup')) {
+            closePopup()
+            return
+          }
+          send({ type: 'OPEN_POPUP' })
+        }}
         detailSlot={
           flow.matches('popup') ? (
-            <DetailSearchPopup
-              onClose={() => send({ type: 'CLOSE_POPUP' })}
-              onSearch={runSearch}
-            />
+            <DetailSearchPopup onClose={closePopup} onSearch={runSearch} />
           ) : null
         }
         historySlot={
@@ -79,6 +87,7 @@ export function BookSearchPage() {
             <SearchHistoryDropdown
               items={history}
               onSelect={runSearch}
+              onEscape={() => send({ type: 'BLUR' })}
               onRemove={(query) => {
                 const nextHistory = removeSearchHistory(history, query)
                 setHistory(nextHistory)
@@ -89,7 +98,9 @@ export function BookSearchPage() {
         }
       />
       {condition && searchQuery.isPending ? (
-        <p className={styles.status}>검색 결과를 불러오는 중이에요</p>
+        <p className={styles.status} role="status">
+          검색 결과를 불러오는 중이에요
+        </p>
       ) : null}
       {condition && searchQuery.isError ? (
         <ErrorState
@@ -104,7 +115,7 @@ export function BookSearchPage() {
       ) : null}
       {condition && searchQuery.data && searchQuery.data.books.length > 0 ? (
         <div className={styles.results}>
-          <p className={styles.count}>
+          <p className={styles.count} aria-live="polite">
             도서 검색 결과{' '}
             <span className={styles.countValue}>
               총 {searchQuery.data.totalCount}건

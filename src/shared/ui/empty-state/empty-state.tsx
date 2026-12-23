@@ -8,7 +8,7 @@ type EmptyStateProps = {
 
 export function EmptyState({ message, illustration }: EmptyStateProps) {
   return (
-    <div className={styles.empty}>
+    <div className={styles.empty} role="status">
       {illustration ?? <div className={styles.illustration} aria-hidden="true" />}
       <p className={styles.message}>{message}</p>
     </div>
