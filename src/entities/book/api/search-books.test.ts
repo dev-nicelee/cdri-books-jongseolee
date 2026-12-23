@@ -61,6 +61,24 @@ describe('searchBooks', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it('AC-CACHE-003: passes the abort signal to fetch', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        meta: { total_count: 0, pageable_count: 0, is_end: true },
+        documents: [],
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const controller = new AbortController()
+
+    await searchBooks({ query: '용기' }, controller.signal)
+
+    expect(fetchMock).toHaveBeenCalledWith('/api/books?query=%EC%9A%A9%EA%B8%B0&page=1&size=10', {
+      signal: controller.signal,
+    })
+  })
+
   it('builds a full-search query without target', () => {
     expect(buildBookSearchQuery({ query: '책' }).toString()).toBe(
       'query=%EC%B1%85&page=1&size=10',
