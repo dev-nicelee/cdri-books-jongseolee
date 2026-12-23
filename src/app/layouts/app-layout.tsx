@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useBookAccordionSession } from './book-accordion-session'
 import { SearchScrollRestorer } from './search-scroll-restorer'
 import {
   beginSearchScrollRestore,
@@ -16,6 +17,7 @@ export function AppLayout() {
   const searchHref = onSearch
     ? `${location.pathname}${location.search}`
     : readSearchSessionHref()
+  const accordion = useBookAccordionSession(onSearch, location.search)
 
   return (
     <div className={styles.layout}>
@@ -28,6 +30,7 @@ export function AppLayout() {
           className={styles.logo}
           onClick={() => {
             resetSearchSession()
+            accordion.resetSearchExpandedBooks()
             scrollWindowTo(0)
           }}
         >
@@ -73,7 +76,7 @@ export function AppLayout() {
       </header>
       <main id="main-content" className={styles.main} tabIndex={-1}>
         {onSearch ? <SearchScrollRestorer /> : null}
-        <Outlet />
+        <Outlet context={accordion} />
       </main>
     </div>
   )

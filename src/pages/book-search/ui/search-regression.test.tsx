@@ -14,7 +14,12 @@ function bookDocument(title: string) {
     title,
     contents: `${title} 소개`,
     url: 'https://example.com/book',
-    isbn: title === '이전 책' ? '9788996991301' : '9788996991302',
+    isbn:
+      title === '이전 책'
+        ? '9788996991301'
+        : title === '둘째 책'
+          ? '9788996991303'
+          : '9788996991302',
     datetime: '',
     authors: ['저자'],
     publisher: '출판사',

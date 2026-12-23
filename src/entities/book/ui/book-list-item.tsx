@@ -10,16 +10,31 @@ import styles from './book-list-item.module.css'
 type BookListItemProps = {
   book: Book
   favoriteSlot?: ReactNode
+  expanded?: boolean
+  onToggle?: () => void
 }
 
-export function BookListItem({ book, favoriteSlot }: BookListItemProps) {
-  const [expanded, setExpanded] = useState(false)
+export function BookListItem({
+  book,
+  favoriteSlot,
+  expanded,
+  onToggle,
+}: BookListItemProps) {
+  const [uncontrolledExpanded, setUncontrolledExpanded] = useState(false)
+  const isExpanded = expanded ?? uncontrolledExpanded
   const detailId = useId()
   const displayPrice = book.salePrice ?? book.price
 
+  const setExpanded = (next: boolean) => {
+    if (expanded === undefined) {
+      setUncontrolledExpanded(next)
+    }
+    onToggle?.()
+  }
+
   return (
     <article className={styles.item}>
-      {expanded ? (
+      {isExpanded ? (
         <div id={detailId}>
           <BookDetail
             book={book}
@@ -56,7 +71,7 @@ export function BookListItem({ book, favoriteSlot }: BookListItemProps) {
               variant="secondary"
               size="lg"
               className={`${styles.action} ${styles.detail}`}
-              aria-expanded={expanded}
+              aria-expanded={isExpanded}
               aria-controls={detailId}
               aria-label={`${book.title} 상세보기`}
               onClick={() => setExpanded(true)}
