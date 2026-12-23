@@ -68,6 +68,21 @@ describe('header navigation', () => {
     expect(headerCss).toContain('background: var(--color-primary);')
   })
 
+  it('AC-HDRUI-001: places header menu text and underline on the Figma search baseline', () => {
+    expect(headerCss).toMatch(/\.link\s*\{[^}]*top:\s*32px/)
+    expect(headerCss).toMatch(/\.linkActive::after\s*\{[^}]*top:\s*27px/)
+    expect(headerCss).toMatch(/\.linkActive::after\s*\{[^}]*height:\s*2px/)
+    expect(headerCss).toContain('background: var(--color-primary);')
+  })
+
+  it('AC-HDRUI-002: uses the same header layout on search and favorites', () => {
+    expect(headerCss).toContain('left: 8.33%;')
+    expect(headerCss).toContain('left: 39.95%;')
+    expect(headerCss).toContain('left: 46.98%;')
+    expect(headerCss).toContain('height: var(--header-height);')
+    expect(tokens).toContain('--header-height: 80px;')
+  })
+
   it('AC-UI-003: moves between the two screens from the header and supports back', async () => {
     const user = userEvent.setup()
     const { router } = renderApp('/')
