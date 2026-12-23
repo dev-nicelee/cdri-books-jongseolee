@@ -22,7 +22,7 @@ describe('keyboard and aria', () => {
     const dialog = screen.getByRole('dialog', { name: '상세 검색' })
     expect(dialog).toHaveAttribute('aria-modal', 'true')
     expect(openButton).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByPlaceholderText('검색어 입력')).toHaveFocus()
+    expect(screen.getByLabelText('상세 검색어')).toHaveFocus()
 
     await user.keyboard('{Escape}')
     await waitFor(() => {
@@ -41,7 +41,7 @@ describe('keyboard and aria', () => {
     )
 
     renderApp('/')
-    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    const input = screen.getByPlaceholderText('검색어 입력')
     await user.click(input)
     expect(screen.getByRole('list', { name: '검색 기록' })).toBeInTheDocument()
 

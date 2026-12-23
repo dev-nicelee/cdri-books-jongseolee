@@ -46,7 +46,7 @@ describe('detail search', () => {
     const { router } = renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))
     await user.selectOptions(screen.getByRole('combobox'), 'person')
-    await user.type(screen.getByPlaceholderText('검색어 입력'), '하루키')
+    await user.type(screen.getByLabelText('상세 검색어'), '하루키')
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 
     await waitFor(() => {
@@ -72,7 +72,7 @@ describe('detail search', () => {
 
     renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))
-    await user.type(screen.getByPlaceholderText('검색어 입력'), '용기')
+    await user.type(screen.getByLabelText('상세 검색어'), '용기')
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 
     await waitFor(() => {

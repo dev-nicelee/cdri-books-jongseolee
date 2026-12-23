@@ -4,13 +4,23 @@
   gap: var(--space-24);
 }
 
+/* Figma SearchBox 568×102.9. 제목과 입력창 왼쪽 끝을 본문 960px 왼쪽 선에 맞춤. */
+.searchBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 568px;
+  max-width: 100%;
+  min-height: 102.9px;
+}
+
 .title {
   margin: 0;
-  color: var(--color-title);
+  color: var(--color-heading);
   font-size: var(--font-title2-size);
   font-weight: var(--font-title2-weight);
   line-height: var(--font-title2-line);
-  text-align: center;
+  text-align: left;
 }
 
 .results {
@@ -35,4 +45,12 @@
   margin: 0;
   color: var(--color-text);
   text-align: center;
+}
+
+@media (max-width: 768px) {
+  .searchBox {
+    width: 100%;
+    min-height: 0;
+    gap: var(--space-16);
+  }
 }
