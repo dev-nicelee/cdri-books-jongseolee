@@ -21,8 +21,8 @@ export function BookCover({ src, alt, size }: BookCoverProps) {
     )
   }
 
-  const width = size === 'lg' ? 160 : 48
-  const height = size === 'lg' ? 230 : 68
+  const width = size === 'lg' ? 210 : 48
+  const height = size === 'lg' ? 280 : 68
 
   return (
     <img

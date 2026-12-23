@@ -28,10 +28,16 @@ describe('book accordion', () => {
     const toggle = screen.getByRole('button', { name: /상세보기/ })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await user.click(toggle)
-    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: /상세보기/ })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
     expect(screen.getByText('책 소개 문장')).toBeInTheDocument()
-    await user.click(toggle)
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await user.click(screen.getByRole('button', { name: /상세보기/ }))
+    expect(screen.getByRole('button', { name: /상세보기/ })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
     expect(screen.queryByText('책 소개 문장')).not.toBeInTheDocument()
   })
 
@@ -51,10 +57,53 @@ describe('book accordion', () => {
 
     await user.click(screen.getByRole('button', { name: /상세보기/ }))
     const detail = screen.getByTestId('book-detail')
-    const original = [...detail.querySelectorAll('p')].find(
+    const original = [...detail.querySelectorAll('span')].find(
       (node) => node.textContent === '14,900원',
     )
     expect(original?.className).toMatch(/original/)
     expect(detail).toHaveTextContent('13,410원')
+  })
+
+  it('AC-ACCUI-001: shows 원가 and 할인가 labels beside each amount', async () => {
+    const user = userEvent.setup()
+    render(<BookListItem book={discounted} />)
+
+    await user.click(screen.getByRole('button', { name: /상세보기/ }))
+    const detail = screen.getByTestId('book-detail')
+    expect(detail).toHaveTextContent('원가')
+    expect(detail).toHaveTextContent('할인가')
+    expect(detail).toHaveTextContent('14,900원')
+    expect(detail).toHaveTextContent('13,410원')
+  })
+
+  it('AC-ACCUI-002: hides the 할인가 label and amount when there is no sale price', async () => {
+    const user = userEvent.setup()
+    render(<BookListItem book={{ ...discounted, salePrice: null }} />)
+
+    await user.click(screen.getByRole('button', { name: /상세보기/ }))
+    const detail = screen.getByTestId('book-detail')
+    expect(detail).toHaveTextContent('원가')
+    expect(detail).not.toHaveTextContent('할인가')
+    expect(detail).not.toHaveTextContent('13,410원')
+  })
+
+  it('AC-ACCUI-004: replaces the collapsed row with the expanded detail', async () => {
+    const user = userEvent.setup()
+    render(<BookListItem book={discounted} />)
+
+    expect(
+      screen.getByRole('img', { name: '미움받을 용기 표지 대체 이미지' }),
+    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /상세보기/ }))
+    expect(
+      screen.queryByRole('img', { name: '미움받을 용기 표지 대체 이미지' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: '미움받을 용기 큰 표지 대체 이미지' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /상세보기/ })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
   })
 })
