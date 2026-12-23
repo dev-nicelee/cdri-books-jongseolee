@@ -1,0 +1,169 @@
+import { screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { renderApp } from '@/test/render-app'
+import { triggerLoadMore } from '@/test/setup'
+import { resetSearchSession } from './search-session'
+
+function createDocument(index: number) {
+  return {
+    title: index === 1 ? '미움받을 용기' : `테스트 책 ${index}`,
+    contents: '소개',
+    url: `https://example.com/book/${index}`,
+    isbn: `97889969913${String(index).padStart(2, '0')}`,
+    datetime: '2014-11-17T00:00:00.000+09:00',
+    authors: ['기시미 이치로'],
+    publisher: '인플루엔셜',
+    translators: [],
+    price: 14900,
+    sale_price: 13410,
+    thumbnail: '',
+    status: '정상판매',
+  }
+}
+
+function pageResponse(page: number, total: number) {
+  const start = (page - 1) * 10
+  const count = Math.min(10, Math.max(total - start, 0))
+
+  return {
+    ok: true,
+    json: async () => ({
+      meta: {
+        total_count: total,
+        pageable_count: total,
+        is_end: start + count >= total,
+      },
+      documents: Array.from({ length: count }, (_, index) =>
+        createDocument(start + index + 1),
+      ),
+    }),
+  }
+}
+
+afterEach(() => {
+  resetSearchSession()
+  localStorage.clear()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+describe('keep search state across header menus', () => {
+  it('AC-SEARCH-KEEP-001: header 도서 검색 restores the last full search after favorites', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(pageResponse(1, 1)),
+    )
+    const { router } = renderApp('/')
+
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    await user.type(input, '미움{Enter}')
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '미움받을 용기 찜하기' }))
+    await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+    expect(router.state.location.pathname).toBe('/favorites')
+
+    await user.click(screen.getByRole('link', { name: '도서 검색' }))
+    expect(router.state.location.pathname).toBe('/')
+    expect(new URLSearchParams(router.state.location.search).get('query')).toBe(
+      '미움',
+    )
+    expect(screen.getByPlaceholderText('검색어를 입력하세요')).toHaveValue('미움')
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
+  })
+
+  it('AC-SEARCH-KEEP-002: header 도서 검색 restores the last detail search condition', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn().mockResolvedValue(pageResponse(1, 1))
+    vi.stubGlobal('fetch', fetchMock)
+    const { router } = renderApp('/?query=하루키&target=person')
+
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+    await user.click(screen.getByRole('link', { name: '도서 검색' }))
+
+    expect(router.state.location.search).toContain('query=하루키')
+    expect(router.state.location.search).toContain('target=person')
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('target=person')
+  })
+
+  it('AC-SEARCH-KEEP-003: the logo still opens the initial search screen', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(pageResponse(1, 1)),
+    )
+    const { router } = renderApp('/')
+
+    await user.type(screen.getByPlaceholderText('검색어를 입력하세요'), '미움{Enter}')
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+    await user.click(screen.getByRole('link', { name: 'CERTICOS BOOKS' }))
+
+    expect(router.state.location.pathname).toBe('/')
+    expect(router.state.location.search).toBe('')
+    expect(screen.getByPlaceholderText('검색어를 입력하세요')).toHaveValue('')
+    expect(screen.getByText('검색된 결과가 없습니다.')).toBeInTheDocument()
+  })
+
+  it('AC-SEARCH-KEEP-004: restores the previous search scroll after returning from favorites', async () => {
+    const user = userEvent.setup()
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockImplementation((input: string) => {
+        const page = Number(new URL(input, 'http://localhost').searchParams.get('page'))
+        return Promise.resolve(pageResponse(page, 25))
+      }),
+    )
+    renderApp('/')
+
+    await user.type(screen.getByPlaceholderText('검색어를 입력하세요'), '미움{Enter}')
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
+    triggerLoadMore()
+    expect(await screen.findByText('테스트 책 11')).toBeInTheDocument()
+    expect(screen.getAllByRole('article')).toHaveLength(20)
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 640 })
+    await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+    scrollTo.mockClear()
+    await user.click(screen.getByRole('link', { name: '도서 검색' }))
+
+    expect(await screen.findByText('테스트 책 11')).toBeInTheDocument()
+    expect(screen.getAllByRole('article')).toHaveLength(20)
+    await waitFor(() => {
+      expect(scrollTo).toHaveBeenCalledWith(0, 640)
+    })
+  })
+
+  it('AC-SEARCH-KEEP-005: a reload keeps the URL search and drops the in-memory menu restore', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(pageResponse(1, 1)),
+    )
+    const first = renderApp('/')
+    await user.type(
+      screen.getByPlaceholderText('검색어를 입력하세요'),
+      '미움{Enter}',
+    )
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+    first.unmount()
+
+    resetSearchSession()
+    const reloaded = renderApp('/?query=미움')
+    expect(
+      new URLSearchParams(reloaded.router.state.location.search).get('query'),
+    ).toBe('미움')
+    expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
+    reloaded.unmount()
+
+    const freshMenu = renderApp('/favorites')
+    await user.click(screen.getByRole('link', { name: '도서 검색' }))
+    expect(freshMenu.router.state.location.pathname).toBe('/')
+    expect(freshMenu.router.state.location.search).toBe('')
+  })
+})

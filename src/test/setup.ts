@@ -41,6 +41,10 @@ class TestIntersectionObserver implements IntersectionObserver {
 globalThis.IntersectionObserver =
   TestIntersectionObserver as unknown as typeof IntersectionObserver
 
+if (typeof window !== 'undefined') {
+  window.scrollTo = (() => {}) as typeof window.scrollTo
+}
+
 export function triggerLoadMore() {
   for (const observer of observers) {
     if (observer.elements.length === 0) {
