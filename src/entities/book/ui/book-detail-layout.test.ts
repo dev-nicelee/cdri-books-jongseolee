@@ -49,6 +49,8 @@ describe('book detail accordion layout', () => {
     expect(detailCss).toMatch(/\.buy\s*\{[^}]*height:\s*48px/)
     expect(detailCss).toMatch(/\.favorite\s*\{[^}]*left:\s*178px/)
     expect(detailCss).toMatch(/\.favorite\s*\{[^}]*top:\s*8px/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*width:\s*24px/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*height:\s*24px/)
   })
 
   it('AC-ACCUI-004: swaps the collapsed row for the expanded detail', () => {

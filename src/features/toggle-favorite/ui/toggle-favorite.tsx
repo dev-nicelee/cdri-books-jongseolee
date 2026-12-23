@@ -1,3 +1,4 @@
+import { LikeIcon } from './like-icons'
 import styles from './toggle-favorite.module.css'
 
 type ToggleFavoriteProps = {
@@ -19,7 +20,7 @@ export function ToggleFavorite({
       aria-label={pressed ? `${title} 찜 해제` : `${title} 찜하기`}
       onClick={onToggle}
     >
-      {pressed ? '♥' : '♡'}
+      <LikeIcon pressed={pressed} />
     </button>
   )
 }
