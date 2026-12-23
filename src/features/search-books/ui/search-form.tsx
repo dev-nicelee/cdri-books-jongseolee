@@ -1,4 +1,10 @@
-import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import {
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
 import { Button } from '@/shared/ui'
 import { isBlankQuery } from '../model/search-params'
 import styles from './search-form.module.css'
@@ -6,9 +12,18 @@ import styles from './search-form.module.css'
 type SearchFormProps = {
   initialQuery?: string
   onSearch: (query: string) => void
+  onFocus?: () => void
+  onBlur?: () => void
+  historySlot?: ReactNode
 }
 
-export function SearchForm({ initialQuery = '', onSearch }: SearchFormProps) {
+export function SearchForm({
+  initialQuery = '',
+  onSearch,
+  onFocus,
+  onBlur,
+  historySlot,
+}: SearchFormProps) {
   const [query, setQuery] = useState(initialQuery)
   const composingRef = useRef(false)
 
@@ -37,8 +52,10 @@ export function SearchForm({ initialQuery = '', onSearch }: SearchFormProps) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <label className={styles.field}>
-        <span className={styles.srOnly}>검색어</span>
+      <div className={styles.field}>
+        <label className={styles.srOnly} htmlFor="book-search-query">
+          검색어
+        </label>
         <span className={styles.icon} aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20">
             <circle
@@ -59,11 +76,14 @@ export function SearchForm({ initialQuery = '', onSearch }: SearchFormProps) {
           </svg>
         </span>
         <input
+          id="book-search-query"
           className={styles.input}
           value={query}
           placeholder="검색어를 입력하세요"
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleKeyDown}
+          onFocus={onFocus}
+          onBlur={onBlur}
           onCompositionStart={() => {
             composingRef.current = true
           }}
@@ -71,7 +91,8 @@ export function SearchForm({ initialQuery = '', onSearch }: SearchFormProps) {
             composingRef.current = false
           }}
         />
-      </label>
+        {historySlot}
+      </div>
       <Button type="button" variant="outline">
         상세검색
       </Button>
