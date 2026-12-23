@@ -1,4 +1,5 @@
-/* Figma NoData 160×120. icon_book 80×80 at top, caption at 86.67%. */
+/* Figma NoData 160×120. icon_book 80×80 at top, caption at 86.67%.
+   원본 icon_book은 80px 래스터. 파일은 160×160 PNG로 두고 화면에는 80×80으로 그림. */
 .empty {
   display: flex;
   flex-direction: column;

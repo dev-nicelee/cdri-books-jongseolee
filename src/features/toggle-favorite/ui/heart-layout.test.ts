@@ -38,6 +38,11 @@ const detailCss = readFileSync(
   'utf8',
 )
 
+const LIKE_LINE_PATH =
+  'M1 9.5C1 5.91017 3.91015 3 7.5 3C9.24701 3 10.8329 3.68982 12 4.80968'
+const LIKE_FILL_PATH =
+  'M7.5 4C4.46244 4 2 6.46245 2 9.5C2 15 8.5 20 12 21.1631C15.5 20 22 15 22 9.5'
+
 describe('favorite heart layout', () => {
   it('AC-HEART-001: uses 24×24 like/line and like/fill SVG icons', () => {
     expect(likeLine).toContain('width="24"')
@@ -46,18 +51,15 @@ describe('favorite heart layout', () => {
     expect(likeFill).toContain('width="24"')
     expect(likeFill).toContain('height="24"')
     expect(likeFill).toContain('viewBox="0 0 24 24"')
-    expect(likeIcons).toContain(
-      'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3',
-    )
-    expect(likeIcons).toContain(
-      'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5',
-    )
-    expect(likeLine).toContain(
-      'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3',
-    )
-    expect(likeFill).toContain(
-      'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5',
-    )
+    expect(likeIcons).toContain(LIKE_LINE_PATH)
+    expect(likeIcons).toContain(LIKE_FILL_PATH)
+    expect(likeLine).toContain(LIKE_LINE_PATH)
+    expect(likeFill).toContain(LIKE_FILL_PATH)
+    expect(likeLine).toContain('fill-rule="evenodd"')
+    expect(likeFill).toContain('stroke-width="2"')
+    expect(likeFill).toContain('stroke="#E84118"')
+    expect(likeIcons).toContain('strokeWidth="2"')
+    expect(likeIcons).toContain('fillRule="evenodd"')
     expect(favoriteTsx).toContain('<LikeIcon pressed={pressed} />')
     expect(favoriteTsx).toContain('aria-pressed={pressed}')
     expect(favoriteTsx).not.toContain('♡')

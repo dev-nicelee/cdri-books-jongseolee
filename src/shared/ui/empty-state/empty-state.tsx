@@ -1,4 +1,4 @@
-import iconBook from './icon-book.svg'
+import iconBook from './icon-book.png'
 import styles from './empty-state.module.css'
 
 type EmptyStateProps = {
