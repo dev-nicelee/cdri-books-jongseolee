@@ -1,5 +1,4 @@
-import { BookListItem } from '@/entities/book'
-import { useFavorites } from '@/entities/favorite'
+import { BookListItem, useFavorites } from '@/entities/book'
 import { ToggleFavorite } from '@/features/toggle-favorite'
 import { EmptyState } from '@/shared/ui'
 import styles from './favorites-page.module.css'

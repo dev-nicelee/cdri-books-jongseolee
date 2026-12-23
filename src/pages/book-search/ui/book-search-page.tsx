@@ -5,9 +5,10 @@ import { useSearchParams } from 'react-router-dom'
 import {
   BookListItem,
   bookSearchQueryOptions,
+  useFavorites,
+  type BookSearchParams,
   type BookSearchTarget,
 } from '@/entities/book'
-import { useFavorites } from '@/entities/favorite'
 import { DetailSearchPopup } from '@/features/detail-search'
 import { ToggleFavorite } from '@/features/toggle-favorite'
 import {
@@ -18,6 +19,7 @@ import {
   writeSearchHistory,
 } from '@/features/manage-search-history'
 import {
+  isDetailSearch,
   readSearchCondition,
   SearchForm,
   toDetailSearch,
@@ -34,13 +36,20 @@ export function BookSearchPage() {
   const favorites = useFavorites()
   const [flow, send] = useMachine(searchFlowMachine)
   const condition = readSearchCondition(searchParams)
+  const searchParamsForQuery: BookSearchParams = isDetailSearch(condition)
+    ? {
+        query: condition.query,
+        page: 1,
+        size: 10,
+        target: condition.target,
+      }
+    : {
+        query: condition?.query ?? '',
+        page: 1,
+        size: 10,
+      }
   const searchQuery = useQuery({
-    ...bookSearchQueryOptions({
-      query: condition?.query ?? '',
-      page: 1,
-      size: 10,
-      target: condition?.target,
-    }),
+    ...bookSearchQueryOptions(searchParamsForQuery),
     enabled: Boolean(condition),
   })
 

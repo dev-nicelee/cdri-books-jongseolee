@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { FAVORITES_STORAGE_KEY } from '@/entities/favorite'
+import { FAVORITES_STORAGE_KEY } from '@/entities/book'
 import { renderApp } from '@/test/render-app'
 
 afterEach(() => {
