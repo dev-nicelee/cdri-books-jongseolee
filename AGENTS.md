@@ -17,9 +17,8 @@
 - 브랜치 이름은 `<type>/cdri-<번호>-<짧은-영문-설명>` 형식으로 워크아이템 식별자를 넣는다. 예: `feat/cdri-8-search-history`, `chore/cdri-1-setup`.
 - PR 크기 기준: 변경 파일은 대략 15개 이하, 생성·수정한 코드는 대략 400줄 이하(lock 파일, 생성 파일, 이미지 제외). 넘으면 나누거나 PR 설명에 나누지 않은 이유를 적는다.
 - PR 제목은 커밋 메시지와 같은 규칙(Conventional Commits + 한국어 제목)을 따르고, 본문에 `Plane: CDRI-<번호>`를 적는다.
-- PR 설명은 두 부분으로 쓴다.
-  - **요약**: 무엇이 바뀌었고 왜 필요한지.
-  - **검증**: CI가 볼 수 없는 것을 무엇을 확인했는지(Figma 대조, 키보드 조작, 반응형 등). 관련 Plane 워크아이템을 링크한다.
+- PR 본문은 `.github/pull_request_template.md`를 따른다. 워크아이템의 Summary, Context, Goal, Task, Approach, Acceptance Criteria를 최대한 반영한다.
+- 타입 검사, 린트, Steiger, 단위 테스트, 빌드는 CI에서 돌린다. PR 본문의 검증에는 E2E 결과와 화면 스크린샷을 넣는다.
 - 머지 전에 워크아이템의 완료 조건(Acceptance Criteria)을 하나씩 확인하고, 설계를 바꿨다면 그 결정과 이유를 Plane 워크아이템에 남긴다.
 - 워크아이템에 "결정 필요"로 표시된 항목은 종서님이 결정하기 전에 구현하지 않는다.
 
