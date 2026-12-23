@@ -2,7 +2,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { createBookSearchProxyMiddleware } from './server/book-search-proxy.ts'
+import { createBookSearchProxyMiddleware } from './server/book-search-middleware.ts'
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url))
 

@@ -17,6 +17,12 @@ dist-ssr
 .env.*
 !.env.example
 
+# Cloudflare local state, generated types, and secrets
+.wrangler
+.dev.vars
+.dev.vars.*
+worker-configuration.d.ts
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

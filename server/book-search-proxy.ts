@@ -1,5 +1,3 @@
-import type { IncomingMessage, ServerResponse } from 'node:http'
-
 export const KAKAO_BOOK_SEARCH_URL = 'https://dapi.kakao.com/v3/search/book'
 export const BOOK_SEARCH_PROXY_PATH = '/api/books'
 export const ALLOWED_BOOK_SEARCH_PARAMS = [
@@ -12,6 +10,7 @@ export const ALLOWED_BOOK_SEARCH_PARAMS = [
 
 const ALLOWED_SORT = new Set(['accuracy', 'latest'])
 const ALLOWED_TARGET = new Set(['title', 'isbn', 'publisher', 'person'])
+const JSON_CONTENT_TYPE = 'application/json; charset=utf-8'
 
 export function pickAllowedBookSearchParams(input: URLSearchParams) {
   const params = new URLSearchParams()
@@ -48,6 +47,13 @@ export function buildKakaoBookSearchUrl(input: URLSearchParams) {
   return `${KAKAO_BOOK_SEARCH_URL}?${pickAllowedBookSearchParams(input)}`
 }
 
+export function isBookSearchProxyPath(pathname: string) {
+  return (
+    pathname === BOOK_SEARCH_PROXY_PATH ||
+    pathname.startsWith(`${BOOK_SEARCH_PROXY_PATH}/`)
+  )
+}
+
 export async function proxyBookSearch(
   requestUrl: string,
   apiKey: string,
@@ -59,7 +65,7 @@ export async function proxyBookSearch(
   if (!params.get('query')) {
     return {
       status: 400,
-      contentType: 'application/json; charset=utf-8',
+      contentType: JSON_CONTENT_TYPE,
       body: JSON.stringify({ message: '검색어가 필요해요' }),
     }
   }
@@ -67,7 +73,7 @@ export async function proxyBookSearch(
   if (!apiKey) {
     return {
       status: 500,
-      contentType: 'application/json; charset=utf-8',
+      contentType: JSON_CONTENT_TYPE,
       body: JSON.stringify({ message: '검색 서버 설정이 필요해요' }),
     }
   }
@@ -80,46 +86,36 @@ export async function proxyBookSearch(
 
   return {
     status: response.status,
-    contentType:
-      response.headers.get('content-type') ?? 'application/json; charset=utf-8',
+    contentType: response.headers.get('content-type') ?? JSON_CONTENT_TYPE,
     body: await response.text(),
   }
 }
 
-export function createBookSearchProxyMiddleware(
-  getApiKey: () => string,
+export async function handleBookSearchRequest(
+  request: Request,
+  apiKey: string,
   fetchImpl: typeof fetch = fetch,
 ) {
-  return async (
-    req: IncomingMessage,
-    res: ServerResponse,
-    next: () => void,
-  ) => {
-    const requestUrl = req.url ?? ''
-
-    if (!requestUrl.startsWith(BOOK_SEARCH_PROXY_PATH)) {
-      next()
-      return
-    }
-
-    if (req.method !== 'GET') {
-      res.statusCode = 405
-      res.setHeader('content-type', 'application/json; charset=utf-8')
-      res.end(JSON.stringify({ message: '허용되지 않은 요청이에요' }))
-      return
-    }
-
-    try {
-      const result = await proxyBookSearch(requestUrl, getApiKey(), fetchImpl)
-      res.statusCode = result.status
-      res.setHeader('content-type', result.contentType)
-      res.end(result.body)
-    } catch {
-      res.statusCode = 502
-      res.setHeader('content-type', 'application/json; charset=utf-8')
-      res.end(JSON.stringify({ message: '검색 요청에 실패했어요' }))
-    }
+  if (request.method !== 'GET') {
+    return jsonResponse(405, '허용되지 않은 요청이에요')
   }
+
+  try {
+    const result = await proxyBookSearch(request.url, apiKey, fetchImpl)
+    return new Response(result.body, {
+      status: result.status,
+      headers: { 'content-type': result.contentType },
+    })
+  } catch {
+    return jsonResponse(502, '검색 요청에 실패했어요')
+  }
+}
+
+function jsonResponse(status: number, message: string) {
+  return new Response(JSON.stringify({ message }), {
+    status,
+    headers: { 'content-type': JSON_CONTENT_TYPE },
+  })
 }
 
 function isBoundedInteger(value: string, min: number, max: number) {
