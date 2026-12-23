@@ -24,7 +24,10 @@
   flex: 1;
   border: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-subtitle);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-caption-line);
   text-align: left;
   cursor: pointer;
 }
@@ -32,8 +35,8 @@
 .remove {
   border: 0;
   background: transparent;
-  color: var(--color-text);
-  font-size: var(--font-size-subtitle);
+  color: var(--color-black);
+  font-size: var(--font-caption-size);
   line-height: 1;
   cursor: pointer;
 }

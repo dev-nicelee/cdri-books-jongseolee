@@ -31,7 +31,10 @@
   width: 100%;
   border: 0;
   background: transparent;
-  color: var(--color-title);
+  color: var(--color-black);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-caption-line);
 }
 
 .input:focus-visible {

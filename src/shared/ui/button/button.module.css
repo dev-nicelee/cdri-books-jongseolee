@@ -6,7 +6,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-8);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
+  line-height: var(--font-caption-line);
   cursor: pointer;
 }
 
@@ -19,19 +19,20 @@
 .sm {
   min-height: 32px;
   padding: 0 var(--space-12);
-  font-size: var(--font-size-caption);
+  font-size: var(--font-caption-size);
 }
 
 .md {
   min-height: 36px;
   padding: 0 var(--space-16);
-  font-size: var(--font-size-caption);
+  font-size: var(--font-caption-medium-size);
+  line-height: var(--font-caption-medium-line);
 }
 
 .lg {
   min-height: 48px;
   padding: 0 var(--space-20);
-  font-size: var(--font-size-body);
+  font-size: var(--font-caption-size);
 }
 
 .fullWidth {
@@ -40,7 +41,7 @@
 
 .primary {
   color: var(--color-white);
-  background: var(--color-primary-strong);
+  background: var(--color-primary);
 }
 
 .secondary {

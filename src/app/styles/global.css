@@ -17,9 +17,9 @@ body {
   color: var(--color-title);
   background: var(--color-white);
   font-family: var(--font-family-sans);
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-body);
+  font-size: var(--font-body-regular-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-regular-line);
 }
 
 button,

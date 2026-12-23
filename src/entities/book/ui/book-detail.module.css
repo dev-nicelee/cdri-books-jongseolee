@@ -32,19 +32,25 @@
 .title {
   margin: 0;
   color: var(--color-title);
-  font-size: var(--font-size-subtitle);
+  font-size: var(--font-h3-size);
   font-weight: var(--font-weight-bold);
+  line-height: var(--font-h3-line);
 }
 
 .authors {
   margin: var(--space-8) 0 var(--space-16);
-  color: var(--color-title);
+  color: var(--color-subtitle);
+  font-size: var(--font-caption-medium-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-caption-medium-line);
 }
 
 .contents {
   margin: 0;
   color: var(--color-title);
-  font-size: var(--font-size-caption);
+  font-size: var(--font-intro-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-intro-line);
 }
 
 .side {
@@ -58,12 +64,17 @@
 .sale {
   margin: 0;
   color: var(--color-title);
+  font-size: var(--font-h3-size);
   font-weight: var(--font-weight-bold);
+  line-height: var(--font-h3-line);
 }
 
 .original {
   margin: 0;
   color: var(--color-title);
+  font-size: var(--font-original-size);
+  font-weight: var(--font-weight-price);
+  line-height: var(--font-original-line);
   text-decoration: line-through;
 }
 
