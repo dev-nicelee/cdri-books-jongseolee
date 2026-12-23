@@ -64,11 +64,19 @@ describe('detail search popup layout', () => {
     expect(popupCss).toMatch(/\.close\s*\{[^}]*right:\s*8px/)
   })
 
-  it('AC-DPIN-002: lifts 검색하기 and keeps the open dropdown above the button', () => {
-    expect(popupCss).toContain('.formMenuOpen')
-    expect(popupCss).toContain('gap: 6px;')
+  it('AC-DPIN-002: keeps 검색하기 at the closed position and overlays the open dropdown', () => {
+    expect(popupCss).toMatch(/\.form\s*\{[^}]*gap:\s*16px/)
+    expect(popupCss).not.toContain('.formMenuOpen')
+    expect(popupCss).not.toContain('gap: 6px;')
     expect(popupCss).toMatch(/\.filter\s*\{[^}]*z-index:\s*2/)
-    expect(popupTsx).toContain('styles.formMenuOpen')
+    expect(popupCss).toMatch(/\.drop\s*\{[^}]*z-index:\s*4/)
+    expect(popupTsx).not.toContain('styles.formMenuOpen')
+  })
+
+  it('AC-DPOS-001: keeps the form gap at 16px so 검색하기 stays at the closed y', () => {
+    expect(popupCss).toMatch(/\.form\s*\{[^}]*gap:\s*16px/)
+    expect(popupTsx).toContain('className={styles.form}')
+    expect(popupTsx).not.toContain('formMenuOpen')
   })
 
   it('AC-DPIN-003: keeps the popup 360×160', () => {
