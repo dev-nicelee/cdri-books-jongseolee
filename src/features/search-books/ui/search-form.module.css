@@ -1,7 +1,7 @@
 /* Figma SearchBox 행: 입력창 480px + 간격 16px + 상세검색 72px = 568px. */
 .form {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
   width: 568px;
   max-width: 100%;
@@ -10,15 +10,31 @@
 .field {
   position: relative;
   display: flex;
-  align-items: center;
-  gap: 11px;
+  flex-direction: column;
   box-sizing: border-box;
   width: 480px;
   max-width: calc(100% - 88px);
   min-height: 50px;
-  padding: 10px 0 10px 10px;
   border-radius: 100px;
   background: var(--color-light-gray);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 10px 0 10px 10px;
+}
+
+/* Figma 검색기록 열린 면 Rectangle 321: 480×153, radius 24px, #F2F4F6. */
+.field:has(:global(#search-history-list)) {
+  border-radius: 24px;
+}
+
+.history {
+  width: 100%;
 }
 
 .icon {
@@ -56,7 +72,10 @@
 
 .detail {
   position: relative;
+  display: flex;
   flex: none;
+  align-items: center;
+  height: 50px;
 }
 
 .detail .detailButton {

@@ -96,48 +96,51 @@ export function SearchForm({
         onSubmit={handleSubmit}
         onBlur={handleFieldBlur}
       >
-        <label className={styles.srOnly} htmlFor="book-search-query">
-          검색어
-        </label>
-        <span className={styles.icon} aria-hidden="true">
-          <svg viewBox="0 0 30 30" width="30" height="30">
-            <circle
-              cx="13.5"
-              cy="13.5"
-              r="7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M18.8 18.8 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-        <input
-          ref={inputRef}
-          id="book-search-query"
-          className={styles.input}
-          value={query}
-          placeholder="검색어 입력"
-          aria-controls={historySlot ? 'search-history-list' : undefined}
-          aria-expanded={historySlot ? true : undefined}
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={handleKeyDown}
-          onFocus={onFocus}
-          onCompositionStart={() => {
-            composingRef.current = true
-          }}
-          onCompositionEnd={() => {
-            composingRef.current = false
-          }}
-        />
+        <div className={styles.inputRow}>
+          <label className={styles.srOnly} htmlFor="book-search-query">
+            검색어
+          </label>
+          <span className={styles.icon} aria-hidden="true">
+            <svg viewBox="0 0 30 30" width="30" height="30">
+              <circle
+                cx="13.5"
+                cy="13.5"
+                r="7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <path
+                d="M18.8 18.8 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+          <input
+            ref={inputRef}
+            id="book-search-query"
+            className={styles.input}
+            value={query}
+            placeholder="검색어 입력"
+            aria-controls={historySlot ? 'search-history-list' : undefined}
+            aria-expanded={historySlot ? true : undefined}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={handleKeyDown}
+            onFocus={onFocus}
+            onCompositionStart={() => {
+              composingRef.current = true
+            }}
+            onCompositionEnd={() => {
+              composingRef.current = false
+            }}
+          />
+        </div>
         {historySlot ? (
           <div
+            className={styles.history}
             onKeyDown={(event) => {
               if (event.key === 'Escape') {
                 event.preventDefault()

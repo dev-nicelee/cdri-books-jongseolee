@@ -1,15 +1,15 @@
+/* Figma 34_757-958 Frame 77.
+   입력 50px + 드롭다운. 기록 2개일 때 면 전체 153px, 드롭다운 103px.
+   기록 글자 left 51px, close 24×24 left 431px(오른쪽 25px).
+   close top 118 / 158 → 줄 높이 40px. 첫 close는 입력 아래 15px, 마지막 close 아래 24px. */
 .list {
-  position: absolute;
-  top: calc(100% + var(--space-8));
-  left: 0;
-  right: 0;
-  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
   margin: 0;
-  padding: var(--space-8) 0;
+  padding: 15px 25px 24px 51px;
   list-style: none;
-  border: 1px solid var(--color-gray);
-  border-radius: var(--radius-8);
-  background: var(--color-white);
+  background: var(--color-light-gray);
+  border-radius: 0 0 24px 24px;
 }
 
 .item {
@@ -17,26 +17,40 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
-  padding: var(--space-8) var(--space-16);
+  height: 24px;
+}
+
+.item + .item {
+  margin-top: 16px;
 }
 
 .query {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-subtitle);
   font-size: var(--font-caption-size);
   font-weight: var(--font-caption-weight);
   line-height: var(--font-caption-line);
   text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-text);
-  font-size: var(--font-caption-size);
-  line-height: 1;
+  color: var(--color-black);
   cursor: pointer;
 }
