@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { formatPrice } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 import type { Book } from '../model/types'
+import { BookCover } from './book-cover'
 import styles from './book-detail.module.css'
 
 type BookDetailProps = {
@@ -16,15 +17,7 @@ export function BookDetail({ book, favoriteSlot }: BookDetailProps) {
   return (
     <div className={styles.detail} data-testid="book-detail">
       <div className={styles.coverWrap}>
-        {book.thumbnail ? (
-          <img
-            className={styles.cover}
-            src={book.thumbnail}
-            alt={`${book.title} 큰 표지`}
-          />
-        ) : (
-          <div className={styles.coverFallback} aria-hidden="true" />
-        )}
+        <BookCover src={book.thumbnail} alt={`${book.title} 큰 표지`} size="lg" />
         {favoriteSlot ? (
           <div className={styles.favorite}>{favoriteSlot}</div>
         ) : null}
