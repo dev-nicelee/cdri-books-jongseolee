@@ -34,6 +34,10 @@
   color: var(--color-subtitle);
 }
 
+.detail {
+  position: relative;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
