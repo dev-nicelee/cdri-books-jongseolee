@@ -40,11 +40,11 @@
 
 .primary {
   color: var(--color-white);
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
 }
 
 .secondary {
-  color: var(--color-text);
+  color: var(--color-title);
   background: var(--color-light-gray);
 }
 

@@ -1,6 +1,7 @@
 import {
   useRef,
   useState,
+  type FocusEvent,
   type FormEvent,
   type KeyboardEvent,
   type ReactNode,
@@ -30,6 +31,8 @@ export function SearchForm({
 }: SearchFormProps) {
   const [query, setQuery] = useState(initialQuery)
   const composingRef = useRef(false)
+  const fieldRef = useRef<HTMLFormElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const submitSearch = () => {
     const nextQuery = query.trim()
@@ -51,12 +54,48 @@ export function SearchForm({
     if (event.key === 'Enter' && event.nativeEvent.isComposing) {
       event.preventDefault()
       composingRef.current = true
+      return
     }
+
+    if (event.key === 'Escape' && historySlot) {
+      event.preventDefault()
+      onBlur?.()
+      return
+    }
+
+    if (event.key === 'ArrowDown' && historySlot) {
+      const firstHistoryButton =
+        fieldRef.current?.querySelector<HTMLButtonElement>(
+          '#search-history-list button',
+        )
+      if (firstHistoryButton) {
+        event.preventDefault()
+        firstHistoryButton.focus()
+      }
+    }
+  }
+
+  const handleFieldBlur = (event: FocusEvent<HTMLFormElement>) => {
+    const next = event.relatedTarget
+    if (next instanceof Node && fieldRef.current?.contains(next)) {
+      return
+    }
+    onBlur?.()
+  }
+
+  const closeHistoryAndFocusInput = () => {
+    inputRef.current?.focus()
+    onBlur?.()
   }
 
   return (
     <div className={styles.form}>
-      <form className={styles.field} onSubmit={handleSubmit}>
+      <form
+        ref={fieldRef}
+        className={styles.field}
+        onSubmit={handleSubmit}
+        onBlur={handleFieldBlur}
+      >
         <label className={styles.srOnly} htmlFor="book-search-query">
           검색어
         </label>
@@ -80,14 +119,16 @@ export function SearchForm({
           </svg>
         </span>
         <input
+          ref={inputRef}
           id="book-search-query"
           className={styles.input}
           value={query}
           placeholder="검색어를 입력하세요"
+          aria-controls={historySlot ? 'search-history-list' : undefined}
+          aria-expanded={historySlot ? true : undefined}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={onFocus}
-          onBlur={onBlur}
           onCompositionStart={() => {
             composingRef.current = true
           }}
@@ -95,10 +136,29 @@ export function SearchForm({
             composingRef.current = false
           }}
         />
-        {historySlot}
+        {historySlot ? (
+          <div
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.preventDefault()
+                closeHistoryAndFocusInput()
+              }
+            }}
+          >
+            {historySlot}
+          </div>
+        ) : null}
       </form>
       <div className={styles.detail}>
-        <Button type="button" variant="outline" onClick={onDetailSearch}>
+        <Button
+          id="detail-search-button"
+          type="button"
+          variant="outline"
+          aria-expanded={Boolean(detailSlot)}
+          aria-controls="detail-search-dialog"
+          aria-haspopup="dialog"
+          onClick={onDetailSearch}
+        >
           상세검색
         </Button>
         {detailSlot}

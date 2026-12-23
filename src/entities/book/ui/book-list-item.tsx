@@ -40,6 +40,7 @@ export function BookListItem({ book, favoriteSlot }: BookListItemProps) {
             size="sm"
             aria-expanded={expanded}
             aria-controls={detailId}
+            aria-label={`${book.title} 상세보기`}
             onClick={() => setExpanded((open) => !open)}
           >
             상세보기 {expanded ? '⌃' : '⌄'}
