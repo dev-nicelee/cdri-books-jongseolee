@@ -124,7 +124,7 @@ export function SearchForm({
             id="book-search-query"
             className={styles.input}
             value={query}
-            placeholder="검색어 입력"
+            placeholder="검색어를 입력하세요"
             aria-controls={historySlot ? 'search-history-list' : undefined}
             aria-expanded={historySlot ? true : undefined}
             onChange={(event) => setQuery(event.target.value)}

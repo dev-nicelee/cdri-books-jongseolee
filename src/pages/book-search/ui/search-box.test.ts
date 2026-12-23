@@ -50,7 +50,8 @@ describe('search box layout', () => {
     expect(searchFormCss).toContain('padding: 5px 10px;')
     expect(searchFormCss).toContain('white-space: nowrap;')
     expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
-    expect(searchFormTsx).toContain('placeholder="검색어 입력"')
+    expect(searchFormTsx).toContain('placeholder="검색어를 입력하세요"')
+    expect(searchFormTsx).not.toContain('placeholder="검색어 입력"')
     expect(searchFormTsx).toContain('width="30"')
     expect(searchFormTsx).toContain('height="30"')
   })
@@ -79,6 +80,18 @@ describe('search box layout', () => {
     expect(searchFormCss).toContain('padding: 5px 10px;')
     expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
     expect(searchFormCss).toContain('border-radius: var(--radius-8);')
+  })
+
+  it('AC-PH-001: uses the drawn main placeholder and keeps the popup placeholder', () => {
+    const popupTsx = readFileSync(
+      resolve(
+        import.meta.dirname,
+        '../../../features/detail-search/ui/detail-search-popup.tsx',
+      ),
+      'utf8',
+    )
+    expect(searchFormTsx).toContain('placeholder="검색어를 입력하세요"')
+    expect(popupTsx).toContain('placeholder="검색어 입력"')
   })
 
   it('AC-DBTN-002: centers the 35px detail button in the 50px search row', () => {

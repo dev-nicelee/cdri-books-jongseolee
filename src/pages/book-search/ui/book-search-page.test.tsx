@@ -40,7 +40,7 @@ describe('book search page', () => {
 
     renderApp('/')
     await user.type(
-      screen.getByPlaceholderText('검색어 입력'),
+      screen.getByPlaceholderText('검색어를 입력하세요'),
       '테스트{Enter}',
     )
 
@@ -73,7 +73,7 @@ describe('book search page', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     renderApp('/')
-    await user.type(screen.getByPlaceholderText('검색어 입력'), '   {Enter}')
+    await user.type(screen.getByPlaceholderText('검색어를 입력하세요'), '   {Enter}')
 
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -84,7 +84,7 @@ describe('book search page', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     renderApp('/')
-    const input = screen.getByPlaceholderText('검색어 입력')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
     await user.type(input, '책')
     fireEvent.compositionStart(input)
     fireEvent.keyDown(input, { key: 'Enter', isComposing: true })

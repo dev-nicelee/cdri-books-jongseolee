@@ -112,12 +112,12 @@ describe('search regressions', () => {
 
     renderApp('/')
     await user.type(
-      screen.getByPlaceholderText('검색어 입력'),
+      screen.getByPlaceholderText('검색어를 입력하세요'),
       '미움받을 용기{Enter}',
     )
     await screen.findByText('검색 결과')
 
-    const input = screen.getByPlaceholderText('검색어 입력')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
     input.blur()
     await user.click(input)
     const historyButtons = screen
