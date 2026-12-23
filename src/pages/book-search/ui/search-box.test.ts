@@ -47,6 +47,7 @@ describe('search box layout', () => {
     expect(searchFormCss).toContain('gap: 11px;')
     expect(searchFormCss).toContain('width: 72px;')
     expect(searchFormCss).toContain('padding: 5px 10px;')
+    expect(searchFormCss).toContain('white-space: nowrap;')
     expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
     expect(searchFormTsx).toContain('placeholder="검색어 입력"')
     expect(searchFormTsx).toContain('width="30"')
