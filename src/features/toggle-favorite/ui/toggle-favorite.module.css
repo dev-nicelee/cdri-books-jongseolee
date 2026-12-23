@@ -4,11 +4,11 @@
   border: 0;
   background: transparent;
   color: var(--color-text);
-  font-size: var(--font-size-body);
+  font-size: var(--font-caption-size);
   line-height: 1;
   cursor: pointer;
 }
 
 .pressed {
-  color: var(--color-red-strong);
+  color: var(--color-red);
 }
