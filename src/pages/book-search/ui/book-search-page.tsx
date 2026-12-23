@@ -72,40 +72,42 @@ export function BookSearchPage() {
 
   return (
     <section className={styles.page}>
-      <h1 className={styles.title}>도서 검색</h1>
-      <SearchForm
-        key={condition?.query ?? ''}
-        initialQuery={condition?.query ?? ''}
-        onSearch={runSearch}
-        onFocus={() => send({ type: 'FOCUS' })}
-        onBlur={() => send({ type: 'BLUR' })}
-        onDetailSearch={() => {
-          if (flow.matches('popup')) {
-            closePopup()
-            return
+      <div className={styles.searchBox}>
+        <h1 className={styles.title}>도서 검색</h1>
+        <SearchForm
+          key={condition?.query ?? ''}
+          initialQuery={condition?.query ?? ''}
+          onSearch={runSearch}
+          onFocus={() => send({ type: 'FOCUS' })}
+          onBlur={() => send({ type: 'BLUR' })}
+          onDetailSearch={() => {
+            if (flow.matches('popup')) {
+              closePopup()
+              return
+            }
+            send({ type: 'OPEN_POPUP' })
+          }}
+          detailSlot={
+            flow.matches('popup') ? (
+              <DetailSearchPopup onClose={closePopup} onSearch={runSearch} />
+            ) : null
           }
-          send({ type: 'OPEN_POPUP' })
-        }}
-        detailSlot={
-          flow.matches('popup') ? (
-            <DetailSearchPopup onClose={closePopup} onSearch={runSearch} />
-          ) : null
-        }
-        historySlot={
-          flow.matches('history') ? (
-            <SearchHistoryDropdown
-              items={history}
-              onSelect={runSearch}
-              onEscape={() => send({ type: 'BLUR' })}
-              onRemove={(query) => {
-                const nextHistory = removeSearchHistory(history, query)
-                setHistory(nextHistory)
-                writeSearchHistory(nextHistory)
-              }}
-            />
-          ) : null
-        }
-      />
+          historySlot={
+            flow.matches('history') ? (
+              <SearchHistoryDropdown
+                items={history}
+                onSelect={runSearch}
+                onEscape={() => send({ type: 'BLUR' })}
+                onRemove={(query) => {
+                  const nextHistory = removeSearchHistory(history, query)
+                  setHistory(nextHistory)
+                  writeSearchHistory(nextHistory)
+                }}
+              />
+            ) : null
+          }
+        />
+      </div>
       {condition && searchQuery.isPending ? (
         <p className={styles.status} role="status">
           검색 결과를 불러오는 중이에요
