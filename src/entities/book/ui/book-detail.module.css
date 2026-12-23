@@ -70,3 +70,24 @@
 .sale {
   color: var(--color-title);
 }
+
+@media (max-width: 768px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .coverWrap,
+  .cover,
+  .coverFallback {
+    width: 120px;
+  }
+
+  .cover,
+  .coverFallback {
+    height: 172px;
+  }
+
+  .side {
+    align-items: stretch;
+  }
+}

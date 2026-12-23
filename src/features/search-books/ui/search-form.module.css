@@ -49,3 +49,14 @@
   white-space: nowrap;
   border: 0;
 }
+
+@media (max-width: 768px) {
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail {
+    align-self: flex-end;
+  }
+}
