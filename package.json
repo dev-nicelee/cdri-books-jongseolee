@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "typecheck": "tsc -b --pretty false",
+    "build": "wrangler types && tsc -b && vite build",
+    "typecheck": "wrangler types && tsc -b --pretty false",
     "lint": "oxlint",
     "lint:boundaries": "steiger ./src",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cf:types": "wrangler types",
+    "preview:cf": "npm run build && wrangler dev --local",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
@@ -34,6 +37,7 @@
     "steiger": "0.10.0",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

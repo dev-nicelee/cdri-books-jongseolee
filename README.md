@@ -21,7 +21,7 @@ npm run dev
 KAKAO_REST_API_KEY=
 ```
 
-프론트는 같은 출처의 `/api/books`로만 요청합니다. 개발 서버와 preview 서버가 허용한 파라미터만 카카오로 넘기고, `Authorization: KakaoAK` 헤더는 서버 쪽에서 붙입니다. 이 저장소에서는 배포하지 않습니다.
+프론트는 같은 출처의 `/api/books`로만 요청합니다. 개발 서버, preview 서버, Cloudflare Worker가 허용한 파라미터만 카카오로 넘기고, `Authorization: KakaoAK` 헤더는 서버 쪽에서 붙입니다.
 
 자주 쓰는 명령:
 
@@ -56,7 +56,9 @@ src/
    ├─ api/                      # fetch 래퍼
    ├─ config/                   # /api/books 경로
    └─ ui/                       # Button, EmptyState, ErrorState
-server/                         # Vite 개발·preview 프록시
+server/                         # 도서 검색 프록시. Vite 개발·preview와 Worker가 같이 씀
+worker/                         # Cloudflare Worker. /api/books 처리 후 정적 자산으로 넘김
+wrangler.jsonc                  # Worker 이름 cdri-books, SPA fallback, secret 이름
 ```
 
 경로 별칭은 `@/*` → `./src/*` 입니다.
@@ -107,3 +109,23 @@ npm run test
 ```
 
 브라우저에서 직접 볼 때는 `npm run dev` 후 `http://localhost:5173`을 엽니다. `.env`에 키가 없으면 `/api/books` 요청이 실패하므로, 검색 결과 화면은 키가 있을 때 확인합니다.
+
+## Cloudflare 배포
+
+Cloudflare 계정 `cdri-books`에 Worker `cdri-books`로 올립니다. Vite로 만든 `dist`는 Workers Static Assets로 제공하고, `/api/books`만 Worker가 처리합니다. `/favorites`처럼 React Router 경로를 새로고침해도 `index.html`이 열립니다.
+
+카카오 키는 Worker secret `KAKAO_REST_API_KEY`로만 둡니다. `wrangler.jsonc`의 `vars`나 브라우저 번들에 넣지 않습니다.
+
+```bash
+npx wrangler login
+npx wrangler secret put KAKAO_REST_API_KEY
+npm run deploy
+```
+
+로컬에서 Worker와 같은 방식으로 보려면 `.env`에 키를 둔 뒤 아래를 실행합니다. `.env`와 `.dev.vars`는 커밋하지 않습니다.
+
+```bash
+npm run preview:cf
+```
+
+`npm run dev`는 이전과 같이 Vite 개발 서버 프록시를 씁니다.

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'dist-ssr'])
 const TEXT_FILE =
-  /\.(ts|tsx|js|mjs|cjs|css|json|md|html|yml|yaml|example|txt)$/
+  /\.(ts|tsx|js|mjs|cjs|css|json|jsonc|md|html|yml|yaml|example|txt)$/
 
 function collectFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

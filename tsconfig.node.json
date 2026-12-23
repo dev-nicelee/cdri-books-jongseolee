@@ -27,6 +27,7 @@
     "vite.config.ts",
     "vitest.config.ts",
     "steiger.config.ts",
-    "server/**/*.ts"
+    "server/**/*.ts",
+    "worker/**/*.test.ts"
   ]
 }

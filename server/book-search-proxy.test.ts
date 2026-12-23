@@ -1,9 +1,11 @@
 /** @vitest-environment node */
 import { createServer } from 'node:http'
 import { describe, expect, it, vi } from 'vitest'
+import { createBookSearchProxyMiddleware } from './book-search-middleware'
 import {
   buildKakaoBookSearchUrl,
-  createBookSearchProxyMiddleware,
+  handleBookSearchRequest,
+  isBookSearchProxyPath,
   pickAllowedBookSearchParams,
   proxyBookSearch,
 } from './book-search-proxy'
@@ -105,6 +107,47 @@ describe('book search proxy', () => {
         }
         resolve()
       })
+    })
+  })
+
+  it('AC-CF-002: Worker request handler reuses the same Kakao proxy', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      status: 200,
+      headers: new Headers({ 'content-type': 'application/json' }),
+      text: async () => JSON.stringify({ ok: true }),
+    })
+
+    const response = await handleBookSearchRequest(
+      new Request('https://cdri-books.example/api/books?query=책&hack=1'),
+      'server-only-key',
+      fetchMock,
+    )
+
+    expect(isBookSearchProxyPath('/api/books')).toBe(true)
+    expect(isBookSearchProxyPath('/favorites')).toBe(false)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true })
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://dapi.kakao.com/v3/search/book?query=%EC%B1%85',
+      {
+        headers: {
+          Authorization: ['KakaoAK', 'server-only-key'].join(' '),
+        },
+      },
+    )
+  })
+
+  it('rejects non-GET /api/books requests', async () => {
+    const response = await handleBookSearchRequest(
+      new Request('https://cdri-books.example/api/books?query=책', {
+        method: 'POST',
+      }),
+      'server-only-key',
+    )
+
+    expect(response.status).toBe(405)
+    expect(await response.json()).toEqual({
+      message: '허용되지 않은 요청이에요',
     })
   })
 })
