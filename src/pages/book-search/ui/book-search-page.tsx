@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useMachine } from '@xstate/react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
@@ -21,13 +22,13 @@ import {
   toFullSearch,
   toSearchParams,
 } from '@/features/search-books'
+import { searchFlowMachine } from '@/features/search-flow'
 import styles from './book-search-page.module.css'
 
 export function BookSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [history, setHistory] = useState(() => readSearchHistory())
-  const [historyOpen, setHistoryOpen] = useState(false)
-  const [detailOpen, setDetailOpen] = useState(false)
+  const [flow, send] = useMachine(searchFlowMachine)
   const condition = readSearchCondition(searchParams)
   const searchQuery = useQuery({
     ...bookSearchQueryOptions({
@@ -43,8 +44,7 @@ export function BookSearchPage() {
     const nextHistory = addSearchHistory(history, query)
     setHistory(nextHistory)
     writeSearchHistory(nextHistory)
-    setHistoryOpen(false)
-    setDetailOpen(false)
+    send({ type: target ? 'DETAIL_SEARCH' : 'FULL_SEARCH' })
     setSearchParams(
       toSearchParams(target ? toDetailSearch(query, target) : toFullSearch(query)),
     )
@@ -57,19 +57,21 @@ export function BookSearchPage() {
         key={condition?.query ?? ''}
         initialQuery={condition?.query ?? ''}
         onSearch={runSearch}
-        onFocus={() => setHistoryOpen(true)}
-        onBlur={() => setHistoryOpen(false)}
-        onDetailSearch={() => setDetailOpen((open) => !open)}
+        onFocus={() => send({ type: 'FOCUS' })}
+        onBlur={() => send({ type: 'BLUR' })}
+        onDetailSearch={() =>
+          send({ type: flow.matches('popup') ? 'CLOSE_POPUP' : 'OPEN_POPUP' })
+        }
         detailSlot={
-          detailOpen ? (
+          flow.matches('popup') ? (
             <DetailSearchPopup
-              onClose={() => setDetailOpen(false)}
+              onClose={() => send({ type: 'CLOSE_POPUP' })}
               onSearch={runSearch}
             />
           ) : null
         }
         historySlot={
-          historyOpen ? (
+          flow.matches('history') ? (
             <SearchHistoryDropdown
               items={history}
               onSelect={runSearch}
