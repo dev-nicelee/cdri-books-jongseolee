@@ -124,4 +124,11 @@ describe('search box layout', () => {
     expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
     expect(searchFormCss).toContain('min-height: 50px;')
   })
+
+  it('AC-PH-002: clears UA input padding and nudges placeholder text to Figma', () => {
+    expect(searchFormCss).toMatch(/\.input\s*\{[^}]*padding:\s*0/)
+    expect(searchFormCss).toMatch(/\.input\s*\{[^}]*top:\s*1px/)
+    expect(searchFormCss).toContain('padding: 10px 0 10px 10px;')
+    expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
+  })
 })
