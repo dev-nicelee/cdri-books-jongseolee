@@ -43,6 +43,7 @@ globalThis.IntersectionObserver =
 
 if (typeof window !== 'undefined') {
   window.scrollTo = (() => {}) as typeof window.scrollTo
+  HTMLElement.prototype.scrollTo = function scrollTo() {}
 }
 
 export function triggerLoadMore() {

@@ -79,6 +79,18 @@ describe('header navigation', () => {
     expect(headerCss).toContain('background: var(--color-primary);')
   })
 
+  it('AC-STICKY-001: keeps the header sticky without covering the first content', () => {
+    expect(headerCss).toContain('position: sticky;')
+    expect(headerCss).toContain('top: 0;')
+    expect(headerCss).toContain('z-index: 3;')
+    expect(headerCss).toContain('background: var(--color-white);')
+  })
+
+  it('AC-HDRGAP-001: keeps a fixed menu gap below the 1920 Figma header', () => {
+    expect(headerCss).toContain('@media (max-width: 1919px) and (min-width: 769px)')
+    expect(headerCss).toContain('gap: 56px;')
+  })
+
   it('AC-HDRUI-002: uses the same header layout on search and favorites', () => {
     expect(headerCss).toContain('left: 8.33%;')
     expect(headerCss).toContain('left: 39.95%;')

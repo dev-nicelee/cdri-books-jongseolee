@@ -41,11 +41,14 @@ export function SearchScrollRestorer() {
           return
         }
 
+        const scroller = document.getElementById('main-content') ?? window
         const onScroll = () => {
-          noteSearchScroll(window.scrollY)
+          noteSearchScroll(
+            scroller instanceof Window ? window.scrollY : scroller.scrollTop,
+          )
         }
-        window.addEventListener('scroll', onScroll, { passive: true })
-        noteSearchScroll(window.scrollY)
+        scroller.addEventListener('scroll', onScroll, { passive: true })
+        onScroll()
 
         let observer: MutationObserver | undefined
         let frame = 0
@@ -67,7 +70,7 @@ export function SearchScrollRestorer() {
         }
 
         return () => {
-          window.removeEventListener('scroll', onScroll)
+          scroller.removeEventListener('scroll', onScroll)
           observer?.disconnect()
           window.cancelAnimationFrame(frame)
         }

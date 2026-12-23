@@ -110,7 +110,6 @@ describe('keep search state across header menus', () => {
 
   it('AC-SEARCH-KEEP-004: restores the previous search scroll after returning from favorites', async () => {
     const user = userEvent.setup()
-    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     vi.stubGlobal(
       'fetch',
       vi.fn().mockImplementation((input: string) => {
@@ -126,7 +125,12 @@ describe('keep search state across header menus', () => {
     expect(await screen.findByText('테스트 책 11')).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(20)
 
-    Object.defineProperty(window, 'scrollY', { configurable: true, value: 640 })
+    const main = document.getElementById('main-content')
+    const scrollTo = vi.fn()
+    if (main) {
+      main.scrollTo = scrollTo as typeof main.scrollTo
+      Object.defineProperty(main, 'scrollTop', { configurable: true, value: 640 })
+    }
     await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
     scrollTo.mockClear()
     await user.click(screen.getByRole('link', { name: '도서 검색' }))

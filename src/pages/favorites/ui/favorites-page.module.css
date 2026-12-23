@@ -56,3 +56,9 @@
     margin-top: 0;
   }
 }
+
+@media (min-width: 1921px) {
+  .empty {
+    left: calc(50vw - 80px);
+  }
+}
