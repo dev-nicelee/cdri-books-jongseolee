@@ -10,7 +10,7 @@ afterEach(() => {
 })
 
 describe('keyboard and aria', () => {
-  it('AC-A11Y-001: moves focus into the detail search dialog and closes it with Escape', async () => {
+  it('AC-A11Y-001 AC-EFF-003: opens the popup, closes it with Escape, and restores focus', async () => {
     const user = userEvent.setup()
     renderApp('/')
 
