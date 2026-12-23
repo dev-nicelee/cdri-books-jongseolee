@@ -41,10 +41,10 @@
   height: 100%;
 }
 
+/* Figma 검색 헤더 메뉴 글자 ink y 34–50. 20px 줄을 top 32px에 둔다. */
 .link {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 32px;
   width: max-content;
   color: var(--color-title);
   font-size: var(--font-body1-size);
@@ -60,14 +60,14 @@
   left: 46.98%;
 }
 
-/* Figma Active Bar: 메뉴 글자와 같은 left/right, 1px Primary. 헤더 top 70%. */
+/* Figma 검색 헤더 Active Bar ink y 59–60. 메뉴 top 32px 기준 27px 아래. */
 .linkActive::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(var(--header-height) * 0.7 - (var(--header-height) - var(--font-body1-line)) / 2);
-  height: 1px;
+  top: 27px;
+  height: 2px;
   background: var(--color-primary);
 }
 
@@ -104,6 +104,7 @@
 
   .link {
     position: relative;
+    top: auto;
     transform: none;
   }
 
