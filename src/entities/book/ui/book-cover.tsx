@@ -21,11 +21,17 @@ export function BookCover({ src, alt, size }: BookCoverProps) {
     )
   }
 
+  const width = size === 'lg' ? 160 : 48
+  const height = size === 'lg' ? 230 : 68
+
   return (
     <img
       className={size === 'lg' ? styles.coverLg : styles.coverSm}
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
       onError={() => setFailed(true)}
     />
   )
