@@ -83,8 +83,11 @@
   height: 50px;
 }
 
-/* Figma SearchBox Button: 72×35, padding 5px 10px. 입력 50px 안에서 세로 가운데. */
+/* Figma SearchBox Button: 72×35, padding 5px 10px.
+   닫힌 검색창에서 Figma top 249. 입력 위치는 그대로 두고 버튼만 0.61px 내림. */
 .detail .detailButton {
+  position: relative;
+  top: 0.61px;
   box-sizing: border-box;
   width: 72px;
   height: 35px;

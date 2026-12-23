@@ -112,4 +112,10 @@ describe('search box layout', () => {
     expect(searchFormCss).toMatch(/\.form\s*\{[^}]*align-items:\s*flex-start/)
     expect(searchFormCss).toContain('min-height: 50px;')
   })
+
+  it('AC-DBTN-003: nudges the detail button to Figma top 249 without moving the input', () => {
+    expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
+    expect(searchFormCss).toContain('min-height: 50px;')
+    expect(searchPageCss).toContain('padding-top: 60px;')
+  })
 })
