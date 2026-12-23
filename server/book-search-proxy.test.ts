@@ -6,7 +6,7 @@ import {
   createBookSearchProxyMiddleware,
   pickAllowedBookSearchParams,
   proxyBookSearch,
-} from './book-search-proxy.js'
+} from './book-search-proxy'
 
 describe('book search proxy', () => {
   it('AC-PROXY-003: forwards only allowed search params', () => {
