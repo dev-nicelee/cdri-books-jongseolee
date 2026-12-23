@@ -53,6 +53,27 @@ describe('detail search popup layout', () => {
     expect(tokens).toContain('--color-primary: #4880ee;')
     expect(popupTsx).toContain('검색하기')
     expect(popupTsx).toContain('role="combobox"')
+    expect(popupCss).toContain('padding: 2px 0 0 8px;')
+    expect(popupCss).toContain('top: 20px;')
+    expect(popupCss).toContain('right: 8px;')
+  })
+
+  it('AC-DPIN-001: places the condition label and close icon at the Figma insets', () => {
+    expect(popupCss).toMatch(/\.select\s*\{[^}]*padding:\s*2px 0 0 8px/)
+    expect(popupCss).toMatch(/\.close\s*\{[^}]*top:\s*20px/)
+    expect(popupCss).toMatch(/\.close\s*\{[^}]*right:\s*8px/)
+  })
+
+  it('AC-DPIN-002: lifts 검색하기 and keeps the open dropdown above the button', () => {
+    expect(popupCss).toContain('.formMenuOpen')
+    expect(popupCss).toContain('gap: 6px;')
+    expect(popupCss).toMatch(/\.filter\s*\{[^}]*z-index:\s*2/)
+    expect(popupTsx).toContain('styles.formMenuOpen')
+  })
+
+  it('AC-DPIN-003: keeps the popup 360×160', () => {
+    expect(popupCss).toContain('width: 360px;')
+    expect(popupCss).toContain('height: 160px;')
   })
 
   it('AC-DPOP-003: sizes the condition dropdown 100×60 with 30px option rows', () => {
