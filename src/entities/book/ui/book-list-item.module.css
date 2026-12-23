@@ -28,10 +28,13 @@
   background: var(--color-light-gray);
 }
 
+/* Figma 목록 하트: 표지 48×68 기준 left 66.67%, 16×16. */
 .favorite {
   position: absolute;
   top: 0;
-  right: 0;
+  left: 66.67%;
+  width: 16px;
+  height: 16px;
 }
 
 .meta {
