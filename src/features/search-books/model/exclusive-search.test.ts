@@ -1,0 +1,24 @@
+import { describe, expect, it } from 'vitest'
+import { toDetailSearch, toFullSearch } from './exclusive-search'
+import { toSearchParams } from './search-params'
+
+describe('exclusive search', () => {
+  it('AC-EXCL-001: full search drops the previous detail target', () => {
+    const detail = toDetailSearch('하루키', 'person')
+    const full = toFullSearch('하루키')
+
+    expect(detail.target).toBe('person')
+    expect(full.target).toBeUndefined()
+    expect(toSearchParams(full).toString()).toBe('query=%ED%95%98%EB%A3%A8%ED%82%A4')
+    expect(toSearchParams(full).has('target')).toBe(false)
+  })
+
+  it('AC-EXCL-002: a condition cannot keep both a target and a full-search mode', () => {
+    const full = toFullSearch('책')
+    const detail = toDetailSearch('책', 'title')
+
+    expect(Boolean(full.target)).toBe(false)
+    expect(detail.target).toBe('title')
+    expect(Object.keys(full)).toEqual(['query'])
+  })
+})
