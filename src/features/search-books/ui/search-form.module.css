@@ -9,6 +9,8 @@
 
 .field {
   position: relative;
+  /* Figma 닫힌 입력 픽셀 top 240. 레이아웃 top 240.890625를 0.890625px 올림. */
+  top: -0.890625px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -50,8 +52,8 @@
   outline-offset: 2px;
 }
 
-/* Figma 검색기록 열린 면에는 파란 테두리가 없음. 마우스로 연 상태만 숨기고 키보드 포커스는 유지. */
-.field.pointerFocus:has(:global(#search-history-list)):focus-within {
+/* Figma 닫힌 검색창·검색기록 열린 면에는 파란 테두리가 없음. 마우스 포커스만 숨기고 키보드 포커스는 유지. */
+.field.pointerFocus:focus-within {
   outline: none;
 }
 
@@ -84,7 +86,7 @@
 }
 
 /* Figma SearchBox Button: 72×35, padding 5px 10px.
-   닫힌 검색창에서 Figma top 249. 입력 위치는 그대로 두고 버튼만 0.61px 내림. */
+   닫힌 검색창에서 Figma top 249. 입력만 올리고 버튼은 0.61px 내림을 유지. */
 .detail .detailButton {
   position: relative;
   top: 0.61px;

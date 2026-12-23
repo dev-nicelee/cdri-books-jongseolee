@@ -42,6 +42,20 @@ describe('search history', () => {
     expect(screen.getByRole('button', { name: '무라카미 하루키' })).toBeInTheDocument()
   })
 
+  it('AC-FOCUS-004: marks pointer focus when the closed search box is clicked', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    await user.click(input)
+
+    const field = input.closest('form')
+    expect(field?.className).toMatch(/pointerFocus/)
+    expect(screen.queryByRole('list', { name: '검색 기록' })).not.toBeInTheDocument()
+
+    await user.keyboard('{ArrowLeft}')
+    expect(field?.className).not.toMatch(/pointerFocus/)
+  })
+
   it('AC-FOCUS-001: marks pointer focus when history is opened with the mouse', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
