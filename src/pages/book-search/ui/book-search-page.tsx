@@ -25,6 +25,7 @@ import {
   toSearchParams,
 } from '@/features/search-books'
 import { searchFlowMachine } from '@/features/search-flow'
+import { EmptyState, ErrorState } from '@/shared/ui'
 import styles from './book-search-page.module.css'
 
 export function BookSearchPage() {
@@ -87,7 +88,21 @@ export function BookSearchPage() {
           ) : null
         }
       />
-      {condition && searchQuery.data ? (
+      {condition && searchQuery.isPending ? (
+        <p className={styles.status}>검색 결과를 불러오는 중이에요</p>
+      ) : null}
+      {condition && searchQuery.isError ? (
+        <ErrorState
+          message="검색에 실패했어요"
+          onRetry={() => {
+            void searchQuery.refetch()
+          }}
+        />
+      ) : null}
+      {condition && searchQuery.data && searchQuery.data.books.length === 0 ? (
+        <EmptyState message="검색된 결과가 없습니다." />
+      ) : null}
+      {condition && searchQuery.data && searchQuery.data.books.length > 0 ? (
         <div className={styles.results}>
           <p className={styles.count}>
             도서 검색 결과{' '}
