@@ -1,0 +1,23 @@
+/* Figma 접힌 Vector: left 73.04%, right 20%, top 45.83%, bottom 25%, rotate(90deg). */
+.collapsed,
+.expanded {
+  position: absolute;
+  display: block;
+  width: 8px;
+  height: 14px;
+  color: var(--color-ui-gray);
+  pointer-events: none;
+}
+
+.collapsed {
+  left: 73.04%;
+  top: 45.83%;
+  transform: rotate(90deg);
+}
+
+/* Figma 펼친 Vector: width 8px, right 23px, top 41.67%, bottom 29.17%, rotate(-90deg). */
+.expanded {
+  right: 23px;
+  top: 41.67%;
+  transform: rotate(-90deg);
+}

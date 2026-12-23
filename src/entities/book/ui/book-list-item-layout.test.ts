@@ -61,6 +61,37 @@ describe('book list row layout', () => {
     expect(favoritesPage).toContain('<BookListItem')
   })
 
+  it('AC-CHEV-001: replaces the unicode detail arrow with the Figma 8×14 vector', () => {
+    const chevronTsx = readFileSync(
+      resolve(import.meta.dirname, './detail-chevron.tsx'),
+      'utf8',
+    )
+    const chevronCss = readFileSync(
+      resolve(import.meta.dirname, './detail-chevron.module.css'),
+      'utf8',
+    )
+    const detailTsx = readFileSync(
+      resolve(import.meta.dirname, './book-detail.tsx'),
+      'utf8',
+    )
+    expect(rowTsx).toContain('<DetailChevron expanded={false} />')
+    expect(detailTsx).toContain('<DetailChevron expanded />')
+    expect(rowTsx).not.toContain('⌄')
+    expect(detailTsx).not.toContain('⌃')
+    expect(chevronTsx).toContain('width="8"')
+    expect(chevronTsx).toContain('height="14"')
+    expect(chevronTsx).toContain('viewBox="0 0 8 14"')
+    expect(chevronCss).toContain('left: 73.04%;')
+    expect(chevronCss).toContain('top: 45.83%;')
+    expect(chevronCss).toContain('transform: rotate(90deg);')
+    expect(chevronCss).toContain('right: 23px;')
+    expect(chevronCss).toContain('top: 41.67%;')
+    expect(chevronCss).toContain('transform: rotate(-90deg);')
+    expect(tokens).toContain('--color-ui-gray: #b1b8c0;')
+    expect(chevronCss).toContain('color: var(--color-ui-gray);')
+    expect(rowCss).toMatch(/\.action\.detail\s*\{[^}]*padding:\s*16px 0 0 20px/)
+  })
+
   it('AC-ROW-004: uses a 960px content column and Primary buy button color', () => {
     expect(tokens).toContain('--content-max-width: 960px;')
     expect(tokens).toContain('--color-primary: #4880ee;')
