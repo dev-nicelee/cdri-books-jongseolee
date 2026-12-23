@@ -1,0 +1,67 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const tokens = readFileSync(
+  resolve(import.meta.dirname, '../../../app/styles/tokens.css'),
+  'utf8',
+)
+const popupCss = readFileSync(
+  resolve(
+    import.meta.dirname,
+    '../../../features/detail-search/ui/detail-search-popup.module.css',
+  ),
+  'utf8',
+)
+const popupTsx = readFileSync(
+  resolve(
+    import.meta.dirname,
+    '../../../features/detail-search/ui/detail-search-popup.tsx',
+  ),
+  'utf8',
+)
+
+describe('detail search popup layout', () => {
+  it('AC-DPOP-001: sizes the popup 360×160 with white fill, 8px radius, and Figma shadow', () => {
+    expect(popupCss).toContain('width: 360px;')
+    expect(popupCss).toContain('height: 160px;')
+    expect(popupCss).toContain('background: var(--color-white);')
+    expect(popupCss).toContain('border-radius: 8px;')
+    expect(popupCss).toContain(
+      'box-shadow: 0px 4px 14px 6px rgba(151, 151, 151, 0.15);',
+    )
+    expect(popupCss).toContain('width: 20px;')
+    expect(popupCss).toContain('height: 20px;')
+    expect(tokens).toContain('--color-ui-gray: #b1b8c0;')
+    expect(popupCss).toContain('color: var(--color-ui-gray);')
+    expect(popupTsx).toContain('placeholder="검색어 입력"')
+    expect(popupTsx).not.toContain('useEffect')
+  })
+
+  it('AC-DPOP-002: sizes the select 100×36, input 208×36, and 검색하기 312×36', () => {
+    expect(popupCss).toContain('width: 100px;')
+    expect(popupCss).toContain('height: 36px;')
+    expect(popupCss).toContain('width: 208px;')
+    expect(popupCss).toContain('width: 312px;')
+    expect(popupCss).toContain('padding: 5px 10px;')
+    expect(popupCss).toContain('border-bottom: 1px solid var(--color-divider);')
+    expect(popupCss).toContain('border-bottom: 1px solid var(--color-primary);')
+    expect(popupCss).toContain('font-weight: 700;')
+    expect(popupCss).toContain('line-height: 17px;')
+    expect(tokens).toContain('--color-title: #353c49;')
+    expect(tokens).toContain('--color-divider: #d2d6da;')
+    expect(tokens).toContain('--color-primary: #4880ee;')
+    expect(popupTsx).toContain('검색하기')
+    expect(popupTsx).toContain('role="combobox"')
+  })
+
+  it('AC-DPOP-003: sizes the condition dropdown 100×60 with 30px option rows', () => {
+    expect(popupCss).toContain('height: 60px;')
+    expect(popupCss).toContain('height: 30px;')
+    expect(popupCss).toContain('box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);')
+    expect(popupCss).toContain('color: var(--color-subtitle);')
+    expect(tokens).toContain('--color-subtitle: #8d94a0;')
+    expect(popupTsx).toContain('DETAIL_SEARCH_OPTIONS')
+    expect(popupTsx).toContain('role="listbox"')
+  })
+})

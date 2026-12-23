@@ -27,7 +27,8 @@ describe('exclusive search', () => {
     const { router } = renderApp('/')
 
     await user.click(screen.getByRole('button', { name: '상세검색' }))
-    await user.selectOptions(screen.getByRole('combobox'), 'person')
+    await user.click(screen.getByRole('combobox', { name: '검색 조건' }))
+    await user.click(screen.getByRole('option', { name: '저자명' }))
     await user.type(screen.getByLabelText('상세 검색어'), '하루키')
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 

@@ -23,13 +23,17 @@ describe('detail search', () => {
     renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))
 
-    const select = screen.getByRole('combobox')
-    expect(screen.getByRole('option', { name: '제목' })).toBeInTheDocument()
+    const select = screen.getByRole('combobox', { name: '검색 조건' })
+    expect(select).toHaveTextContent('제목')
+    await user.click(select)
     expect(screen.getByRole('option', { name: '저자명' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: '출판사' })).toBeInTheDocument()
 
-    await user.selectOptions(select, 'person')
-    expect(select).toHaveValue('person')
+    await user.click(screen.getByRole('option', { name: '저자명' }))
+    expect(select).toHaveTextContent('저자명')
+    await user.click(select)
+    expect(screen.getByRole('option', { name: '제목' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: '출판사' })).toBeInTheDocument()
   })
 
   it('AC-DSEARCH-003: sends target=person when searching by author', async () => {
@@ -45,7 +49,8 @@ describe('detail search', () => {
 
     const { router } = renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))
-    await user.selectOptions(screen.getByRole('combobox'), 'person')
+    await user.click(screen.getByRole('combobox', { name: '검색 조건' }))
+    await user.click(screen.getByRole('option', { name: '저자명' }))
     await user.type(screen.getByLabelText('상세 검색어'), '하루키')
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 
