@@ -53,15 +53,40 @@ describe('detail search popup layout', () => {
     expect(tokens).toContain('--color-primary: #4880ee;')
     expect(popupTsx).toContain('검색하기')
     expect(popupTsx).toContain('role="combobox"')
-    expect(popupCss).toContain('padding: 2px 0 0 8px;')
+    expect(popupCss).toContain('padding: 2px 6px 0 8px;')
     expect(popupCss).toContain('top: 20px;')
     expect(popupCss).toContain('right: 8px;')
   })
 
   it('AC-DPIN-001: places the condition label and close icon at the Figma insets', () => {
-    expect(popupCss).toMatch(/\.select\s*\{[^}]*padding:\s*2px 0 0 8px/)
+    expect(popupCss).toMatch(/\.select\s*\{[^}]*padding:\s*2px 6px 0 8px/)
     expect(popupCss).toMatch(/\.close\s*\{[^}]*top:\s*20px/)
     expect(popupCss).toMatch(/\.close\s*\{[^}]*right:\s*8px/)
+  })
+
+  it('AC-DPIN-005: insets the placeholder 10px and the chevron 6px from the Figma edges', () => {
+    expect(popupCss).toMatch(/\.input\s*\{[^}]*padding:\s*0 0 0 10px/)
+    expect(popupCss).toMatch(/\.select\s*\{[^}]*padding:\s*2px 6px 0 8px/)
+  })
+
+  it('AC-DPIN-006: leaves a 6px gap between the select underline and the open list', () => {
+    expect(popupCss).toMatch(/\.drop\s*\{[^}]*top:\s*42px/)
+    expect(popupCss).not.toMatch(/\.drop\s*\{[^}]*top:\s*36px/)
+  })
+
+  it('AC-DPIN-007: draws an inset focus ring so it does not cover the input or list', () => {
+    expect(popupCss).toMatch(
+      /\.select:focus-visible,\s*\.option:focus-visible,\s*\.close:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--color-primary\)/,
+    )
+    expect(popupCss).toMatch(
+      /\.select:focus-visible,\s*\.option:focus-visible,\s*\.close:focus-visible\s*\{[^}]*outline-offset:\s*-2px/,
+    )
+    expect(popupCss).toMatch(
+      /\.select:focus-visible,\s*\.option:focus-visible,\s*\.close:focus-visible\s*\{[^}]*border-radius:\s*4px/,
+    )
+    expect(popupCss).not.toMatch(
+      /\.select:focus-visible,\s*\.option:focus-visible,\s*\.close:focus-visible\s*\{[^}]*outline-offset:\s*2px/,
+    )
   })
 
   it('AC-DPIN-002: keeps 검색하기 at the closed position and overlays the open dropdown', () => {
