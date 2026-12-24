@@ -6,10 +6,6 @@ const tokens = readFileSync(
   resolve(import.meta.dirname, '../../../app/styles/tokens.css'),
   'utf8',
 )
-const emptyCss = readFileSync(
-  resolve(import.meta.dirname, './empty-state.module.css'),
-  'utf8',
-)
 const emptyTsx = readFileSync(
   resolve(import.meta.dirname, './empty-state.tsx'),
   'utf8',
@@ -33,10 +29,10 @@ const favoritesPage = readFileSync(
 
 describe('empty state layout', () => {
   it('AC-EMPTY-001: keeps NoData at 160×120 with an 80×80 icon_book illustration', () => {
-    expect(emptyCss).toMatch(/\.empty\s*\{[^}]*width:\s*160px/)
-    expect(emptyCss).toMatch(/\.empty\s*\{[^}]*height:\s*120px/)
-    expect(emptyCss).toMatch(/\.illustration\s*\{[^}]*width:\s*80px/)
-    expect(emptyCss).toMatch(/\.illustration\s*\{[^}]*height:\s*80px/)
+    expect(emptyTsx).toContain('w-[160px]')
+    expect(emptyTsx).toContain('h-[120px]')
+    expect(emptyTsx).toContain('w-[80px]')
+    expect(emptyTsx).toContain('h-[80px]')
     expect(emptyTsx).toContain('icon-book.png')
     expect(emptyTsx).toContain('width={80}')
     expect(emptyTsx).toContain('height={80}')
@@ -57,13 +53,14 @@ describe('empty state layout', () => {
     expect(tokens).toContain('--font-caption-size: 16px;')
     expect(tokens).toContain('--font-caption-weight: 500;')
     expect(tokens).toContain('--font-caption-line: 16px;')
-    expect(emptyCss).toContain('color: var(--color-text);')
-    expect(emptyCss).toContain('font-size: var(--font-caption-size);')
-    expect(emptyCss).toContain('font-weight: var(--font-caption-weight);')
-    expect(emptyCss).toContain('line-height: var(--font-caption-line);')
-    expect(emptyCss).toContain('text-align: center;')
-    expect(emptyCss).toContain('white-space: nowrap;')
-    expect(emptyCss).toMatch(/\.message\s*\{[^}]*margin:\s*24px 0 0/)
+    expect(emptyTsx).toContain('text-text')
+    expect(emptyTsx).toContain('text-[length:var(--font-caption-size)]')
+    expect(emptyTsx).toContain('font-[number:var(--font-caption-weight)]')
+    expect(emptyTsx).toContain('leading-[var(--font-caption-line)]')
+    expect(emptyTsx).toContain('text-center')
+    expect(emptyTsx).toContain('whitespace-nowrap')
+    expect(emptyTsx).toContain('mt-[24px]')
+    expect(emptyTsx).not.toMatch(/#(?:[0-9a-fA-F]{3,8})\b/)
   })
 
   it('AC-EMPTY-003: search empty and favorites empty both render EmptyState', () => {

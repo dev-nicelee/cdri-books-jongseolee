@@ -73,3 +73,25 @@
   --radius-4: 4px;
   --radius-8: 8px;
 }
+
+/* Tailwind v4 theme maps the same Figma tokens so utilities stay in sync
+   with the :root variables used by remaining CSS Modules. */
+@theme {
+  --color-primary: #4880ee;
+  --color-red: #e84118;
+  --color-gray: #dadada;
+  --color-ui-gray: #b1b8c0;
+  --color-light-gray: #f2f4f6;
+  --color-divider: #d2d6da;
+  --color-white: #ffffff;
+  --color-black: #222222;
+  --color-title: #353c49;
+  --color-heading: #1a1e27;
+  --color-text: #6d7582;
+  --color-subtitle: #8d94a0;
+
+  --font-sans: 'Noto Sans KR', sans-serif;
+
+  --radius-4: 4px;
+  --radius-8: 8px;
+}

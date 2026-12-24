@@ -4,7 +4,6 @@ import type {
   MouseEvent,
   ReactNode,
 } from 'react'
-import styles from './button.module.css'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -32,6 +31,19 @@ type ButtonAsLinkProps = CommonProps &
 
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps
 
+const variantClass: Record<ButtonVariant, string> = {
+  primary: 'border-transparent bg-primary text-white',
+  secondary: 'border-transparent bg-light-gray text-title',
+  outline: 'border-gray bg-white text-text',
+  ghost: 'border-transparent bg-transparent text-title',
+}
+
+const sizeClass: Record<ButtonSize, string> = {
+  sm: 'min-h-[32px] px-[var(--space-12)] text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)]',
+  md: 'min-h-[36px] px-[var(--space-16)] text-[length:var(--font-body2-size)] font-[number:var(--font-body2-weight)] leading-[var(--font-body2-line)]',
+  lg: 'min-h-[48px] px-[var(--space-20)] text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)]',
+}
+
 function cx(...values: Array<string | false | undefined>) {
   return values.filter(Boolean).join(' ')
 }
@@ -50,10 +62,10 @@ export function Button(props: ButtonProps) {
 
   const isDisabled = disabled || loading
   const classes = cx(
-    styles.button,
-    styles[variant],
-    styles[size],
-    fullWidth && styles.fullWidth,
+    'inline-flex cursor-pointer items-center justify-center gap-[var(--space-8)] rounded-8 border font-medium leading-[var(--font-caption-line)] disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+    variantClass[variant],
+    sizeClass[size],
+    fullWidth && 'w-full',
     className,
   )
 
@@ -61,12 +73,12 @@ export function Button(props: ButtonProps) {
     <>
       {loading ? (
         <span
-          className={styles.spinner}
+          className="h-[14px] w-[14px] animate-[button-spin_0.7s_linear_infinite] rounded-full border-2 border-current border-r-transparent"
           aria-hidden="true"
           data-testid="button-spinner"
         />
       ) : null}
-      {!loading && icon ? <span className={styles.icon}>{icon}</span> : null}
+      {!loading && icon ? <span className="inline-flex">{icon}</span> : null}
       <span>{children}</span>
     </>
   )

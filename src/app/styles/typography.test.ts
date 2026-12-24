@@ -14,8 +14,8 @@ const favoritesPageCss = readFileSync(
   resolve(import.meta.dirname, '../../pages/favorites/ui/favorites-page.module.css'),
   'utf8',
 )
-const buttonCss = readFileSync(
-  resolve(import.meta.dirname, '../../shared/ui/button/button.module.css'),
+const buttonTsx = readFileSync(
+  resolve(import.meta.dirname, '../../shared/ui/button/button.tsx'),
   'utf8',
 )
 const favoriteCss = readFileSync(
@@ -49,7 +49,7 @@ describe('AC-TYPO-003 header and page title styles', () => {
   })
 
   it('uses Style board Primary for the buy button and Red for a pressed heart', () => {
-    expect(buttonCss).toContain('background: var(--color-primary);')
+    expect(buttonTsx).toContain('bg-primary')
     expect(favoriteCss).toContain('color: var(--color-red);')
   })
 })

@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { createBookSearchProxyMiddleware } from './server/book-search-middleware.ts'
@@ -25,7 +26,7 @@ function bookSearchProxyPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), bookSearchProxyPlugin()],
+  plugins: [react(), tailwindcss(), bookSearchProxyPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),
