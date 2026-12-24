@@ -73,7 +73,7 @@ describe('empty state layout', () => {
     expect(favoritesPage).toContain("from '@/shared/ui'")
   })
 
-  it('places NoData at Figma 1920 left 910px and screen-specific top', () => {
+  it('places NoData at the content center from 1920px with screen-specific top', () => {
     const searchCss = readFileSync(
       resolve(
         import.meta.dirname,
@@ -88,13 +88,15 @@ describe('empty state layout', () => {
       ),
       'utf8',
     )
-    expect(searchCss).toContain('left: 910px;')
+    expect(searchCss).toContain('left: calc(50vw - 80px);')
     expect(searchCss).toContain('top: 459px;')
-    expect(favoritesCss).toContain('left: 910px;')
+    expect(favoritesCss).toContain('left: calc(50vw - 80px);')
     expect(favoritesCss).toContain('top: 345px;')
+    expect(searchCss).not.toContain('left: 910px;')
+    expect(favoritesCss).not.toContain('left: 910px;')
   })
 
-  it('AC-EMPTY-WIDE-001: centers NoData on the content column above 1920px', () => {
+  it('AC-EMPTY-WIDE-001: centers NoData on the content column from 1920px', () => {
     const searchCss = readFileSync(
       resolve(
         import.meta.dirname,
@@ -109,9 +111,10 @@ describe('empty state layout', () => {
       ),
       'utf8',
     )
-    expect(searchCss).toContain('@media (min-width: 1921px)')
-    expect(searchCss).toContain('left: calc(50vw - 80px + 36px);')
-    expect(favoritesCss).toContain('@media (min-width: 1921px)')
+    expect(searchCss).toContain('@media (min-width: 1920px)')
+    expect(searchCss).toContain('left: calc(50vw - 80px);')
+    expect(searchCss).not.toContain('+ 36px')
+    expect(favoritesCss).toContain('@media (min-width: 1920px)')
     expect(favoritesCss).toContain('left: calc(50vw - 80px);')
   })
 })

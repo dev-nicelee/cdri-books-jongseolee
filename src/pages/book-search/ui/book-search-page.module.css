@@ -6,15 +6,12 @@
   margin-inline: auto;
 }
 
-/* Figma 검색 초기 화면(31_18-969): wrap left 516, SearchBox top 188.
-   1920에서 본문 가운데 정렬 left 480, header 80 + padding 48 = 128. */
+/* 1920 이상: 960px 본문 정중앙. 찜 화면과 같이 padding-top 32px. */
 @media (min-width: 1920px) {
   .page {
     box-sizing: border-box;
     width: 960px;
-    margin-left: 36px;
-    margin-right: 0;
-    padding-top: 60px;
+    padding-top: 32px;
   }
 }
 
@@ -41,7 +38,11 @@
 .results {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+}
+
+/* 찜 목록과 같이 수량 줄 아래 36px. */
+.list {
+  margin-top: 36px;
 }
 
 /* Figma 초기 화면: SearchCountText bottom 339, NoData top 459. */
@@ -56,19 +57,13 @@
   align-self: center;
 }
 
-/* Figma NoData: left 910px, top 459px. 1920보다 넓으면 본문 가운데를 따른다. */
+/* 빈 상태: 960px 본문 정중앙. 찜 화면 .empty와 같다. */
 @media (min-width: 1920px) {
   .emptyResults > :last-child {
     position: absolute;
-    left: 910px;
+    left: calc(50vw - 80px);
     top: 459px;
     align-self: auto;
-  }
-}
-
-@media (min-width: 1921px) {
-  .emptyResults > :last-child {
-    left: calc(50vw - 80px + 36px);
   }
 }
 

@@ -79,11 +79,12 @@ describe('search box layout', () => {
     expect(searchPageCss).not.toMatch(/\.results\s*\{[^}]*margin-left/)
   })
 
-  it('AC-SBOX-004: places the search column at Figma left 516px on a 1920px screen', () => {
+  it('AC-SBOX-004: centers the 960px search column on a 1920px screen', () => {
     expect(searchPageCss).toContain('@media (min-width: 1920px)')
-    expect(searchPageCss).toContain('margin-left: 36px;')
+    expect(searchPageCss).toContain('margin-inline: auto;')
     expect(searchPageCss).toContain('width: 960px;')
-    expect(searchPageCss).toContain('padding-top: 60px;')
+    expect(searchPageCss).toContain('padding-top: 32px;')
+    expect(searchPageCss).not.toContain('margin-left: 36px;')
   })
 
   it('AC-DBTN-001: sizes the detail search button at Figma 72×35', () => {
@@ -129,7 +130,7 @@ describe('search box layout', () => {
   it('AC-DBTN-003: keeps the detail button nudge at Figma top 249', () => {
     expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
     expect(searchFormCss).toContain('min-height: 50px;')
-    expect(searchPageCss).toContain('padding-top: 60px;')
+    expect(searchPageCss).toContain('padding-top: 32px;')
   })
 
   it('AC-SBOX-005: lifts only the closed input to Figma pixel top 240', () => {
