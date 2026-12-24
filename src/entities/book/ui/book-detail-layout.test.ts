@@ -64,6 +64,8 @@ describe('book detail accordion layout', () => {
     expect(mobile).toMatch(
       /\.coverWrap\s*\{[^}]*position:\s*relative/,
     )
+    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*left:\s*auto/)
+    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*top:\s*auto/)
     expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*width:\s*210px/)
     expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*height:\s*280px/)
     expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*align-self:\s*center/)
