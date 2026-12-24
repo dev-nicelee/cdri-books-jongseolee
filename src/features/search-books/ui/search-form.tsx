@@ -100,6 +100,7 @@ export function SearchForm({
             ? 'focus-within:outline-none'
             : 'focus-within:outline-2 focus-within:outline-primary focus-within:outline-offset-2'
         }`}
+        autoComplete="off"
         onSubmit={handleSubmit}
         onBlur={handleFieldBlur}
         onPointerDown={() => setPointerFocus(true)}
@@ -135,6 +136,7 @@ export function SearchForm({
             ref={inputRef}
             id="book-search-query"
             className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)] text-black placeholder:text-subtitle focus-visible:outline-none"
+            autoComplete="off"
             value={query}
             placeholder="검색어를 입력하세요"
             aria-controls={historySlot ? 'search-history-list' : undefined}

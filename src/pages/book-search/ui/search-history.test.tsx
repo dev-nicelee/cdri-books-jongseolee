@@ -77,6 +77,22 @@ describe('search history', () => {
     expect(field?.className).not.toContain('focus-within:outline-none')
   })
 
+  it('AC-AUTO-001: keeps autocomplete="off" on the main search input so native suggestions stay hidden', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(
+      SEARCH_HISTORY_STORAGE_KEY,
+      JSON.stringify(['노르웨이 숲']),
+    )
+
+    renderApp('/')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    expect(input).toHaveAttribute('autocomplete', 'off')
+    expect(input.closest('form')).toHaveAttribute('autocomplete', 'off')
+
+    await user.click(input)
+    expect(screen.getByRole('list', { name: '검색 기록' })).toBeInTheDocument()
+  })
+
   it('searches immediately when a history item is clicked', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({
