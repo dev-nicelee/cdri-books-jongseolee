@@ -101,4 +101,12 @@ describe('detail search popup layout', () => {
     expect(popupTsx).toContain('DETAIL_SEARCH_OPTIONS')
     expect(popupTsx).toContain('role="listbox"')
   })
+
+  it('AC-AUTO-002: turns off native autocomplete on the detail search form and input', () => {
+    expect(popupTsx).toMatch(/<form[\s\S]*?autoComplete="off"/)
+    expect(popupTsx).toMatch(/placeholder="검색어 입력"/)
+    expect(popupTsx).toMatch(
+      /<input[\s\S]*?autoComplete="off"[\s\S]*?placeholder="검색어 입력"/,
+    )
+  })
 })

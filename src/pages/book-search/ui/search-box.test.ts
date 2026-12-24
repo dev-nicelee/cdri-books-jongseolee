@@ -155,4 +155,11 @@ describe('search box layout', () => {
     expect(searchFormTsx).toContain('h-[50px]')
     expect(searchFormTsx).toContain('gap-[16px]')
   })
+
+  it('AC-AUTO-001: turns off native autocomplete on the search form and input', () => {
+    expect(searchFormTsx).toMatch(/<form[\s\S]*?autoComplete="off"/)
+    expect(searchFormTsx).toMatch(
+      /id="book-search-query"[\s\S]*?autoComplete="off"/,
+    )
+  })
 })

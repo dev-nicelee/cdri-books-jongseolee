@@ -86,4 +86,14 @@ describe('detail search', () => {
       ).not.toBeInTheDocument()
     })
   })
+
+  it('AC-AUTO-002: keeps autocomplete="off" on the detail search input', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+    await user.click(screen.getByRole('button', { name: '상세검색' }))
+
+    const input = screen.getByLabelText('상세 검색어')
+    expect(input).toHaveAttribute('autocomplete', 'off')
+    expect(input.closest('form')).toHaveAttribute('autocomplete', 'off')
+  })
 })

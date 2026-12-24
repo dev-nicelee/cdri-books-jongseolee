@@ -110,6 +110,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
       </button>
       <form
         className="flex w-[312px] flex-col gap-[16px] max-[768px]:w-full"
+        autoComplete="off"
         onSubmit={handleSubmit}
       >
         <div className="flex h-[36px] w-[312px] items-stretch gap-[4px] max-[768px]:w-full">
@@ -191,6 +192,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
             <span className="sr-only">상세 검색어</span>
             <input
               className="box-border h-[36px] w-[208px] border-0 border-b border-primary bg-transparent p-0 pl-[10px] text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-title placeholder:text-[14px] placeholder:leading-[22px] placeholder:font-medium placeholder:text-subtitle focus-visible:outline-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1"
+              autoComplete="off"
               value={query}
               placeholder="검색어 입력"
               autoFocus
