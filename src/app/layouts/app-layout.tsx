@@ -25,58 +25,58 @@ export function AppLayout() {
         본문으로 건너뛰기
       </a>
       <header className={styles.header}>
-        <Link
-          to="/"
-          className={styles.logo}
-          onClick={() => {
-            resetSearchSession()
-            accordion.resetSearchExpandedBooks()
-            scrollWindowTo(0)
-          }}
-        >
-          CERTICOS BOOKS
-        </Link>
-        <nav className={styles.nav} aria-label="주요 메뉴">
-          <NavLink
-            to={searchHref}
-            end
-            className={({ isActive }) =>
-              isActive
-                ? `${styles.link} ${styles.linkSearch} ${styles.linkActive}`
-                : `${styles.link} ${styles.linkSearch}`
-            }
+        <div className={styles.headerInner}>
+          <Link
+            to="/"
+            className={styles.logo}
             onClick={() => {
-              if (!onSearch) {
-                beginSearchScrollRestore()
-              }
-            }}
-          >
-            도서 검색
-          </NavLink>
-          <NavLink
-            to="/favorites"
-            className={({ isActive }) =>
-              isActive
-                ? `${styles.link} ${styles.linkFavorites} ${styles.linkActive}`
-                : `${styles.link} ${styles.linkFavorites}`
-            }
-            onClick={() => {
-              if (onSearch) {
-                rememberSearchSession(
-                  `${location.pathname}${location.search}`,
-                  readScrollYToRemember(),
-                )
-              }
+              resetSearchSession()
+              accordion.resetSearchExpandedBooks()
               scrollWindowTo(0)
             }}
           >
-            내가 찜한 책
-          </NavLink>
-        </nav>
+            CERTICOS BOOKS
+          </Link>
+          <nav className={styles.nav} aria-label="주요 메뉴">
+            <NavLink
+              to={searchHref}
+              end
+              className={({ isActive }) =>
+                isActive ? `${styles.link} ${styles.linkActive}` : styles.link
+              }
+              onClick={() => {
+                if (!onSearch) {
+                  beginSearchScrollRestore()
+                }
+              }}
+            >
+              도서 검색
+            </NavLink>
+            <NavLink
+              to="/favorites"
+              className={({ isActive }) =>
+                isActive ? `${styles.link} ${styles.linkActive}` : styles.link
+              }
+              onClick={() => {
+                if (onSearch) {
+                  rememberSearchSession(
+                    `${location.pathname}${location.search}`,
+                    readScrollYToRemember(),
+                  )
+                }
+                scrollWindowTo(0)
+              }}
+            >
+              내가 찜한 책
+            </NavLink>
+          </nav>
+        </div>
       </header>
       <main id="main-content" className={styles.main} tabIndex={-1}>
         {onSearch ? <SearchScrollRestorer /> : null}
-        <Outlet context={accordion} />
+        <div className={styles.mainInner}>
+          <Outlet context={accordion} />
+        </div>
       </main>
     </div>
   )

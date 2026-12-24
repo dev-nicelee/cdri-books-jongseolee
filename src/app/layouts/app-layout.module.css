@@ -22,21 +22,31 @@
   top: var(--space-8);
 }
 
-/* Figma Header 1920×80. 로고·메뉴 left는 프레임 대비 % (8.33%→160px, 39.95%→767px, 46.98%→902px). */
+/* 헤더·본문 모두 뷰포트 너비. 세로 스크롤바는 main 오른쪽(뷰포트 끝)에 둔다.
+   scrollbar-gutter로 헤더 960px와 본문 960px 중심을 맞춘다. */
 .header {
   position: sticky;
   top: 0;
   z-index: 3;
   flex: none;
   height: var(--header-height);
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
   background: var(--color-white);
 }
 
+/* A안: 960px 컨테이너 왼쪽 끝에 로고, 메뉴는 컨테이너 정중앙. */
+.headerInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, var(--content-max-width));
+  height: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
 .logo {
-  position: absolute;
-  left: 8.33%;
-  top: 50%;
-  transform: translateY(-50%);
   color: var(--color-title);
   font-size: var(--font-title1-size);
   font-weight: var(--font-title1-weight);
@@ -44,13 +54,17 @@
 }
 
 .nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 56px;
   height: 100%;
 }
 
-/* Figma 검색 헤더 메뉴 글자 ink y 34–50. 20px 줄을 top 32px에 둔다. */
 .link {
-  position: absolute;
-  top: 32px;
+  position: relative;
   width: max-content;
   color: var(--color-title);
   font-size: var(--font-body1-size);
@@ -58,107 +72,67 @@
   line-height: var(--font-body1-line);
 }
 
-.linkSearch {
-  left: 39.95%;
-}
-
-.linkFavorites {
-  left: 46.98%;
-}
-
-/* Figma 검색 헤더 Active Bar ink y 59–60. 메뉴 top 32px 기준 27px 아래. */
 .linkActive::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: 27px;
+  bottom: -8px;
   height: 2px;
   background: var(--color-primary);
 }
 
-/* Figma 본문 960px. 도서 검색과 찜 화면 모두 가운데 정렬. */
+/* 데스크톱: 헤더 아래 80px. 가로는 mainInner가 960px로 제한한다. */
 .main {
   flex: 1;
-  width: min(100%, var(--content-max-width));
+  width: 100%;
   min-height: 0;
+  padding: 80px 0 48px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.mainInner {
+  width: min(100%, var(--content-max-width));
   margin: 0 auto;
-  padding: var(--space-48) 0;
-  overflow: auto;
+  box-sizing: border-box;
 }
 
 @media (max-width: 960px) {
+  .headerInner {
+    padding: 0 var(--space-24);
+  }
+
   .main {
-    padding: var(--space-48) var(--space-24);
-  }
-}
-
-/* 1920 Figma % 배치는 유지하고, 그보다 좁으면 메뉴 간격을 고정한다. */
-@media (max-width: 1919px) and (min-width: 769px) {
-  .header {
-    display: flex;
-    align-items: center;
-    padding: 0 max(24px, 8.33%);
-  }
-
-  .logo {
-    position: static;
-    transform: none;
-    flex: none;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 56px;
-    height: auto;
-    margin: 0 auto;
-  }
-
-  .link {
-    position: relative;
-    top: auto;
-  }
-
-  .linkActive::after {
-    top: auto;
-    bottom: -8px;
+    padding: 80px var(--space-24) 48px;
   }
 }
 
 /* Figma에는 데스크톱만 있어서, 768px 아래는 헤더가 줄바꿈되고 본문 여백을 줄인다. */
 @media (max-width: 768px) {
   .header {
-    display: flex;
+    height: auto;
+    min-height: var(--header-height);
+    overflow: hidden;
+  }
+
+  .headerInner {
     flex-wrap: wrap;
-    align-items: center;
     gap: var(--space-12);
     height: auto;
     min-height: var(--header-height);
     padding: var(--space-12) var(--space-16) var(--space-16);
-    overflow: hidden;
-  }
-
-  .logo {
-    position: static;
-    transform: none;
-  }
-
-  .link {
-    position: relative;
-    top: auto;
-    transform: none;
   }
 
   .nav {
-    display: flex;
-    align-items: center;
+    position: static;
+    transform: none;
     gap: var(--space-16);
     height: auto;
   }
 
   .linkActive::after {
-    top: auto;
     bottom: 2px;
   }
 
