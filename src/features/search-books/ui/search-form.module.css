@@ -62,9 +62,7 @@
   min-width: 0;
   width: 100%;
   /* Chrome 기본 padding 1px 2px가 placeholder를 오른쪽으로 민다.
-     Figma Caption top 258에 맞추려고 글자만 1px 내린다. 입력 상자 위치는 그대로. */
-  position: relative;
-  top: 1px;
+     글자는 .inputRow의 align-items: center로 돋보기와 세로 중앙을 맞춘다. */
   padding: 0;
   border: 0;
   background: transparent;

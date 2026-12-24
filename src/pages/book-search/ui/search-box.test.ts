@@ -59,10 +59,10 @@ describe('search box layout', () => {
   it('AC-ICON-001: draws the 30×30 search icon to the Figma vector inset', () => {
     expect(searchFormTsx).toContain('viewBox="0 0 30 30"')
     expect(searchFormTsx).toContain('cx="13.9"')
-    expect(searchFormTsx).toContain('cy="13.9"')
+    expect(searchFormTsx).toContain('cy="14.9"')
     expect(searchFormTsx).toContain('r="7.8"')
     expect(searchFormTsx).toContain('strokeWidth="2.2"')
-    expect(searchFormTsx).toContain('d="M19.4 19.4 23.8 23.8"')
+    expect(searchFormTsx).toContain('d="M19.4 20.4 23.8 24.8"')
     expect(searchFormTsx).toContain('strokeLinecap="round"')
     expect(searchFormCss).toContain('width: 30px;')
     expect(searchFormCss).toContain('height: 30px;')
@@ -144,10 +144,18 @@ describe('search box layout', () => {
     expect(searchFormCss).toContain('min-height: 50px;')
   })
 
-  it('AC-PH-002: clears UA input padding and nudges placeholder text to Figma', () => {
+  it('AC-PH-002: clears UA input padding without a vertical text nudge', () => {
     expect(searchFormCss).toMatch(/\.input\s*\{[^}]*padding:\s*0/)
-    expect(searchFormCss).toMatch(/\.input\s*\{[^}]*top:\s*1px/)
+    expect(searchFormCss).not.toMatch(/\.input\s*\{[^}]*top:\s*1px/)
+    expect(searchFormCss).toMatch(/\.inputRow\s*\{[^}]*align-items:\s*center/)
     expect(searchFormCss).toContain('padding: 10px 0 10px 10px;')
     expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
+  })
+
+  it('AC-SBOX-006: keeps the search icon and input on the same vertical center', () => {
+    expect(searchFormCss).toMatch(/\.inputRow\s*\{[^}]*align-items:\s*center/)
+    expect(searchFormCss).toMatch(/\.icon\s*\{[^}]*height:\s*30px/)
+    expect(searchFormCss).not.toMatch(/\.input\s*\{[^}]*position:\s*relative/)
+    expect(searchFormTsx).toContain('viewBox="0 0 30 30"')
   })
 })
