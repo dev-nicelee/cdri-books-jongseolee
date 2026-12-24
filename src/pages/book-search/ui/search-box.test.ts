@@ -158,4 +158,14 @@ describe('search box layout', () => {
     expect(searchFormCss).not.toMatch(/\.input\s*\{[^}]*position:\s*relative/)
     expect(searchFormTsx).toContain('viewBox="0 0 30 30"')
   })
+
+  it('AC-MOBILE-003: sits 상세검색 close under the search pill on mobile', () => {
+    const mobile = searchFormCss.slice(
+      searchFormCss.indexOf('@media (max-width: 768px)'),
+    )
+    expect(mobile).toMatch(/\.form\s*\{[^}]*gap:\s*10px/)
+    expect(mobile).toMatch(/\.detail\s*\{[^}]*height:\s*auto/)
+    expect(searchFormCss).toMatch(/\.detail\s*\{[^}]*height:\s*50px/)
+    expect(searchFormCss).toMatch(/\.form\s*\{[^}]*gap:\s*16px/)
+  })
 })

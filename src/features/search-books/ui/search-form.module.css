@@ -124,6 +124,7 @@
   .form {
     width: 100%;
     flex-wrap: wrap;
+    gap: 10px;
   }
 
   .field {
@@ -133,5 +134,6 @@
 
   .detail {
     margin-left: auto;
+    height: auto;
   }
 }
