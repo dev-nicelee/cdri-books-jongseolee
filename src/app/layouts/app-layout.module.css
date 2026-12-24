@@ -139,7 +139,7 @@
   }
 
   .linkActive::after {
-    bottom: 2px;
+    bottom: -6px;
   }
 
   .main {

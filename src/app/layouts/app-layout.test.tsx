@@ -96,6 +96,15 @@ describe('header navigation', () => {
     expect(headerCss).toContain('background: var(--color-primary);')
   })
 
+  it('AC-HDRUI-004: drops the mobile active underline below the label instead of crossing it', () => {
+    expect(headerCss).toMatch(
+      /@media \(max-width: 768px\) \{[\s\S]*\.linkActive::after \{[^}]*bottom:\s*-6px/,
+    )
+    expect(headerCss).not.toMatch(
+      /@media \(max-width: 768px\) \{[\s\S]*\.linkActive::after \{[^}]*bottom:\s*2px/,
+    )
+  })
+
   it('AC-STICKY-001: keeps the header sticky without covering the first content', () => {
     expect(headerCss).toContain('position: sticky;')
     expect(headerCss).toContain('top: 0;')
