@@ -1,12 +1,13 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMachine } from '@xstate/react'
-import { useRef, useState } from 'react'
+import { memo, useRef, useState } from 'react'
 import { useOutletContext, useSearchParams } from 'react-router-dom'
 import {
   BOOK_SEARCH_PAGE_SIZE,
   BookListItem,
   bookSearchInfiniteQueryOptions,
   useFavorites,
+  type Book,
   type BookSearchTarget,
 } from '@/entities/book'
 import { DetailSearchPopup } from '@/features/detail-search'
@@ -36,6 +37,37 @@ type BookAccordionOutletContext = {
   toggleBookExpanded: (bookId: string) => void
   resetSearchExpandedBooks: () => void
 }
+
+type SearchBookRowProps = {
+  book: Book
+  expanded: boolean
+  favorite: boolean
+  onToggleExpand: (bookId: string) => void
+  onToggleFavorite: (book: Book) => void
+}
+
+const SearchBookRow = memo(function SearchBookRow({
+  book,
+  expanded,
+  favorite,
+  onToggleExpand,
+  onToggleFavorite,
+}: SearchBookRowProps) {
+  return (
+    <BookListItem
+      book={book}
+      expanded={expanded}
+      onToggle={() => onToggleExpand(book.id)}
+      favoriteSlot={
+        <ToggleFavorite
+          pressed={favorite}
+          title={book.title}
+          onToggle={() => onToggleFavorite(book)}
+        />
+      }
+    />
+  )
+})
 
 export function BookSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -175,18 +207,13 @@ export function BookSearchPage() {
           </p>
           <div className={styles.list}>
             {books.map((book) => (
-              <BookListItem
+              <SearchBookRow
                 key={book.id}
                 book={book}
                 expanded={accordion.isBookExpanded(book.id)}
-                onToggle={() => accordion.toggleBookExpanded(book.id)}
-                favoriteSlot={
-                  <ToggleFavorite
-                    pressed={favorites.isFavorite(book)}
-                    title={book.title}
-                    onToggle={() => favorites.toggle(book)}
-                  />
-                }
+                favorite={favorites.isFavorite(book)}
+                onToggleExpand={accordion.toggleBookExpanded}
+                onToggleFavorite={favorites.toggle}
               />
             ))}
           </div>

@@ -39,4 +39,17 @@ describe('BookListItem', () => {
       screen.getByRole('button', { name: '미움받을 용기 상세보기' }),
     ).toBeInTheDocument()
   })
+
+  it('AC-PERF-IMG-001: decodes the cover image asynchronously', () => {
+    render(<BookListItem book={book} />)
+
+    expect(screen.getByRole('img', { name: '미움받을 용기 표지' })).toHaveAttribute(
+      'decoding',
+      'async',
+    )
+    expect(screen.getByRole('img', { name: '미움받을 용기 표지' })).toHaveAttribute(
+      'loading',
+      'lazy',
+    )
+  })
 })
