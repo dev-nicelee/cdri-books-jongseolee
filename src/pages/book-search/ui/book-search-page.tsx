@@ -30,7 +30,6 @@ import {
 } from '@/features/search-books'
 import { searchFlowMachine } from '@/features/search-flow'
 import { EmptyState, ErrorState } from '@/shared/ui'
-import styles from './book-search-page.module.css'
 
 type BookAccordionOutletContext = {
   isBookExpanded: (bookId: string) => boolean
@@ -45,6 +44,9 @@ type SearchBookRowProps = {
   onToggleExpand: (bookId: string) => void
   onToggleFavorite: (book: Book) => void
 }
+
+const countClass =
+  'm-0 flex items-start gap-[var(--space-16)] text-[length:var(--font-body-regular-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-body-regular-line)] text-title'
 
 const SearchBookRow = memo(function SearchBookRow({
   book,
@@ -134,9 +136,11 @@ export function BookSearchPage() {
   }
 
   return (
-    <section className={styles.page}>
-      <div className={styles.searchBox}>
-        <h1 className={styles.title}>도서 검색</h1>
+    <section className="flex w-full flex-col gap-[var(--space-24)]">
+      <div className="flex min-h-[102.9px] w-[568px] max-w-full flex-col gap-[28.9px] max-[768px]:min-h-0 max-[768px]:w-full max-[768px]:gap-[var(--space-16)]">
+        <h1 className="m-0 text-left text-[length:var(--font-title2-size)] font-[number:var(--font-title2-weight)] leading-[var(--font-title2-line)] text-heading">
+          도서 검색
+        </h1>
         <SearchForm
           key={condition?.query ?? ''}
           initialQuery={condition?.query ?? ''}
@@ -172,7 +176,7 @@ export function BookSearchPage() {
         />
       </div>
       {condition && searchQuery.isPending ? (
-        <p className={styles.status} role="status">
+        <p className="m-0 text-center text-text" role="status">
           검색 결과를 불러오는 중이에요
         </p>
       ) : null}
@@ -187,25 +191,25 @@ export function BookSearchPage() {
       {(!condition ||
         (searchQuery.data && books.length === 0)) &&
       !(condition && (searchQuery.isPending || isInitialError)) ? (
-        <div className={styles.emptyResults}>
-          <p className={styles.count} aria-live="polite">
+        <div className="flex flex-col items-stretch gap-[120px] [&>:last-child]:self-center">
+          <p className={countClass} aria-live="polite">
             <span>도서 검색 결과</span>{' '}
-            <span className={styles.countValue}>
-              총 <span className={styles.countNumber}>{condition ? totalCount : 0}</span>건
+            <span className="text-title">
+              총 <span className="text-primary">{condition ? totalCount : 0}</span>건
             </span>
           </p>
           <EmptyState message="검색된 결과가 없습니다." />
         </div>
       ) : null}
       {condition && books.length > 0 ? (
-        <div className={styles.results}>
-          <p className={styles.count} aria-live="polite">
+        <div className="flex flex-col">
+          <p className={countClass} aria-live="polite">
             <span>도서 검색 결과</span>{' '}
-            <span className={styles.countValue}>
-              총 <span className={styles.countNumber}>{totalCount}</span>건
+            <span className="text-title">
+              총 <span className="text-primary">{totalCount}</span>건
             </span>
           </p>
-          <div className={styles.list}>
+          <div className="mt-[36px]">
             {books.map((book) => (
               <SearchBookRow
                 key={book.id}
@@ -223,7 +227,7 @@ export function BookSearchPage() {
             onLoadMore={loadMore}
           />
           {searchQuery.isFetchingNextPage ? (
-            <p className={styles.status} role="status">
+            <p className="m-0 text-center text-text" role="status">
               검색 결과를 더 불러오는 중이에요
             </p>
           ) : null}

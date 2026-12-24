@@ -5,8 +5,8 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { renderApp } from '@/test/render-app'
 
-const headerCss = readFileSync(
-  resolve(import.meta.dirname, './app-layout.module.css'),
+const layoutTsx = readFileSync(
+  resolve(import.meta.dirname, './app-layout.tsx'),
   'utf8',
 )
 const tokens = readFileSync(
@@ -22,6 +22,8 @@ describe('header navigation', () => {
       '#main-content',
     )
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content')
+    expect(layoutTsx).toContain('top-[-48px]')
+    expect(layoutTsx).toContain('focus:top-[var(--space-8)]')
   })
 
   it('AC-UI-002: underlines 도서 검색 on / and 내가 찜한 책 on /favorites', () => {
@@ -54,100 +56,86 @@ describe('header navigation', () => {
     expect(tokens).toContain('--header-height: 80px;')
     expect(tokens).toContain('--color-white: #ffffff;')
     expect(tokens).toContain('--content-max-width: 960px;')
-    expect(headerCss).toMatch(/\.header\s*\{[^}]*width:\s*100%/)
-    expect(headerCss).toContain('height: var(--header-height);')
-    expect(headerCss).toContain('background: var(--color-white);')
-    expect(headerCss).toMatch(/\.headerInner\s*\{[^}]*width:\s*100%/)
-    expect(headerCss).not.toMatch(
-      /\.headerInner\s*\{[^}]*width:\s*min\(100%, var\(--content-max-width\)\)/,
+    expect(layoutTsx).toContain('h-[var(--header-height)] w-full')
+    expect(layoutTsx).toContain('bg-white')
+    expect(layoutTsx).toContain('relative box-border h-full w-full')
+    expect(layoutTsx).not.toContain(
+      'relative box-border h-full w-[min(100%,var(--content-max-width))]',
     )
   })
 
   it('AC-HDR-002: places the logo at the Figma left and centers the menu on the 960px axis with a 56px gap', () => {
-    expect(headerCss).toContain('left: max(24px, min(8.33%, calc(50% - 348px)));')
-    expect(headerCss).toContain('8.33%')
-    expect(headerCss).toMatch(/\.logo\s*\{[^}]*top:\s*50%/)
-    expect(headerCss).toMatch(
-      /\.logo\s*\{[^}]*transform:\s*translateY\(-50%\)/,
+    expect(layoutTsx).toContain(
+      'left-[max(24px,min(8.33%,calc(50%-348px)))]',
     )
-    expect(headerCss).toMatch(/\.nav\s*\{[^}]*position:\s*absolute/)
-    expect(headerCss).toMatch(/\.nav\s*\{[^}]*left:\s*50%/)
-    expect(headerCss).toMatch(/\.nav\s*\{[^}]*top:\s*50%/)
-    expect(headerCss).toMatch(
-      /\.nav\s*\{[^}]*transform:\s*translate\(-50%,\s*-50%\)/,
-    )
-    expect(headerCss).toMatch(/\.nav\s*\{[^}]*gap:\s*56px/)
-    expect(headerCss).not.toContain('left: 39.95%;')
-    expect(headerCss).not.toContain('left: 46.98%;')
+    expect(layoutTsx).toContain('8.33%')
+    expect(layoutTsx).toContain('top-1/2')
+    expect(layoutTsx).toContain('-translate-y-1/2')
+    expect(layoutTsx).toContain('absolute top-1/2 left-1/2')
+    expect(layoutTsx).toContain('-translate-x-1/2 -translate-y-1/2')
+    expect(layoutTsx).toContain('gap-[56px]')
+    expect(layoutTsx).not.toContain('left-[39.95%]')
+    expect(layoutTsx).not.toContain('left-[46.98%]')
   })
 
   it('AC-HDR-003: draws the current menu underline as wide as the label in Primary', () => {
     expect(tokens).toContain('--color-primary: #4880ee;')
-    expect(headerCss).toContain('width: max-content;')
-    expect(headerCss).toContain('.linkActive::after')
-    expect(headerCss).toContain('left: 0;')
-    expect(headerCss).toContain('right: 0;')
-    expect(headerCss).toContain('background: var(--color-primary);')
+    expect(layoutTsx).toContain('w-max')
+    expect(layoutTsx).toContain("after:content-['']")
+    expect(layoutTsx).toContain('after:left-0')
+    expect(layoutTsx).toContain('after:right-0')
+    expect(layoutTsx).toContain('after:bg-primary')
   })
 
   it('AC-HDRUI-001: draws a 2px Primary underline below the active header menu', () => {
-    expect(headerCss).toMatch(/\.linkActive::after\s*\{[^}]*bottom:\s*-8px/)
-    expect(headerCss).toMatch(/\.linkActive::after\s*\{[^}]*height:\s*2px/)
-    expect(headerCss).toContain('background: var(--color-primary);')
+    expect(layoutTsx).toContain('after:bottom-[-8px]')
+    expect(layoutTsx).toContain('after:h-[2px]')
+    expect(layoutTsx).toContain('after:bg-primary')
   })
 
   it('AC-HDRUI-004: drops the mobile active underline below the label instead of crossing it', () => {
-    expect(headerCss).toMatch(
-      /@media \(max-width: 768px\) \{[\s\S]*\.linkActive::after \{[^}]*bottom:\s*-6px/,
-    )
-    expect(headerCss).not.toMatch(
-      /@media \(max-width: 768px\) \{[\s\S]*\.linkActive::after \{[^}]*bottom:\s*2px/,
-    )
+    expect(layoutTsx).toContain('max-[768px]:after:bottom-[-6px]')
+    expect(layoutTsx).not.toContain('max-[768px]:after:bottom-[2px]')
   })
 
   it('AC-STICKY-001: keeps the header sticky without covering the first content', () => {
-    expect(headerCss).toContain('position: sticky;')
-    expect(headerCss).toContain('top: 0;')
-    expect(headerCss).toContain('z-index: 3;')
-    expect(headerCss).toContain('background: var(--color-white);')
+    expect(layoutTsx).toContain('sticky top-0')
+    expect(layoutTsx).toContain('z-[3]')
+    expect(layoutTsx).toContain('bg-white')
   })
 
   it('AC-HDRGAP-001: keeps a fixed 56px menu gap on wide desktop', () => {
-    expect(headerCss).toContain('gap: 56px;')
+    expect(layoutTsx).toContain('gap-[56px]')
   })
 
   it('AC-HDR-B-003: keeps the logo from overlapping the centered menu on tight desktop widths', () => {
-    expect(headerCss).toContain(
-      'left: max(24px, min(8.33%, calc(50% - 348px)));',
+    expect(layoutTsx).toContain(
+      'left-[max(24px,min(8.33%,calc(50%-348px)))]',
     )
-    expect(headerCss).toContain('gap: 56px;')
+    expect(layoutTsx).toContain('gap-[56px]')
   })
 
   it('AC-HDRUI-002: uses the same header layout on search and favorites', () => {
-    expect(headerCss).toContain('.headerInner')
-    expect(headerCss).toContain('left: 50%;')
-    expect(headerCss).toContain('8.33%')
-    expect(headerCss).toContain('gap: 56px;')
-    expect(headerCss).toContain('height: var(--header-height);')
+    expect(layoutTsx).toContain('relative box-border h-full w-full')
+    expect(layoutTsx).toContain('left-1/2')
+    expect(layoutTsx).toContain('8.33%')
+    expect(layoutTsx).toContain('gap-[56px]')
+    expect(layoutTsx).toContain('h-[var(--header-height)]')
     expect(tokens).toContain('--header-height: 80px;')
   })
 
   it('AC-LAYOUT-SCROLL-001: scrolls main on the viewport edge and keeps a 960px inner column', () => {
-    expect(headerCss).toMatch(/\.main\s*\{[^}]*width:\s*100%/)
-    expect(headerCss).toMatch(/\.main\s*\{[^}]*overflow-y:\s*auto/)
-    expect(headerCss).toMatch(/\.main\s*\{[^}]*overflow-x:\s*hidden/)
-    expect(headerCss).toMatch(
-      /\.mainInner\s*\{[^}]*width:\s*min\(100%, var\(--content-max-width\)\)/,
-    )
-    expect(headerCss).not.toMatch(/\.main\s*\{[^}]*overflow:\s*auto/)
+    expect(layoutTsx).toContain('min-h-0 w-full flex-1')
+    expect(layoutTsx).toContain('overflow-y-auto')
+    expect(layoutTsx).toContain('overflow-x-hidden')
+    expect(layoutTsx).toContain('w-[min(100%,var(--content-max-width))]')
+    expect(layoutTsx).not.toContain('overflow-auto')
   })
 
   it('AC-LAYOUT-GAP-001: keeps an 80px desktop gap between the header and page content', () => {
-    expect(headerCss).toMatch(/\.main\s*\{[^}]*padding:\s*80px 0 48px/)
-    expect(headerCss).toContain('@media (max-width: 960px)')
-    expect(headerCss).toMatch(
-      /@media \(max-width: 960px\) \{[\s\S]*\.main \{[^}]*padding:\s*80px var\(--space-24\) 48px/,
-    )
+    expect(layoutTsx).toContain('pt-[80px] pb-[48px]')
+    expect(layoutTsx).toContain('max-[960px]:px-[var(--space-24)]')
+    expect(layoutTsx).toContain('max-[768px]:py-[var(--space-24)]')
   })
 
   it('AC-UI-003: moves between the two screens from the header and supports back', async () => {

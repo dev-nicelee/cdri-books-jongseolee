@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const layoutCss = readFileSync(
-  resolve(import.meta.dirname, '../layouts/app-layout.module.css'),
+const layoutTsx = readFileSync(
+  resolve(import.meta.dirname, '../layouts/app-layout.tsx'),
   'utf8',
 )
 const rowTsx = readFileSync(
@@ -28,14 +28,19 @@ const popupTsx = readFileSync(
   ),
   'utf8',
 )
+const searchPageTsx = readFileSync(
+  resolve(import.meta.dirname, '../../pages/book-search/ui/book-search-page.tsx'),
+  'utf8',
+)
 
 describe('AC-RESP-001 mobile layout rules', () => {
   it('keeps a 768px breakpoint in the screens that overflow on a narrow viewport', () => {
-    expect(layoutCss).toContain('@media (max-width: 768px)')
+    expect(layoutTsx).toContain('max-[768px]:')
     expect(rowTsx).toContain('max-[768px]:')
     expect(detailTsx).toContain('max-[768px]:')
     expect(searchFormTsx).toContain('max-[768px]:')
     expect(popupTsx).toContain('max-[768px]:')
+    expect(searchPageTsx).toContain('max-[768px]:')
   })
 
   it('AC-MOBILE-001: keeps mobile detail cover positioning inside the 768px query', () => {

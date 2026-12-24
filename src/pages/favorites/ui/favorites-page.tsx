@@ -9,7 +9,6 @@ import {
 import { LoadMoreSentinel } from '@/features/load-more-books'
 import { ToggleFavorite } from '@/features/toggle-favorite'
 import { EmptyState } from '@/shared/ui'
-import styles from './favorites-page.module.css'
 
 type BookAccordionOutletContext = {
   isBookExpanded: (bookId: string) => boolean
@@ -55,20 +54,25 @@ export function FavoritesPage() {
   const hasMore = visibleCount < favorites.favorites.length
 
   return (
-    <section className={styles.page}>
-      <h1 className={styles.title}>내가 찜한 책</h1>
-      <p className={styles.count} aria-live="polite">
+    <section className="flex w-full flex-col">
+      <h1 className="mt-0 mb-[var(--space-16)] text-[length:var(--font-title2-size)] font-[number:var(--font-title2-weight)] leading-[var(--font-title2-line)] text-heading">
+        내가 찜한 책
+      </h1>
+      <p
+        className="m-0 flex items-start gap-[var(--space-16)] text-[length:var(--font-body-regular-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-body-regular-line)] text-title"
+        aria-live="polite"
+      >
         <span>찜한 책</span>{' '}
-        <span className={styles.countValue}>
-          총 <span className={styles.countNumber}>{favorites.favorites.length}</span>건
+        <span className="text-title">
+          총 <span className="text-primary">{favorites.favorites.length}</span>건
         </span>
       </p>
       {favorites.favorites.length === 0 ? (
-        <div className={styles.empty}>
+        <div className="mt-[93px] flex justify-center">
           <EmptyState message="찜한 책이 없습니다." />
         </div>
       ) : (
-        <div className={styles.list}>
+        <div className="mt-[36px]">
           {visibleFavorites.map((book) => (
             <FavoriteBookRow
               key={book.id}

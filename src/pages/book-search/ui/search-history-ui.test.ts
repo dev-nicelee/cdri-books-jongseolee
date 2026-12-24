@@ -69,15 +69,13 @@ describe('search history dropdown layout', () => {
   })
 
   it('AC-HISTPOS-001: keeps the title-to-input gap so opening history does not lift the input', () => {
-    const searchPageCss = readFileSync(
-      resolve(import.meta.dirname, './book-search-page.module.css'),
+    const searchPageTsx = readFileSync(
+      resolve(import.meta.dirname, './book-search-page.tsx'),
       'utf8',
     )
-    expect(searchPageCss).toMatch(/\.searchBox\s*\{[^}]*gap:\s*28\.9px/)
-    expect(searchPageCss).not.toMatch(
-      /\.searchBox\s*\{[^}]*justify-content:\s*space-between/,
-    )
-    expect(searchPageCss).toContain('min-height: 102.9px;')
+    expect(searchPageTsx).toContain('gap-[28.9px]')
+    expect(searchPageTsx).not.toContain('justify-between')
+    expect(searchPageTsx).toContain('min-h-[102.9px]')
   })
 
   it('AC-FOCUS-001: hides the mouse-open history outline and keeps keyboard focus visible', () => {
