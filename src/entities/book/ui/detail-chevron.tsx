@@ -4,22 +4,22 @@ type DetailChevronProps = {
   expanded: boolean
 }
 
-// Figma 상세보기 Vector: 접히면 8×14를 rotate(90deg), 펼치면 rotate(-90deg).
+// Figma 상세보기 Vector: 14×8 아래 방향 화살표. 펼치면 중심 기준 180deg.
 export function DetailChevron({ expanded }: DetailChevronProps) {
   return (
     <svg
       className={expanded ? styles.expanded : styles.collapsed}
-      width="8"
-      height="14"
-      viewBox="0 0 8 14"
+      width="14"
+      height="8"
+      viewBox="0 0 14 8"
       fill="none"
       aria-hidden="true"
       focusable="false"
     >
       <path
-        d="M1.35 1.35 6.55 7 1.35 12.65"
+        d="M1.05 1.2 7 6.7 12.95 1.2"
         stroke="currentColor"
-        strokeWidth="2.15"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
