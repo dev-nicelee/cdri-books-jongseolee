@@ -73,7 +73,7 @@ describe('empty state layout', () => {
     expect(favoritesPage).toContain("from '@/shared/ui'")
   })
 
-  it('places NoData at the content center from 1920px with screen-specific top', () => {
+  it('places NoData in the page flow, centered in the content column', () => {
     const searchCss = readFileSync(
       resolve(
         import.meta.dirname,
@@ -88,15 +88,17 @@ describe('empty state layout', () => {
       ),
       'utf8',
     )
-    expect(searchCss).toContain('left: calc(50vw - 80px);')
-    expect(searchCss).toContain('top: 459px;')
-    expect(favoritesCss).toContain('left: calc(50vw - 80px);')
-    expect(favoritesCss).toContain('top: 345px;')
+    expect(searchCss).toMatch(
+      /\.emptyResults > :last-child\s*\{[^}]*align-self:\s*center/,
+    )
+    expect(favoritesCss).toMatch(/\.empty\s*\{[^}]*justify-content:\s*center/)
+    expect(searchCss).not.toContain('left: calc(50vw - 80px);')
+    expect(favoritesCss).not.toContain('left: calc(50vw - 80px);')
     expect(searchCss).not.toContain('left: 910px;')
     expect(favoritesCss).not.toContain('left: 910px;')
   })
 
-  it('AC-EMPTY-WIDE-001: centers NoData on the content column from 1920px', () => {
+  it('AC-EMPTY-WIDE-001: centers NoData on the content column without 1920px absolute offsets', () => {
     const searchCss = readFileSync(
       resolve(
         import.meta.dirname,
@@ -111,10 +113,11 @@ describe('empty state layout', () => {
       ),
       'utf8',
     )
-    expect(searchCss).toContain('@media (min-width: 1920px)')
-    expect(searchCss).toContain('left: calc(50vw - 80px);')
+    expect(searchCss).not.toContain('@media (min-width: 1920px)')
+    expect(favoritesCss).not.toContain('@media (min-width: 1920px)')
     expect(searchCss).not.toContain('+ 36px')
-    expect(favoritesCss).toContain('@media (min-width: 1920px)')
-    expect(favoritesCss).toContain('left: calc(50vw - 80px);')
+    expect(searchCss).toContain('align-self: center;')
+    expect(favoritesCss).toContain('justify-content: center;')
   })
 })
+

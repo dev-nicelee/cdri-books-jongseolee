@@ -2,17 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
-  width: min(100%, 960px);
-  margin-inline: auto;
-}
-
-/* 1920 이상: 960px 본문 정중앙. 찜 화면과 같이 padding-top 32px. */
-@media (min-width: 1920px) {
-  .page {
-    box-sizing: border-box;
-    width: 960px;
-    padding-top: 32px;
-  }
+  width: 100%;
 }
 
 /* Figma SearchBox 568×102.9. 제목 24px + 간격 28.9px + 입력 50px.
@@ -55,16 +45,6 @@
 
 .emptyResults > :last-child {
   align-self: center;
-}
-
-/* 빈 상태: 960px 본문 정중앙. 찜 화면 .empty와 같다. */
-@media (min-width: 1920px) {
-  .emptyResults > :last-child {
-    position: absolute;
-    left: calc(50vw - 80px);
-    top: 459px;
-    align-self: auto;
-  }
 }
 
 /* Figma SearchCountText: 라벨과 수량 사이 16px, 숫자만 Primary. */

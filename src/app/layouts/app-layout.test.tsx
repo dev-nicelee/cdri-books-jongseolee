@@ -50,17 +50,26 @@ describe('header navigation', () => {
     favorites.unmount()
   })
 
-  it('AC-HDR-001: keeps the header 80px tall with a white background and the logo at 8.33%', () => {
+  it('AC-HDR-001: keeps the header 80px tall with a white background and a 960px inner container', () => {
     expect(tokens).toContain('--header-height: 80px;')
     expect(tokens).toContain('--color-white: #ffffff;')
+    expect(tokens).toContain('--content-max-width: 960px;')
     expect(headerCss).toContain('height: var(--header-height);')
     expect(headerCss).toContain('background: var(--color-white);')
-    expect(headerCss).toContain('left: 8.33%;')
+    expect(headerCss).toMatch(
+      /\.headerInner\s*\{[^}]*width:\s*min\(100%, var\(--content-max-width\)\)/,
+    )
+    expect(headerCss).toMatch(/\.headerInner\s*\{[^}]*margin:\s*0 auto/)
   })
 
-  it('AC-HDR-002: places 도서 검색 at 39.95% and 내가 찜한 책 at 46.98%', () => {
-    expect(headerCss).toContain('left: 39.95%;')
-    expect(headerCss).toContain('left: 46.98%;')
+  it('AC-HDR-002: centers the header menu in the 960px container with a 56px gap', () => {
+    expect(headerCss).toMatch(/\.nav\s*\{[^}]*position:\s*absolute/)
+    expect(headerCss).toMatch(/\.nav\s*\{[^}]*left:\s*50%/)
+    expect(headerCss).toMatch(/\.nav\s*\{[^}]*transform:\s*translateX\(-50%\)/)
+    expect(headerCss).toMatch(/\.nav\s*\{[^}]*gap:\s*56px/)
+    expect(headerCss).not.toContain('left: 39.95%;')
+    expect(headerCss).not.toContain('left: 46.98%;')
+    expect(headerCss).not.toContain('left: 8.33%;')
   })
 
   it('AC-HDR-003: draws the current menu underline as wide as the label in Primary', () => {
@@ -72,9 +81,8 @@ describe('header navigation', () => {
     expect(headerCss).toContain('background: var(--color-primary);')
   })
 
-  it('AC-HDRUI-001: places header menu text and underline on the Figma search baseline', () => {
-    expect(headerCss).toMatch(/\.link\s*\{[^}]*top:\s*32px/)
-    expect(headerCss).toMatch(/\.linkActive::after\s*\{[^}]*top:\s*27px/)
+  it('AC-HDRUI-001: draws a 2px Primary underline below the active header menu', () => {
+    expect(headerCss).toMatch(/\.linkActive::after\s*\{[^}]*bottom:\s*-8px/)
     expect(headerCss).toMatch(/\.linkActive::after\s*\{[^}]*height:\s*2px/)
     expect(headerCss).toContain('background: var(--color-primary);')
   })
@@ -86,17 +94,34 @@ describe('header navigation', () => {
     expect(headerCss).toContain('background: var(--color-white);')
   })
 
-  it('AC-HDRGAP-001: keeps a fixed menu gap below the 1920 Figma header', () => {
-    expect(headerCss).toContain('@media (max-width: 1919px) and (min-width: 769px)')
+  it('AC-HDRGAP-001: keeps a fixed 56px menu gap on desktop', () => {
     expect(headerCss).toContain('gap: 56px;')
   })
 
   it('AC-HDRUI-002: uses the same header layout on search and favorites', () => {
-    expect(headerCss).toContain('left: 8.33%;')
-    expect(headerCss).toContain('left: 39.95%;')
-    expect(headerCss).toContain('left: 46.98%;')
+    expect(headerCss).toContain('.headerInner')
+    expect(headerCss).toContain('left: 50%;')
+    expect(headerCss).toContain('gap: 56px;')
     expect(headerCss).toContain('height: var(--header-height);')
     expect(tokens).toContain('--header-height: 80px;')
+  })
+
+  it('AC-LAYOUT-SCROLL-001: scrolls main on the viewport edge and keeps a 960px inner column', () => {
+    expect(headerCss).toMatch(/\.main\s*\{[^}]*width:\s*100%/)
+    expect(headerCss).toMatch(/\.main\s*\{[^}]*overflow-y:\s*auto/)
+    expect(headerCss).toMatch(/\.main\s*\{[^}]*overflow-x:\s*hidden/)
+    expect(headerCss).toMatch(
+      /\.mainInner\s*\{[^}]*width:\s*min\(100%, var\(--content-max-width\)\)/,
+    )
+    expect(headerCss).not.toMatch(/\.main\s*\{[^}]*overflow:\s*auto/)
+  })
+
+  it('AC-LAYOUT-GAP-001: keeps an 80px desktop gap between the header and page content', () => {
+    expect(headerCss).toMatch(/\.main\s*\{[^}]*padding:\s*80px 0 48px/)
+    expect(headerCss).toContain('@media (max-width: 960px)')
+    expect(headerCss).toMatch(
+      /@media \(max-width: 960px\) \{[\s\S]*\.main \{[^}]*padding:\s*80px var\(--space-24\) 48px/,
+    )
   })
 
   it('AC-UI-003: moves between the two screens from the header and supports back', async () => {

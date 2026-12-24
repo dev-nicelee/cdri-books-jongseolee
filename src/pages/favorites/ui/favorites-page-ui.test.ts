@@ -27,12 +27,17 @@ describe('favorites page Figma layout', () => {
     expect(pageTsx).not.toContain('useEffect')
   })
 
-  it('AC-FAVUI-002: shows 찜한 책 총 N건 12px below the title line', () => {
+  it('AC-FAVUI-002: shows 찜한 책 총 N건 16px below the Title2 title line', () => {
     expect(pageTsx).toContain('찜한 책')
     expect(pageTsx).toContain('총 <span className={styles.countNumber}>{favorites.favorites.length}</span>건')
     expect(pageTsx).not.toContain('권')
-    expect(pageCss).toMatch(/\.title\s*\{[^}]*margin:\s*0 0 var\(--space-12\)/)
-    expect(tokens).toContain('--space-12: 12px;')
+    expect(pageCss).toMatch(/\.title\s*\{[^}]*margin:\s*0 0 var\(--space-16\)/)
+    expect(pageCss).toMatch(/\.title\s*\{[^}]*font-size:\s*var\(--font-title2-size\)/)
+    expect(pageCss).toMatch(/\.title\s*\{[^}]*font-weight:\s*var\(--font-title2-weight\)/)
+    expect(pageCss).toMatch(/\.title\s*\{[^}]*line-height:\s*var\(--font-title2-line\)/)
+    expect(tokens).toContain('--space-16: 16px;')
+    expect(tokens).toContain('--font-title2-size: 22px;')
+    expect(tokens).toContain('--font-title2-line: 24px;')
     expect(pageCss).toMatch(/\.count\s*\{[^}]*line-height:\s*var\(--font-body-regular-line\)/)
   })
 
