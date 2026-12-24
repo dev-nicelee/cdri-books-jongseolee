@@ -91,4 +91,35 @@ describe('favorite heart layout', () => {
     expect(rowCss).toMatch(/\.coverWrap\s*\{[^}]*width:\s*48px/)
     expect(rowCss).toMatch(/\.coverWrap\s*\{[^}]*height:\s*68px/)
   })
+
+  it('AC-HEART-004: keeps the visual heart slot and expands only the 44×44 hit area', () => {
+    expect(favoriteCss).toMatch(/\.button\s*\{[^}]*position:\s*relative/)
+    expect(favoriteCss).toMatch(/\.button\s*\{[^}]*width:\s*100%/)
+    expect(favoriteCss).toMatch(/\.button\s*\{[^}]*height:\s*100%/)
+    expect(favoriteCss).toMatch(
+      /\.button::after\s*\{[^}]*content:\s*''[^}]*position:\s*absolute[^}]*top:\s*50%[^}]*left:\s*50%[^}]*width:\s*44px[^}]*height:\s*44px[^}]*transform:\s*translate\(-50%,\s*-50%\)/,
+    )
+    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*width:\s*16px/)
+    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*height:\s*16px/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*width:\s*24px/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*height:\s*24px/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*left:\s*178px/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*top:\s*8px/)
+    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*left:\s*66\.67%/)
+    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*top:\s*0/)
+  })
+
+  it('AC-HEART-005: draws a keyboard focus-visible outline around the heart button', () => {
+    expect(favoriteCss).toMatch(
+      /\.button:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--color-primary\)/,
+    )
+    expect(favoriteCss).toMatch(
+      /\.button:focus-visible\s*\{[^}]*outline-offset:\s*2px/,
+    )
+    expect(favoriteCss).toMatch(
+      /\.button:focus-visible\s*\{[^}]*border-radius:\s*var\(--radius-4\)/,
+    )
+    expect(tokens).toContain('--color-primary: #4880ee;')
+    expect(tokens).toContain('--radius-4: 4px;')
+  })
 })
