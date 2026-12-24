@@ -8,7 +8,6 @@ import {
 } from 'react'
 import { Button } from '@/shared/ui'
 import { isBlankQuery } from '../model/search-params'
-import styles from './search-form.module.css'
 
 type SearchFormProps = {
   initialQuery?: string
@@ -93,19 +92,26 @@ export function SearchForm({
   }
 
   return (
-    <div className={styles.form}>
+    <div className="flex w-[568px] max-w-full items-start gap-[16px] max-[768px]:w-full max-[768px]:flex-wrap max-[768px]:gap-[10px]">
       <form
         ref={fieldRef}
-        className={`${styles.field}${pointerFocus ? ` ${styles.pointerFocus}` : ''}`}
+        className={`relative top-[-0.890625px] box-border flex min-h-[50px] w-[480px] max-w-[calc(100%-88px)] flex-col rounded-[100px] bg-light-gray has-[#search-history-list]:rounded-[24px] max-[768px]:w-full max-[768px]:max-w-full ${
+          pointerFocus
+            ? 'focus-within:outline-none'
+            : 'focus-within:outline-2 focus-within:outline-primary focus-within:outline-offset-2'
+        }`}
         onSubmit={handleSubmit}
         onBlur={handleFieldBlur}
         onPointerDown={() => setPointerFocus(true)}
       >
-        <div className={styles.inputRow}>
-          <label className={styles.srOnly} htmlFor="book-search-query">
+        <div className="box-border flex min-h-[50px] items-center gap-[11px] pt-[10px] pr-0 pb-[10px] pl-[10px]">
+          <label className="sr-only" htmlFor="book-search-query">
             검색어
           </label>
-          <span className={styles.icon} aria-hidden="true">
+          <span
+            className="inline-flex h-[30px] w-[30px] flex-none text-title"
+            aria-hidden="true"
+          >
             {/* Figma Icon 30×30. 원본 path는 없어 픽셀에 맞추고, ink 세로 중심을 입력 글자에 맞춤. */}
             <svg viewBox="0 0 30 30" width="30" height="30">
               <circle
@@ -128,7 +134,7 @@ export function SearchForm({
           <input
             ref={inputRef}
             id="book-search-query"
-            className={styles.input}
+            className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)] text-black placeholder:text-subtitle focus-visible:outline-none"
             value={query}
             placeholder="검색어를 입력하세요"
             aria-controls={historySlot ? 'search-history-list' : undefined}
@@ -146,7 +152,7 @@ export function SearchForm({
         </div>
         {historySlot ? (
           <div
-            className={styles.history}
+            className="w-full"
             onKeyDown={(event) => {
               if (event.key === 'Escape') {
                 event.preventDefault()
@@ -158,12 +164,12 @@ export function SearchForm({
           </div>
         ) : null}
       </form>
-      <div className={styles.detail}>
+      <div className="relative flex h-[50px] flex-none items-center max-[768px]:ml-auto max-[768px]:h-auto">
         <Button
           id="detail-search-button"
           type="button"
           variant="outline"
-          className={`${styles.detailButton}`}
+          className="relative top-[0.61px] box-border !h-[35px] !min-h-[35px] !w-[72px] !rounded-8 !border !border-subtitle !bg-white !px-[10px] !py-[5px] !text-[length:var(--font-body2-size)] !font-[number:var(--font-body2-weight)] !leading-[var(--font-body2-line)] whitespace-nowrap !text-subtitle"
           aria-expanded={Boolean(detailSlot)}
           aria-controls="detail-search-dialog"
           aria-haspopup="dialog"

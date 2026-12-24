@@ -6,10 +6,6 @@ const tokens = readFileSync(
   resolve(import.meta.dirname, '../../../app/styles/tokens.css'),
   'utf8',
 )
-const favoriteCss = readFileSync(
-  resolve(import.meta.dirname, './toggle-favorite.module.css'),
-  'utf8',
-)
 const favoriteTsx = readFileSync(
   resolve(import.meta.dirname, './toggle-favorite.tsx'),
   'utf8',
@@ -26,15 +22,15 @@ const likeFill = readFileSync(
   resolve(import.meta.dirname, './like-fill.svg'),
   'utf8',
 )
-const rowCss = readFileSync(
+const rowTsx = readFileSync(
   resolve(
     import.meta.dirname,
-    '../../../entities/book/ui/book-list-item.module.css',
+    '../../../entities/book/ui/book-list-item.tsx',
   ),
   'utf8',
 )
-const detailCss = readFileSync(
-  resolve(import.meta.dirname, '../../../entities/book/ui/book-detail.module.css'),
+const detailTsx = readFileSync(
+  resolve(import.meta.dirname, '../../../entities/book/ui/book-detail.tsx'),
   'utf8',
 )
 
@@ -69,56 +65,44 @@ describe('favorite heart layout', () => {
   it('AC-HEART-002: paints a favorited heart #E84118 and an idle list heart white', () => {
     expect(tokens).toContain('--color-red: #e84118;')
     expect(tokens).toContain('--color-white: #ffffff;')
-    expect(favoriteCss).toContain('color: var(--color-white);')
-    expect(favoriteCss).toContain('color: var(--color-red);')
-    expect(favoriteCss).toMatch(/\.pressed\s*\{[^}]*color:\s*var\(--color-red\)/)
+    expect(favoriteTsx).toContain('text-white')
+    expect(favoriteTsx).toContain('text-red')
+    expect(favoriteTsx).toContain("pressed ? 'text-red' : 'text-white'")
   })
 
   it('AC-HEART-003: places a 24×24 heart on the expanded cover at left 178px top 8px', () => {
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*left:\s*178px/)
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*top:\s*8px/)
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*width:\s*24px/)
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*height:\s*24px/)
-    expect(detailCss).toMatch(/\.coverWrap\s*\{[^}]*width:\s*210px/)
-    expect(detailCss).toMatch(/\.coverWrap\s*\{[^}]*height:\s*280px/)
+    expect(detailTsx).toContain('top-[8px] left-[178px] h-[24px] w-[24px]')
+    expect(detailTsx).toContain('h-[280px] w-[210px]')
   })
 
   it('AC-HEART-003: places a 16×16 heart on the list cover at left 66.67%', () => {
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*left:\s*66\.67%/)
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*top:\s*0/)
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*width:\s*16px/)
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*height:\s*16px/)
-    expect(rowCss).toMatch(/\.coverWrap\s*\{[^}]*width:\s*48px/)
-    expect(rowCss).toMatch(/\.coverWrap\s*\{[^}]*height:\s*68px/)
+    expect(rowTsx).toContain('top-0 left-[66.67%] h-[16px] w-[16px]')
+    expect(rowTsx).toContain('h-[68px] w-[48px]')
   })
 
   it('AC-HEART-004: keeps the visual heart slot and expands only the 44×44 hit area', () => {
-    expect(favoriteCss).toMatch(/\.button\s*\{[^}]*position:\s*relative/)
-    expect(favoriteCss).toMatch(/\.button\s*\{[^}]*width:\s*100%/)
-    expect(favoriteCss).toMatch(/\.button\s*\{[^}]*height:\s*100%/)
-    expect(favoriteCss).toMatch(
-      /\.button::after\s*\{[^}]*content:\s*''[^}]*position:\s*absolute[^}]*top:\s*50%[^}]*left:\s*50%[^}]*width:\s*44px[^}]*height:\s*44px[^}]*transform:\s*translate\(-50%,\s*-50%\)/,
-    )
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*width:\s*16px/)
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*height:\s*16px/)
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*width:\s*24px/)
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*height:\s*24px/)
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*left:\s*178px/)
-    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*top:\s*8px/)
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*left:\s*66\.67%/)
-    expect(rowCss).toMatch(/\.favorite\s*\{[^}]*top:\s*0/)
+    expect(favoriteTsx).toContain('relative block h-full w-full')
+    expect(favoriteTsx).toContain("after:content-['']")
+    expect(favoriteTsx).toContain('after:absolute')
+    expect(favoriteTsx).toContain('after:top-1/2')
+    expect(favoriteTsx).toContain('after:left-1/2')
+    expect(favoriteTsx).toContain('after:h-[44px]')
+    expect(favoriteTsx).toContain('after:w-[44px]')
+    expect(favoriteTsx).toContain('after:-translate-x-1/2')
+    expect(favoriteTsx).toContain('after:-translate-y-1/2')
+    expect(rowTsx).toContain('h-[16px] w-[16px]')
+    expect(detailTsx).toContain('h-[24px] w-[24px]')
+    expect(detailTsx).toContain('left-[178px]')
+    expect(detailTsx).toContain('top-[8px]')
+    expect(rowTsx).toContain('left-[66.67%]')
+    expect(rowTsx).toContain('top-0')
   })
 
   it('AC-HEART-005: draws a keyboard focus-visible outline around the heart button', () => {
-    expect(favoriteCss).toMatch(
-      /\.button:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--color-primary\)/,
-    )
-    expect(favoriteCss).toMatch(
-      /\.button:focus-visible\s*\{[^}]*outline-offset:\s*2px/,
-    )
-    expect(favoriteCss).toMatch(
-      /\.button:focus-visible\s*\{[^}]*border-radius:\s*var\(--radius-4\)/,
-    )
+    expect(favoriteTsx).toContain('focus-visible:outline-2')
+    expect(favoriteTsx).toContain('focus-visible:outline-primary')
+    expect(favoriteTsx).toContain('focus-visible:outline-offset-2')
+    expect(favoriteTsx).toContain('focus-visible:rounded-4')
     expect(tokens).toContain('--color-primary: #4880ee;')
     expect(tokens).toContain('--radius-4: 4px;')
   })

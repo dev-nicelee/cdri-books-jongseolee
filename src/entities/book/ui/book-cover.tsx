@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import styles from './book-cover.module.css'
 
 type BookCoverProps = {
   src: string
@@ -7,14 +6,20 @@ type BookCoverProps = {
   size: 'sm' | 'lg'
 }
 
+const sizeClass = {
+  sm: 'h-[68px] w-[48px] bg-light-gray object-cover',
+  lg: 'h-[280px] w-[210px] bg-white object-cover',
+} as const
+
 export function BookCover({ src, alt, size }: BookCoverProps) {
   const [failed, setFailed] = useState(false)
   const showFallback = !src || failed
+  const classes = sizeClass[size]
 
   if (showFallback) {
     return (
       <div
-        className={size === 'lg' ? styles.fallbackLg : styles.fallbackSm}
+        className={classes}
         role="img"
         aria-label={`${alt} 대체 이미지`}
       />
@@ -26,7 +31,7 @@ export function BookCover({ src, alt, size }: BookCoverProps) {
 
   return (
     <img
-      className={size === 'lg' ? styles.coverLg : styles.coverSm}
+      className={classes}
       src={src}
       alt={alt}
       width={width}

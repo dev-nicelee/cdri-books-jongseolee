@@ -10,13 +10,6 @@ const searchPageCss = readFileSync(
   resolve(import.meta.dirname, './book-search-page.module.css'),
   'utf8',
 )
-const searchFormCss = readFileSync(
-  resolve(
-    import.meta.dirname,
-    '../../../features/search-books/ui/search-form.module.css',
-  ),
-  'utf8',
-)
 const searchFormTsx = readFileSync(
   resolve(
     import.meta.dirname,
@@ -39,17 +32,17 @@ describe('search box layout', () => {
 
   it('AC-SBOX-002: sizes the input near 480px and the detail button at 72px', () => {
     expect(tokens).toContain('--color-light-gray: #f2f4f6;')
-    expect(searchFormCss).toContain('width: 568px;')
-    expect(searchFormCss).toContain('width: 480px;')
-    expect(searchFormCss).toContain('background: var(--color-light-gray);')
-    expect(searchFormCss).toContain('border-radius: 100px;')
-    expect(searchFormCss).toContain('padding: 10px 0 10px 10px;')
-    expect(searchFormCss).toContain('gap: 11px;')
-    expect(searchFormCss).toContain('width: 72px;')
-    expect(searchFormCss).toContain('height: 35px;')
-    expect(searchFormCss).toContain('padding: 5px 10px;')
-    expect(searchFormCss).toContain('white-space: nowrap;')
-    expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
+    expect(searchFormTsx).toContain('w-[568px]')
+    expect(searchFormTsx).toContain('w-[480px]')
+    expect(searchFormTsx).toContain('bg-light-gray')
+    expect(searchFormTsx).toContain('rounded-[100px]')
+    expect(searchFormTsx).toContain('pt-[10px] pr-0 pb-[10px] pl-[10px]')
+    expect(searchFormTsx).toContain('gap-[11px]')
+    expect(searchFormTsx).toContain('!w-[72px]')
+    expect(searchFormTsx).toContain('!h-[35px]')
+    expect(searchFormTsx).toContain('!px-[10px] !py-[5px]')
+    expect(searchFormTsx).toContain('whitespace-nowrap')
+    expect(searchFormTsx).toContain('!border-subtitle')
     expect(searchFormTsx).toContain('placeholder="검색어를 입력하세요"')
     expect(searchFormTsx).not.toContain('placeholder="검색어 입력"')
     expect(searchFormTsx).toContain('width="30"')
@@ -64,9 +57,8 @@ describe('search box layout', () => {
     expect(searchFormTsx).toContain('strokeWidth="2.2"')
     expect(searchFormTsx).toContain('d="M19.4 20.4 23.8 24.8"')
     expect(searchFormTsx).toContain('strokeLinecap="round"')
-    expect(searchFormCss).toContain('width: 30px;')
-    expect(searchFormCss).toContain('height: 30px;')
-    expect(searchFormCss).toContain('color: var(--color-title);')
+    expect(searchFormTsx).toContain('h-[30px] w-[30px]')
+    expect(searchFormTsx).toContain('text-title')
   })
 
   it('AC-SBOX-003: keeps title, result count, and list on the same left edge', () => {
@@ -94,12 +86,12 @@ describe('search box layout', () => {
   })
 
   it('AC-DBTN-001: sizes the detail search button at Figma 72×35', () => {
-    expect(searchFormCss).toContain('width: 72px;')
-    expect(searchFormCss).toContain('height: 35px;')
-    expect(searchFormCss).toContain('min-height: 35px;')
-    expect(searchFormCss).toContain('padding: 5px 10px;')
-    expect(searchFormCss).toContain('border: 1px solid var(--color-subtitle);')
-    expect(searchFormCss).toContain('border-radius: var(--radius-8);')
+    expect(searchFormTsx).toContain('!w-[72px]')
+    expect(searchFormTsx).toContain('!h-[35px]')
+    expect(searchFormTsx).toContain('!min-h-[35px]')
+    expect(searchFormTsx).toContain('!px-[10px] !py-[5px]')
+    expect(searchFormTsx).toContain('!border-subtitle')
+    expect(searchFormTsx).toContain('!rounded-8')
   })
 
   it('AC-COUNT-001: separates the search label and count by 16px and colors only the number Primary', () => {
@@ -127,45 +119,45 @@ describe('search box layout', () => {
   })
 
   it('AC-DBTN-002: centers the 35px detail button in the 50px search row', () => {
-    expect(searchFormCss).toMatch(/\.detail\s*\{[^}]*height:\s*50px/)
-    expect(searchFormCss).toMatch(/\.detail\s*\{[^}]*align-items:\s*center/)
-    expect(searchFormCss).toMatch(/\.form\s*\{[^}]*align-items:\s*flex-start/)
-    expect(searchFormCss).toContain('min-height: 50px;')
+    expect(searchFormTsx).toContain('h-[50px] flex-none items-center')
+    expect(searchFormTsx).toContain('items-start gap-[16px]')
+    expect(searchFormTsx).toContain('min-h-[50px]')
   })
 
   it('AC-DBTN-003: keeps the detail button nudge at Figma top 249', () => {
-    expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
-    expect(searchFormCss).toContain('min-height: 50px;')
+    expect(searchFormTsx).toContain('top-[0.61px]')
+    expect(searchFormTsx).toContain('min-h-[50px]')
   })
 
   it('AC-SBOX-005: lifts only the closed input to Figma pixel top 240', () => {
-    expect(searchFormCss).toMatch(/\.field\s*\{[^}]*top:\s*-0\.890625px/)
-    expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
-    expect(searchFormCss).toContain('min-height: 50px;')
+    expect(searchFormTsx).toContain('top-[-0.890625px]')
+    expect(searchFormTsx).toContain('top-[0.61px]')
+    expect(searchFormTsx).toContain('min-h-[50px]')
   })
 
   it('AC-PH-002: clears UA input padding without a vertical text nudge', () => {
-    expect(searchFormCss).toMatch(/\.input\s*\{[^}]*padding:\s*0/)
-    expect(searchFormCss).not.toMatch(/\.input\s*\{[^}]*top:\s*1px/)
-    expect(searchFormCss).toMatch(/\.inputRow\s*\{[^}]*align-items:\s*center/)
-    expect(searchFormCss).toContain('padding: 10px 0 10px 10px;')
-    expect(searchFormCss).toMatch(/\.detail \.detailButton\s*\{[^}]*top:\s*0\.61px/)
+    expect(searchFormTsx).toContain('p-0 text-[length:var(--font-caption-size)]')
+    expect(searchFormTsx).not.toContain('top-[1px]')
+    expect(searchFormTsx).toContain('items-center gap-[11px]')
+    expect(searchFormTsx).toContain('pt-[10px] pr-0 pb-[10px] pl-[10px]')
+    expect(searchFormTsx).toContain('top-[0.61px]')
   })
 
   it('AC-SBOX-006: keeps the search icon and input on the same vertical center', () => {
-    expect(searchFormCss).toMatch(/\.inputRow\s*\{[^}]*align-items:\s*center/)
-    expect(searchFormCss).toMatch(/\.icon\s*\{[^}]*height:\s*30px/)
-    expect(searchFormCss).not.toMatch(/\.input\s*\{[^}]*position:\s*relative/)
+    expect(searchFormTsx).toContain('items-center gap-[11px]')
+    expect(searchFormTsx).toContain('h-[30px] w-[30px]')
+    const inputClass = searchFormTsx.match(
+      /id="book-search-query"\s+className="([^"]*)"/,
+    )?.[1]
+    expect(inputClass).toBeDefined()
+    expect(inputClass).not.toContain('relative')
     expect(searchFormTsx).toContain('viewBox="0 0 30 30"')
   })
 
   it('AC-MOBILE-003: sits 상세검색 close under the search pill on mobile', () => {
-    const mobile = searchFormCss.slice(
-      searchFormCss.indexOf('@media (max-width: 768px)'),
-    )
-    expect(mobile).toMatch(/\.form\s*\{[^}]*gap:\s*10px/)
-    expect(mobile).toMatch(/\.detail\s*\{[^}]*height:\s*auto/)
-    expect(searchFormCss).toMatch(/\.detail\s*\{[^}]*height:\s*50px/)
-    expect(searchFormCss).toMatch(/\.form\s*\{[^}]*gap:\s*16px/)
+    expect(searchFormTsx).toContain('max-[768px]:gap-[10px]')
+    expect(searchFormTsx).toContain('max-[768px]:h-auto')
+    expect(searchFormTsx).toContain('h-[50px]')
+    expect(searchFormTsx).toContain('gap-[16px]')
   })
 })
