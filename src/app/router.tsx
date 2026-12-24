@@ -1,14 +1,13 @@
 import { createBrowserRouter } from 'react-router-dom'
+import { LazyBookSearchPage, LazyFavoritesPage } from '@/app/lazy-pages'
 import { AppLayout } from '@/app/layouts/app-layout'
-import { BookSearchPage } from '@/pages/book-search'
-import { FavoritesPage } from '@/pages/favorites'
 
 export const router = createBrowserRouter([
   {
     element: <AppLayout />,
     children: [
-      { path: '/', element: <BookSearchPage /> },
-      { path: '/favorites', element: <FavoritesPage /> },
+      { path: '/', element: <LazyBookSearchPage /> },
+      { path: '/favorites', element: <LazyFavoritesPage /> },
     ],
   },
 ])

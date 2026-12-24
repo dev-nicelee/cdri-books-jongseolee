@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import {
   BOOK_SEARCH_PAGE_SIZE,
   BookListItem,
   useFavorites,
+  type Book,
 } from '@/entities/book'
 import { LoadMoreSentinel } from '@/features/load-more-books'
 import { ToggleFavorite } from '@/features/toggle-favorite'
@@ -14,6 +15,37 @@ type BookAccordionOutletContext = {
   isBookExpanded: (bookId: string) => boolean
   toggleBookExpanded: (bookId: string) => void
 }
+
+type FavoriteBookRowProps = {
+  book: Book
+  expanded: boolean
+  favorite: boolean
+  onToggleExpand: (bookId: string) => void
+  onToggleFavorite: (book: Book) => void
+}
+
+const FavoriteBookRow = memo(function FavoriteBookRow({
+  book,
+  expanded,
+  favorite,
+  onToggleExpand,
+  onToggleFavorite,
+}: FavoriteBookRowProps) {
+  return (
+    <BookListItem
+      book={book}
+      expanded={expanded}
+      onToggle={() => onToggleExpand(book.id)}
+      favoriteSlot={
+        <ToggleFavorite
+          pressed={favorite}
+          title={book.title}
+          onToggle={() => onToggleFavorite(book)}
+        />
+      }
+    />
+  )
+})
 
 export function FavoritesPage() {
   const favorites = useFavorites()
@@ -38,18 +70,13 @@ export function FavoritesPage() {
       ) : (
         <div className={styles.list}>
           {visibleFavorites.map((book) => (
-            <BookListItem
+            <FavoriteBookRow
               key={book.id}
               book={book}
               expanded={accordion.isBookExpanded(book.id)}
-              onToggle={() => accordion.toggleBookExpanded(book.id)}
-              favoriteSlot={
-                <ToggleFavorite
-                  pressed={favorites.isFavorite(book)}
-                  title={book.title}
-                  onToggle={() => favorites.toggle(book)}
-                />
-              }
+              favorite={favorites.isFavorite(book)}
+              onToggleExpand={accordion.toggleBookExpanded}
+              onToggleFavorite={favorites.toggle}
             />
           ))}
           <LoadMoreSentinel

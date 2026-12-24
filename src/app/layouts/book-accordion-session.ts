@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 export type BookAccordionOutletContext = {
   isBookExpanded: (bookId: string) => boolean
@@ -41,17 +41,23 @@ export function useBookAccordionSession(
       : searchExpandedIds
     : favoritesExpandedIds
 
-  return {
-    isBookExpanded: (bookId) => expandedIds.has(bookId),
-    toggleBookExpanded: (bookId) => {
+  const toggleBookExpanded = useCallback(
+    (bookId: string) => {
       if (onSearch) {
         setSearchExpandedIds((prev) => toggleId(prev, bookId))
       } else {
         setFavoritesExpandedIds((prev) => toggleId(prev, bookId))
       }
     },
-    resetSearchExpandedBooks: () => {
-      setSearchExpandedIds(new Set())
-    },
+    [onSearch],
+  )
+  const resetSearchExpandedBooks = useCallback(() => {
+    setSearchExpandedIds(new Set())
+  }, [])
+
+  return {
+    isBookExpanded: (bookId) => expandedIds.has(bookId),
+    toggleBookExpanded,
+    resetSearchExpandedBooks,
   }
 }

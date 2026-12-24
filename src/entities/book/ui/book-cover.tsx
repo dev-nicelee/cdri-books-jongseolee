@@ -32,6 +32,7 @@ export function BookCover({ src, alt, size }: BookCoverProps) {
       width={width}
       height={height}
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
     />
   )
