@@ -164,23 +164,34 @@
     padding: var(--space-16);
   }
 
-  .coverWrap,
   .heading,
   .intro,
-  .detailToggle,
   .priceRow,
   .buy {
     position: static;
   }
 
+  /* 하트는 coverWrap 기준 absolute. static이면 .detail에 붙어 표지 위로 잘린다. */
   .coverWrap {
+    position: relative;
+    left: auto;
+    top: auto;
     width: 210px;
     height: 280px;
+    align-self: center;
+    margin: 0 auto;
   }
 
   .heading {
     max-width: 100%;
     flex-wrap: wrap;
+  }
+
+  .title,
+  .authors {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
   }
 
   .intro {
@@ -193,15 +204,27 @@
   }
 
   .detailToggle,
+  .priceRow,
+  .saleRow,
   .buy {
-    align-self: flex-end;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
   }
 
+  /* 화살표가 버튼 안 absolute라서 relative를 유지하고, 데스크톱 top/right만 해제한다. */
   .detailToggle {
     position: relative;
+    align-self: flex-end;
   }
 
   .priceRow {
     align-self: flex-end;
+  }
+
+  .buy {
+    align-self: stretch;
+    width: 100%;
   }
 }

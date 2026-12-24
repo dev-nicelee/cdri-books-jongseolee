@@ -110,6 +110,7 @@
 @media (max-width: 768px) {
   .row {
     flex-wrap: wrap;
+    align-items: flex-start;
     height: auto;
     min-height: 100px;
     padding: var(--space-16);
@@ -122,11 +123,29 @@
 
   .meta {
     flex: 1 1 calc(100% - 60px);
+    flex-wrap: wrap;
+    align-items: flex-start;
     margin-right: 0;
+    row-gap: var(--space-4);
+  }
+
+  .title {
+    flex: 1 1 100%;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: unset;
+  }
+
+  .authors {
+    flex: 1 1 100%;
+    white-space: normal;
   }
 
   .price {
-    margin: 0 0 0 60px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    text-align: left;
   }
 
   .actions {

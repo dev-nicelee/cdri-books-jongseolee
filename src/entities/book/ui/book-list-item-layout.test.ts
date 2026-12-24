@@ -113,4 +113,15 @@ describe('book list row layout', () => {
     expect(layoutCss).toMatch(/\.main\s*\{[^}]*padding:\s*80px 0 48px/)
     expect(rowTsx).toContain('variant="primary"')
   })
+
+  it('AC-MOBILE-004: wraps collapsed rows on mobile without changing the desktop 100px row', () => {
+    const mobile = rowCss.slice(rowCss.indexOf('@media (max-width: 768px)'))
+    expect(mobile).toMatch(/\.row\s*\{[^}]*flex-wrap:\s*wrap/)
+    expect(mobile).toMatch(/\.row\s*\{[^}]*height:\s*auto/)
+    expect(mobile).toMatch(/\.title\s*\{[^}]*white-space:\s*normal/)
+    expect(mobile).toMatch(/\.price\s*\{[^}]*margin:\s*0/)
+    expect(rowCss).toMatch(/\.row\s*\{[^}]*height:\s*100px/)
+    expect(rowCss).toMatch(/\.title\s*\{[^}]*white-space:\s*nowrap/)
+    expect(rowCss).toMatch(/\.action\s*\{[^}]*width:\s*115px/)
+  })
 })

@@ -58,4 +58,44 @@ describe('book detail accordion layout', () => {
     expect(itemTsx).toContain('<BookDetail')
     expect(detailCss).toContain('background: var(--color-white);')
   })
+
+  it('AC-MOBILE-001: keeps the detail heart anchored to a relative cover on mobile', () => {
+    const mobile = detailCss.slice(detailCss.indexOf('@media (max-width: 768px)'))
+    expect(mobile).toMatch(
+      /\.coverWrap\s*\{[^}]*position:\s*relative/,
+    )
+    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*left:\s*auto/)
+    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*top:\s*auto/)
+    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*width:\s*210px/)
+    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*height:\s*280px/)
+    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*align-self:\s*center/)
+    expect(mobile).not.toMatch(
+      /\.coverWrap,\s*\n\s*\.heading[\s\S]*position:\s*static/,
+    )
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*position:\s*absolute/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*top:\s*8px/)
+    expect(detailCss).toMatch(/\.favorite\s*\{[^}]*left:\s*178px/)
+  })
+
+  it('AC-MOBILE-002: resets desktop offsets so 상세보기, prices, and 구매하기 do not overlap on mobile', () => {
+    const mobile = detailCss.slice(detailCss.indexOf('@media (max-width: 768px)'))
+    expect(mobile).toMatch(
+      /\.detailToggle,\s*\n\s*\.priceRow,\s*\n\s*\.saleRow,\s*\n\s*\.buy\s*\{[^}]*top:\s*auto/,
+    )
+    expect(mobile).toMatch(
+      /\.detailToggle,\s*\n\s*\.priceRow,\s*\n\s*\.saleRow,\s*\n\s*\.buy\s*\{[^}]*right:\s*auto/,
+    )
+    expect(mobile).toMatch(
+      /\.detailToggle,\s*\n\s*\.priceRow,\s*\n\s*\.saleRow,\s*\n\s*\.buy\s*\{[^}]*bottom:\s*auto/,
+    )
+    expect(mobile).toMatch(
+      /\.detailToggle,\s*\n\s*\.priceRow,\s*\n\s*\.saleRow,\s*\n\s*\.buy\s*\{[^}]*left:\s*auto/,
+    )
+    expect(mobile).toMatch(/\.detailToggle\s*\{[^}]*position:\s*relative/)
+    expect(mobile).toMatch(/\.detailToggle\s*\{[^}]*align-self:\s*flex-end/)
+    expect(mobile).toMatch(/\.priceRow\s*\{[^}]*align-self:\s*flex-end/)
+    expect(mobile).toMatch(/\.buy\s*\{[^}]*width:\s*100%/)
+    expect(detailCss).toMatch(/\.detailToggle\s*\{[^}]*top:\s*26px/)
+    expect(detailCss).toMatch(/\.buy\s*\{[^}]*width:\s*240px/)
+  })
 })
