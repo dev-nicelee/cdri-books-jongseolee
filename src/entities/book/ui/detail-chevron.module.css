@@ -1,23 +1,24 @@
-/* Figma 접힌 Vector: left 73.04%, right 20%, top 45.83%, bottom 25%, rotate(90deg). */
+/* Figma 접힌 Vector ink: 버튼 바깥 기준 x=84..97, y=22..29.
+   버튼 1px 테두리 때문에 absolute 좌표는 바깥 ink보다 1px 작다. */
 .collapsed,
 .expanded {
   position: absolute;
   display: block;
-  width: 8px;
-  height: 14px;
+  width: 14px;
+  height: 8px;
   color: var(--color-ui-gray);
   pointer-events: none;
 }
 
 .collapsed {
-  left: 73.04%;
-  top: 45.83%;
-  transform: rotate(90deg);
+  left: 83px;
+  top: 21px;
+  transform: none;
 }
 
-/* Figma 펼친 Vector: width 8px, right 23px, top 41.67%, bottom 29.17%, rotate(-90deg). */
+/* Figma 펼친 Vector: 같은 14×8을 중심에서 180deg 뒤집어 가로·세로가 밀리지 않게 한다. */
 .expanded {
-  right: 23px;
-  top: 41.67%;
-  transform: rotate(-90deg);
+  left: 83px;
+  top: 20px;
+  transform: rotate(180deg);
 }

@@ -61,7 +61,7 @@ describe('book list row layout', () => {
     expect(favoritesPage).toContain('<BookListItem')
   })
 
-  it('AC-CHEV-001: replaces the unicode detail arrow with the Figma 8×14 vector', () => {
+  it('AC-CHEV-001: draws the detail arrow as a native 14×8 downward chevron', () => {
     const chevronTsx = readFileSync(
       resolve(import.meta.dirname, './detail-chevron.tsx'),
       'utf8',
@@ -78,15 +78,28 @@ describe('book list row layout', () => {
     expect(detailTsx).toContain('<DetailChevron expanded />')
     expect(rowTsx).not.toContain('⌄')
     expect(detailTsx).not.toContain('⌃')
-    expect(chevronTsx).toContain('width="8"')
-    expect(chevronTsx).toContain('height="14"')
-    expect(chevronTsx).toContain('viewBox="0 0 8 14"')
-    expect(chevronCss).toContain('left: 73.04%;')
-    expect(chevronCss).toContain('top: 45.83%;')
-    expect(chevronCss).toContain('transform: rotate(90deg);')
-    expect(chevronCss).toContain('right: 23px;')
-    expect(chevronCss).toContain('top: 41.67%;')
-    expect(chevronCss).toContain('transform: rotate(-90deg);')
+    expect(chevronTsx).toContain('width="14"')
+    expect(chevronTsx).toContain('height="8"')
+    expect(chevronTsx).toContain('viewBox="0 0 14 8"')
+    expect(chevronTsx).toContain('strokeWidth="1.75"')
+    expect(chevronTsx).toContain('strokeLinecap="round"')
+    expect(chevronTsx).toContain('strokeLinejoin="round"')
+    expect(chevronTsx).not.toContain('width="8"')
+    expect(chevronTsx).not.toContain('viewBox="0 0 8 14"')
+    expect(chevronCss).toMatch(
+      /\.collapsed,\s*\n\.expanded\s*\{[^}]*width:\s*14px/,
+    )
+    expect(chevronCss).toMatch(
+      /\.collapsed,\s*\n\.expanded\s*\{[^}]*height:\s*8px/,
+    )
+    expect(chevronCss).toMatch(/\.collapsed\s*\{[^}]*left:\s*83px/)
+    expect(chevronCss).toMatch(/\.collapsed\s*\{[^}]*top:\s*21px/)
+    expect(chevronCss).toMatch(/\.collapsed\s*\{[^}]*transform:\s*none/)
+    expect(chevronCss).toMatch(/\.expanded\s*\{[^}]*left:\s*83px/)
+    expect(chevronCss).toMatch(/\.expanded\s*\{[^}]*top:\s*20px/)
+    expect(chevronCss).toMatch(/\.expanded\s*\{[^}]*transform:\s*rotate\(180deg\)/)
+    expect(chevronCss).not.toContain('rotate(90deg)')
+    expect(chevronCss).not.toContain('rotate(-90deg)')
     expect(tokens).toContain('--color-ui-gray: #b1b8c0;')
     expect(chevronCss).toContain('color: var(--color-ui-gray);')
     expect(rowCss).toMatch(/\.action\.detail\s*\{[^}]*padding:\s*16px 0 0 20px/)
