@@ -50,26 +50,35 @@ describe('header navigation', () => {
     favorites.unmount()
   })
 
-  it('AC-HDR-001: keeps the header 80px tall with a white background and a 960px inner container', () => {
+  it('AC-HDR-001: keeps the header 80px tall, full width, with a white background', () => {
     expect(tokens).toContain('--header-height: 80px;')
     expect(tokens).toContain('--color-white: #ffffff;')
     expect(tokens).toContain('--content-max-width: 960px;')
+    expect(headerCss).toMatch(/\.header\s*\{[^}]*width:\s*100%/)
     expect(headerCss).toContain('height: var(--header-height);')
     expect(headerCss).toContain('background: var(--color-white);')
-    expect(headerCss).toMatch(
+    expect(headerCss).toMatch(/\.headerInner\s*\{[^}]*width:\s*100%/)
+    expect(headerCss).not.toMatch(
       /\.headerInner\s*\{[^}]*width:\s*min\(100%, var\(--content-max-width\)\)/,
     )
-    expect(headerCss).toMatch(/\.headerInner\s*\{[^}]*margin:\s*0 auto/)
   })
 
-  it('AC-HDR-002: centers the header menu in the 960px container with a 56px gap', () => {
+  it('AC-HDR-002: places the logo at the Figma left and centers the menu on the 960px axis with a 56px gap', () => {
+    expect(headerCss).toContain('left: max(24px, min(8.33%, calc(50% - 348px)));')
+    expect(headerCss).toContain('8.33%')
+    expect(headerCss).toMatch(/\.logo\s*\{[^}]*top:\s*50%/)
+    expect(headerCss).toMatch(
+      /\.logo\s*\{[^}]*transform:\s*translateY\(-50%\)/,
+    )
     expect(headerCss).toMatch(/\.nav\s*\{[^}]*position:\s*absolute/)
     expect(headerCss).toMatch(/\.nav\s*\{[^}]*left:\s*50%/)
-    expect(headerCss).toMatch(/\.nav\s*\{[^}]*transform:\s*translateX\(-50%\)/)
+    expect(headerCss).toMatch(/\.nav\s*\{[^}]*top:\s*50%/)
+    expect(headerCss).toMatch(
+      /\.nav\s*\{[^}]*transform:\s*translate\(-50%,\s*-50%\)/,
+    )
     expect(headerCss).toMatch(/\.nav\s*\{[^}]*gap:\s*56px/)
     expect(headerCss).not.toContain('left: 39.95%;')
     expect(headerCss).not.toContain('left: 46.98%;')
-    expect(headerCss).not.toContain('left: 8.33%;')
   })
 
   it('AC-HDR-003: draws the current menu underline as wide as the label in Primary', () => {
@@ -87,6 +96,15 @@ describe('header navigation', () => {
     expect(headerCss).toContain('background: var(--color-primary);')
   })
 
+  it('AC-HDRUI-004: drops the mobile active underline below the label instead of crossing it', () => {
+    expect(headerCss).toMatch(
+      /@media \(max-width: 768px\) \{[\s\S]*\.linkActive::after \{[^}]*bottom:\s*-6px/,
+    )
+    expect(headerCss).not.toMatch(
+      /@media \(max-width: 768px\) \{[\s\S]*\.linkActive::after \{[^}]*bottom:\s*2px/,
+    )
+  })
+
   it('AC-STICKY-001: keeps the header sticky without covering the first content', () => {
     expect(headerCss).toContain('position: sticky;')
     expect(headerCss).toContain('top: 0;')
@@ -94,13 +112,21 @@ describe('header navigation', () => {
     expect(headerCss).toContain('background: var(--color-white);')
   })
 
-  it('AC-HDRGAP-001: keeps a fixed 56px menu gap on desktop', () => {
+  it('AC-HDRGAP-001: keeps a fixed 56px menu gap on wide desktop', () => {
+    expect(headerCss).toContain('gap: 56px;')
+  })
+
+  it('AC-HDR-B-003: keeps the logo from overlapping the centered menu on tight desktop widths', () => {
+    expect(headerCss).toContain(
+      'left: max(24px, min(8.33%, calc(50% - 348px)));',
+    )
     expect(headerCss).toContain('gap: 56px;')
   })
 
   it('AC-HDRUI-002: uses the same header layout on search and favorites', () => {
     expect(headerCss).toContain('.headerInner')
     expect(headerCss).toContain('left: 50%;')
+    expect(headerCss).toContain('8.33%')
     expect(headerCss).toContain('gap: 56px;')
     expect(headerCss).toContain('height: var(--header-height);')
     expect(tokens).toContain('--header-height: 80px;')
