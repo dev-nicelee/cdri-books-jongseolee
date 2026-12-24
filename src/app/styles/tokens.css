@@ -75,7 +75,7 @@
 }
 
 /* Tailwind v4 theme maps the same Figma tokens so utilities stay in sync
-   with the :root variables used by remaining CSS Modules. */
+   with the :root variables. */
 @theme {
   --color-primary: #4880ee;
   --color-red: #e84118;

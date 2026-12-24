@@ -71,50 +71,20 @@ describe('empty state layout', () => {
   })
 
   it('places NoData in the page flow, centered in the content column', () => {
-    const searchCss = readFileSync(
-      resolve(
-        import.meta.dirname,
-        '../../../pages/book-search/ui/book-search-page.module.css',
-      ),
-      'utf8',
-    )
-    const favoritesCss = readFileSync(
-      resolve(
-        import.meta.dirname,
-        '../../../pages/favorites/ui/favorites-page.module.css',
-      ),
-      'utf8',
-    )
-    expect(searchCss).toMatch(
-      /\.emptyResults > :last-child\s*\{[^}]*align-self:\s*center/,
-    )
-    expect(favoritesCss).toMatch(/\.empty\s*\{[^}]*justify-content:\s*center/)
-    expect(searchCss).not.toContain('left: calc(50vw - 80px);')
-    expect(favoritesCss).not.toContain('left: calc(50vw - 80px);')
-    expect(searchCss).not.toContain('left: 910px;')
-    expect(favoritesCss).not.toContain('left: 910px;')
+    expect(searchPage).toContain('[&>:last-child]:self-center')
+    expect(favoritesPage).toContain('flex justify-center')
+    expect(searchPage).not.toContain('left-[calc(50vw-80px)]')
+    expect(favoritesPage).not.toContain('left-[calc(50vw-80px)]')
+    expect(searchPage).not.toContain('left-[910px]')
+    expect(favoritesPage).not.toContain('left-[910px]')
   })
 
   it('AC-EMPTY-WIDE-001: centers NoData on the content column without 1920px absolute offsets', () => {
-    const searchCss = readFileSync(
-      resolve(
-        import.meta.dirname,
-        '../../../pages/book-search/ui/book-search-page.module.css',
-      ),
-      'utf8',
-    )
-    const favoritesCss = readFileSync(
-      resolve(
-        import.meta.dirname,
-        '../../../pages/favorites/ui/favorites-page.module.css',
-      ),
-      'utf8',
-    )
-    expect(searchCss).not.toContain('@media (min-width: 1920px)')
-    expect(favoritesCss).not.toContain('@media (min-width: 1920px)')
-    expect(searchCss).not.toContain('+ 36px')
-    expect(searchCss).toContain('align-self: center;')
-    expect(favoritesCss).toContain('justify-content: center;')
+    expect(searchPage).not.toContain('min-[1920px]:')
+    expect(favoritesPage).not.toContain('min-[1920px]:')
+    expect(searchPage).not.toContain('+ 36px')
+    expect(searchPage).toContain('[&>:last-child]:self-center')
+    expect(favoritesPage).toContain('justify-center')
   })
 })
 

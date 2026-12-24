@@ -6,8 +6,8 @@ const tokens = readFileSync(
   resolve(import.meta.dirname, '../../../app/styles/tokens.css'),
   'utf8',
 )
-const layoutCss = readFileSync(
-  resolve(import.meta.dirname, '../../../app/layouts/app-layout.module.css'),
+const layoutTsx = readFileSync(
+  resolve(import.meta.dirname, '../../../app/layouts/app-layout.tsx'),
   'utf8',
 )
 const rowTsx = readFileSync(
@@ -91,9 +91,8 @@ describe('book list row layout', () => {
   it('AC-ROW-004: uses a 960px content column and Primary buy button color', () => {
     expect(tokens).toContain('--content-max-width: 960px;')
     expect(tokens).toContain('--color-primary: #4880ee;')
-    expect(layoutCss).toContain('width: min(100%, var(--content-max-width));')
-    expect(layoutCss).toMatch(/\.mainInner\s*\{[^}]*width:\s*min\(100%, var\(--content-max-width\)\)/)
-    expect(layoutCss).toMatch(/\.main\s*\{[^}]*padding:\s*80px 0 48px/)
+    expect(layoutTsx).toContain('w-[min(100%,var(--content-max-width))]')
+    expect(layoutTsx).toContain('pt-[80px] pb-[48px]')
     expect(rowTsx).toContain('variant="primary"')
   })
 

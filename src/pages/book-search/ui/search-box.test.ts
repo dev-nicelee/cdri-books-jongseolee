@@ -6,8 +6,8 @@ const tokens = readFileSync(
   resolve(import.meta.dirname, '../../../app/styles/tokens.css'),
   'utf8',
 )
-const searchPageCss = readFileSync(
-  resolve(import.meta.dirname, './book-search-page.module.css'),
+const searchPageTsx = readFileSync(
+  resolve(import.meta.dirname, './book-search-page.tsx'),
   'utf8',
 )
 const searchFormTsx = readFileSync(
@@ -23,11 +23,11 @@ describe('search box layout', () => {
     expect(tokens).toContain('--color-heading: #1a1e27;')
     expect(tokens).toContain('--font-title2-size: 22px;')
     expect(tokens).toContain('--font-title2-weight: 700;')
-    expect(searchPageCss).toContain('text-align: left;')
-    expect(searchPageCss).toContain('color: var(--color-heading);')
-    expect(searchPageCss).toContain('font-size: var(--font-title2-size);')
-    expect(searchPageCss).toContain('font-weight: var(--font-title2-weight);')
-    expect(searchPageCss).not.toMatch(/\.title\s*\{[^}]*text-align:\s*center/)
+    expect(searchPageTsx).toContain('text-left')
+    expect(searchPageTsx).toContain('text-heading')
+    expect(searchPageTsx).toContain('text-[length:var(--font-title2-size)]')
+    expect(searchPageTsx).toContain('font-[number:var(--font-title2-weight)]')
+    expect(searchPageTsx).not.toContain('text-center text-heading')
   })
 
   it('AC-SBOX-002: sizes the input near 480px and the detail button at 72px', () => {
@@ -62,27 +62,24 @@ describe('search box layout', () => {
   })
 
   it('AC-SBOX-003: keeps title, result count, and list on the same left edge', () => {
-    expect(searchPageCss).toContain('.searchBox')
-    expect(searchPageCss).toContain('width: 568px;')
-    expect(searchPageCss).toContain('.results')
-    expect(searchPageCss).toContain('.count')
-    expect(searchPageCss).not.toMatch(/\.title\s*\{[^}]*text-align:\s*center/)
-    expect(searchPageCss).not.toMatch(/\.count\s*\{[^}]*margin-left/)
-    expect(searchPageCss).not.toMatch(/\.results\s*\{[^}]*margin-left/)
+    expect(searchPageTsx).toContain('w-[568px]')
+    expect(searchPageTsx).toContain('flex flex-col')
+    expect(searchPageTsx).toContain('gap-[var(--space-16)]')
+    expect(searchPageTsx).not.toContain('text-center text-heading')
+    expect(searchPageTsx).not.toContain('ml-[')
+    expect(searchPageTsx).not.toContain('pl-[36px]')
   })
 
   it('AC-SBOX-004: keeps the search page at 100% width inside the 960px layout column', () => {
-    const layoutCss = readFileSync(
-      resolve(import.meta.dirname, '../../../app/layouts/app-layout.module.css'),
+    const layoutTsx = readFileSync(
+      resolve(import.meta.dirname, '../../../app/layouts/app-layout.tsx'),
       'utf8',
     )
-    expect(searchPageCss).toMatch(/\.page\s*\{[^}]*width:\s*100%/)
-    expect(layoutCss).toMatch(
-      /\.mainInner\s*\{[^}]*width:\s*min\(100%, var\(--content-max-width\)\)/,
-    )
-    expect(searchPageCss).not.toContain('width: 960px;')
-    expect(searchPageCss).not.toContain('padding-top: 32px;')
-    expect(searchPageCss).not.toContain('margin-left: 36px;')
+    expect(searchPageTsx).toContain('flex w-full flex-col')
+    expect(layoutTsx).toContain('w-[min(100%,var(--content-max-width))]')
+    expect(searchPageTsx).not.toContain('w-[960px]')
+    expect(searchPageTsx).not.toContain('pt-[32px]')
+    expect(searchPageTsx).not.toContain('ml-[36px]')
   })
 
   it('AC-DBTN-001: sizes the detail search button at Figma 72×35', () => {
@@ -95,15 +92,13 @@ describe('search box layout', () => {
   })
 
   it('AC-COUNT-001: separates the search label and count by 16px and colors only the number Primary', () => {
-    const searchPageTsx = readFileSync(
-      resolve(import.meta.dirname, './book-search-page.tsx'),
-      'utf8',
-    )
     expect(tokens).toContain('--space-16: 16px;')
     expect(tokens).toContain('--color-primary: #4880ee;')
-    expect(searchPageCss).toMatch(/\.count\s*\{[^}]*gap:\s*var\(--space-16\)/)
-    expect(searchPageCss).toMatch(/\.countNumber\s*\{[^}]*color:\s*var\(--color-primary\)/)
-    expect(searchPageTsx).toContain('styles.countNumber')
+    expect(searchPageTsx).toContain('gap-[var(--space-16)]')
+    expect(searchPageTsx).toContain('text-primary')
+    expect(searchPageTsx).toContain(
+      '총 <span className="text-primary">{condition ? totalCount : 0}</span>건',
+    )
   })
 
   it('AC-PH-001: uses the drawn main placeholder and keeps the popup placeholder', () => {
