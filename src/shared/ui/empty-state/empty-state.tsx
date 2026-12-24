@@ -1,5 +1,4 @@
 import iconBook from './icon-book.png'
-import styles from './empty-state.module.css'
 
 type EmptyStateProps = {
   message: string
@@ -7,15 +6,20 @@ type EmptyStateProps = {
 
 export function EmptyState({ message }: EmptyStateProps) {
   return (
-    <div className={styles.empty} role="status">
+    <div
+      className="flex h-[120px] w-[160px] flex-col items-center"
+      role="status"
+    >
       <img
-        className={styles.illustration}
+        className="block h-[80px] w-[80px]"
         src={iconBook}
         alt=""
         width={80}
         height={80}
       />
-      <p className={styles.message}>{message}</p>
+      <p className="mt-[24px] mb-0 w-full whitespace-nowrap text-center text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)] text-text">
+        {message}
+      </p>
     </div>
   )
 }
