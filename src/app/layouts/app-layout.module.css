@@ -77,8 +77,7 @@
   background: var(--color-primary);
 }
 
-/* Figma 본문 960px. 찜 화면 wrap은 left 480px로 가운데 정렬과 같다.
-   검색 화면 wrap·SearchBox·목록은 Figma 1920 스펙 left 516px. */
+/* Figma 본문 960px. 도서 검색과 찜 화면 모두 가운데 정렬. */
 .main {
   flex: 1;
   width: min(100%, var(--content-max-width));

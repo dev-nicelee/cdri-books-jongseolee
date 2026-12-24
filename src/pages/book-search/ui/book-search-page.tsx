@@ -173,7 +173,7 @@ export function BookSearchPage() {
               총 <span className={styles.countNumber}>{totalCount}</span>건
             </span>
           </p>
-          <div>
+          <div className={styles.list}>
             {books.map((book) => (
               <BookListItem
                 key={book.id}
