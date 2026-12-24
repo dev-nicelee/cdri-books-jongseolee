@@ -48,4 +48,14 @@ describe('ToggleFavorite heart icon', () => {
     await user.click(screen.getByRole('button', { name: '미움받을 용기 찜하기' }))
     expect(onToggle).toHaveBeenCalledTimes(1)
   })
+
+  it('AC-HEART-005: can receive keyboard focus on the heart button', async () => {
+    const user = userEvent.setup()
+    render(
+      <ToggleFavorite pressed={false} title="미움받을 용기" onToggle={() => {}} />,
+    )
+
+    await user.tab()
+    expect(screen.getByRole('button', { name: '미움받을 용기 찜하기' })).toHaveFocus()
+  })
 })
