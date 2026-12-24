@@ -14,8 +14,8 @@ const pageTsx = readFileSync(
   resolve(import.meta.dirname, './favorites-page.tsx'),
   'utf8',
 )
-const rowCss = readFileSync(
-  resolve(import.meta.dirname, '../../../entities/book/ui/book-list-item.module.css'),
+const rowTsx = readFileSync(
+  resolve(import.meta.dirname, '../../../entities/book/ui/book-list-item.tsx'),
   'utf8',
 )
 
@@ -51,8 +51,8 @@ describe('favorites page Figma layout', () => {
 
   it('AC-FAVUI-003: keeps list rows at left 480 with 100px divider spacing', () => {
     expect(pageCss).toMatch(/\.list\s*\{[^}]*margin-top:\s*36px/)
-    expect(rowCss).toMatch(/\.row\s*\{[^}]*height:\s*100px/)
-    expect(rowCss).toMatch(/\.row\s*\{[^}]*border-bottom:\s*1px solid var\(--color-divider\)/)
-    expect(rowCss).not.toMatch(/\.item\s*\{[^}]*border-bottom:/)
+    expect(rowTsx).toContain('h-[100px]')
+    expect(rowTsx).toContain('border-b border-divider')
+    expect(rowTsx).toContain('<article className="box-border">')
   })
 })

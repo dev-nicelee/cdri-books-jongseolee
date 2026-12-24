@@ -1,5 +1,3 @@
-import styles from './search-history-dropdown.module.css'
-
 type SearchHistoryDropdownProps = {
   items: string[]
   onSelect: (query: string) => void
@@ -20,7 +18,7 @@ export function SearchHistoryDropdown({
   return (
     <ul
       id="search-history-list"
-      className={styles.list}
+      className="m-0 box-border w-full list-none rounded-b-[24px] bg-light-gray pt-[15px] pr-[25px] pb-[24px] pl-[51px]"
       aria-label="검색 기록"
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
@@ -30,10 +28,13 @@ export function SearchHistoryDropdown({
       }}
     >
       {items.map((item) => (
-        <li key={item} className={styles.item}>
+        <li
+          key={item}
+          className="flex h-[24px] items-center justify-between gap-[var(--space-12)] [&:not(:first-child)]:mt-[16px]"
+        >
           <button
             type="button"
-            className={styles.query}
+            className="min-w-0 flex-1 cursor-pointer overflow-hidden border-0 bg-transparent p-0 text-left text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)] text-ellipsis whitespace-nowrap text-subtitle"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onSelect(item)}
           >
@@ -41,7 +42,7 @@ export function SearchHistoryDropdown({
           </button>
           <button
             type="button"
-            className={styles.remove}
+            className="inline-flex h-[24px] w-[24px] flex-none cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-black"
             aria-label={`${item} 검색 기록 삭제`}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onRemove(item)}

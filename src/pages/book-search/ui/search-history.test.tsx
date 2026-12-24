@@ -49,11 +49,12 @@ describe('search history', () => {
     await user.click(input)
 
     const field = input.closest('form')
-    expect(field?.className).toMatch(/pointerFocus/)
+    expect(field?.className).toContain('focus-within:outline-none')
     expect(screen.queryByRole('list', { name: '검색 기록' })).not.toBeInTheDocument()
 
     await user.keyboard('{ArrowLeft}')
-    expect(field?.className).not.toMatch(/pointerFocus/)
+    expect(field?.className).toContain('focus-within:outline-primary')
+    expect(field?.className).not.toContain('focus-within:outline-none')
   })
 
   it('AC-FOCUS-001: marks pointer focus when history is opened with the mouse', async () => {
@@ -68,11 +69,12 @@ describe('search history', () => {
     await user.click(input)
 
     const field = input.closest('form')
-    expect(field?.className).toMatch(/pointerFocus/)
+    expect(field?.className).toContain('focus-within:outline-none')
     expect(screen.getByRole('list', { name: '검색 기록' })).toBeInTheDocument()
 
     await user.keyboard('{ArrowDown}')
-    expect(field?.className).not.toMatch(/pointerFocus/)
+    expect(field?.className).toContain('focus-within:outline-primary')
+    expect(field?.className).not.toContain('focus-within:outline-none')
   })
 
   it('searches immediately when a history item is clicked', async () => {

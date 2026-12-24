@@ -4,7 +4,6 @@ import { Button } from '@/shared/ui'
 import type { Book } from '../model/types'
 import { BookCover } from './book-cover'
 import { DetailChevron } from './detail-chevron'
-import styles from './book-detail.module.css'
 
 type BookDetailProps = {
   book: Book
@@ -23,26 +22,39 @@ export function BookDetail({
   const hasDiscount = salePrice !== null
 
   return (
-    <div className={styles.detail} data-testid="book-detail">
-      <div className={styles.coverWrap}>
+    <div
+      className="relative box-border h-[344px] w-full border-b border-divider bg-white max-[768px]:flex max-[768px]:h-auto max-[768px]:flex-col max-[768px]:gap-[var(--space-16)] max-[768px]:p-[var(--space-16)]"
+      data-testid="book-detail"
+    >
+      <div className="absolute top-[24px] left-[54px] h-[280px] w-[210px] max-[768px]:relative max-[768px]:top-auto max-[768px]:left-auto max-[768px]:mx-auto max-[768px]:self-center">
         <BookCover src={book.thumbnail} alt={`${book.title} 큰 표지`} size="lg" />
         {favoriteSlot ? (
-          <div className={styles.favorite}>{favoriteSlot}</div>
+          <div className="absolute top-[8px] left-[178px] h-[24px] w-[24px]">
+            {favoriteSlot}
+          </div>
         ) : null}
       </div>
-      <div className={styles.heading}>
-        <h3 className={styles.title}>{book.title}</h3>
-        <p className={styles.authors}>{book.authors.join(', ')}</p>
+      <div className="absolute top-[44px] left-[296px] flex max-w-[calc(100%-296px-16px-115px-16px)] min-w-0 items-center gap-[var(--space-16)] max-[768px]:static max-[768px]:max-w-full max-[768px]:flex-wrap">
+        <h3 className="m-0 min-w-0 overflow-hidden text-[length:var(--font-h3-size)] font-[number:var(--font-weight-bold)] leading-[var(--font-h3-line)] text-ellipsis whitespace-nowrap text-title max-[768px]:overflow-visible max-[768px]:text-clip max-[768px]:whitespace-normal">
+          {book.title}
+        </h3>
+        <p className="m-0 flex-none overflow-hidden text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-ellipsis whitespace-nowrap text-subtitle max-[768px]:overflow-visible max-[768px]:text-clip max-[768px]:whitespace-normal">
+          {book.authors.join(', ')}
+        </p>
       </div>
-      <div className={styles.intro}>
-        <p className={styles.introTitle}>책 소개</p>
-        <p className={styles.contents}>{book.contents}</p>
+      <div className="absolute top-[86px] left-[296px] h-[218px] w-[360px] max-[768px]:static max-[768px]:h-auto max-[768px]:w-full">
+        <p className="m-0 text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-bold)] leading-[26px] text-title">
+          책 소개
+        </p>
+        <p className="mt-[12px] mb-0 h-[180px] overflow-hidden text-[length:var(--font-intro-size)] font-[number:var(--font-small-weight)] leading-[var(--font-intro-line)] text-title max-[768px]:h-auto">
+          {book.contents}
+        </p>
       </div>
       <Button
         type="button"
         variant="secondary"
         size="lg"
-        className={`${styles.detailToggle}`}
+        className="absolute top-[26px] right-[16px] !h-[48px] !w-[115px] !items-start !justify-start !gap-0 !pt-[13px] !pr-0 !pb-0 !pl-[20px] !leading-[22px] text-text max-[768px]:relative max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end"
         aria-expanded="true"
         aria-controls={detailId}
         aria-label={`${book.title} 상세보기`}
@@ -51,16 +63,28 @@ export function BookDetail({
         상세보기
         <DetailChevron expanded />
       </Button>
-      <p className={styles.priceRow}>
-        <span className={styles.priceLabel}>원가</span>
-        <span className={hasDiscount ? styles.original : styles.price}>
+      <p className="absolute right-[20px] bottom-[150px] m-0 flex flex-row items-center justify-end gap-[var(--space-8)] max-[768px]:static max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end">
+        <span className="text-right text-[length:var(--font-small-size)] font-[number:var(--font-weight-medium)] leading-[22px] text-subtitle">
+          원가
+        </span>
+        <span
+          className={
+            hasDiscount
+              ? 'text-[length:var(--font-original-size)] font-[number:var(--font-weight-price)] leading-[var(--font-original-line)] text-title line-through'
+              : 'text-[length:var(--font-h3-size)] font-[number:var(--font-weight-bold)] leading-[var(--font-h3-line)] text-title'
+          }
+        >
           {formatPrice(book.price)}
         </span>
       </p>
       {hasDiscount ? (
-        <p className={`${styles.priceRow} ${styles.saleRow}`}>
-          <span className={styles.priceLabel}>할인가</span>
-          <span className={styles.sale}>{formatPrice(salePrice)}</span>
+        <p className="absolute right-[20px] bottom-[116px] m-0 flex flex-row items-center justify-end gap-[var(--space-8)] max-[768px]:static max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end">
+          <span className="text-right text-[length:var(--font-small-size)] font-[number:var(--font-weight-medium)] leading-[22px] text-subtitle">
+            할인가
+          </span>
+          <span className="text-[length:var(--font-h3-size)] font-[number:var(--font-weight-bold)] leading-[var(--font-h3-line)] text-title">
+            {formatPrice(salePrice)}
+          </span>
         </p>
       ) : null}
       <Button
@@ -68,7 +92,7 @@ export function BookDetail({
         target="_blank"
         variant="primary"
         size="lg"
-        className={`${styles.buy}`}
+        className="absolute right-[16px] bottom-[40px] !h-[48px] !w-[240px] !px-[20px] !py-[13px] !text-[length:var(--font-caption-size)] !font-[number:var(--font-weight-medium)] !leading-[var(--font-body-regular-line)] max-[768px]:static max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:!w-full max-[768px]:self-stretch"
       >
         구매하기
       </Button>

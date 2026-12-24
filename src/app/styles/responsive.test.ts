@@ -2,58 +2,55 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const files = [
+const layoutCss = readFileSync(
   resolve(import.meta.dirname, '../layouts/app-layout.module.css'),
-  resolve(import.meta.dirname, '../../entities/book/ui/book-list-item.module.css'),
-  resolve(import.meta.dirname, '../../entities/book/ui/book-detail.module.css'),
-  resolve(import.meta.dirname, '../../features/search-books/ui/search-form.module.css'),
-  resolve(import.meta.dirname, '../../features/detail-search/ui/detail-search-popup.module.css'),
-]
-
-const detailCss = readFileSync(
-  resolve(import.meta.dirname, '../../entities/book/ui/book-detail.module.css'),
   'utf8',
 )
-const searchFormCss = readFileSync(
+const rowTsx = readFileSync(
+  resolve(import.meta.dirname, '../../entities/book/ui/book-list-item.tsx'),
+  'utf8',
+)
+const detailTsx = readFileSync(
+  resolve(import.meta.dirname, '../../entities/book/ui/book-detail.tsx'),
+  'utf8',
+)
+const searchFormTsx = readFileSync(
   resolve(
     import.meta.dirname,
-    '../../features/search-books/ui/search-form.module.css',
+    '../../features/search-books/ui/search-form.tsx',
+  ),
+  'utf8',
+)
+const popupTsx = readFileSync(
+  resolve(
+    import.meta.dirname,
+    '../../features/detail-search/ui/detail-search-popup.tsx',
   ),
   'utf8',
 )
 
 describe('AC-RESP-001 mobile layout rules', () => {
   it('keeps a 768px breakpoint in the screens that overflow on a narrow viewport', () => {
-    for (const file of files) {
-      const css = readFileSync(file, 'utf8')
-      expect(css, file).toContain('@media (max-width: 768px)')
-    }
+    expect(layoutCss).toContain('@media (max-width: 768px)')
+    expect(rowTsx).toContain('max-[768px]:')
+    expect(detailTsx).toContain('max-[768px]:')
+    expect(searchFormTsx).toContain('max-[768px]:')
+    expect(popupTsx).toContain('max-[768px]:')
   })
 
   it('AC-MOBILE-001: keeps mobile detail cover positioning inside the 768px query', () => {
-    const desktop = detailCss.slice(0, detailCss.indexOf('@media (max-width: 768px)'))
-    const mobile = detailCss.slice(detailCss.indexOf('@media (max-width: 768px)'))
-    expect(desktop).toMatch(/\.coverWrap\s*\{[^}]*position:\s*absolute/)
-    expect(desktop).toMatch(/\.coverWrap\s*\{[^}]*left:\s*54px/)
-    expect(desktop).toMatch(/\.coverWrap\s*\{[^}]*top:\s*24px/)
-    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*position:\s*relative/)
-    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*left:\s*auto/)
-    expect(mobile).toMatch(/\.coverWrap\s*\{[^}]*top:\s*auto/)
-    expect(desktop).toMatch(/\.buy\s*\{[^}]*width:\s*240px/)
-    expect(mobile).toMatch(/\.buy\s*\{[^}]*width:\s*100%/)
+    expect(detailTsx).toContain('absolute top-[24px] left-[54px]')
+    expect(detailTsx).toContain('max-[768px]:relative')
+    expect(detailTsx).toContain('max-[768px]:left-auto')
+    expect(detailTsx).toContain('max-[768px]:top-auto')
+    expect(detailTsx).toContain('!w-[240px]')
+    expect(detailTsx).toContain('max-[768px]:!w-full')
   })
 
   it('AC-MOBILE-003: keeps the desktop search row gap and 상세검색 height', () => {
-    const desktop = searchFormCss.slice(
-      0,
-      searchFormCss.indexOf('@media (max-width: 768px)'),
-    )
-    const mobile = searchFormCss.slice(
-      searchFormCss.indexOf('@media (max-width: 768px)'),
-    )
-    expect(desktop).toMatch(/\.form\s*\{[^}]*gap:\s*16px/)
-    expect(desktop).toMatch(/\.detail\s*\{[^}]*height:\s*50px/)
-    expect(mobile).toMatch(/\.form\s*\{[^}]*gap:\s*10px/)
-    expect(mobile).toMatch(/\.detail\s*\{[^}]*height:\s*auto/)
+    expect(searchFormTsx).toContain('gap-[16px]')
+    expect(searchFormTsx).toContain('h-[50px]')
+    expect(searchFormTsx).toContain('max-[768px]:gap-[10px]')
+    expect(searchFormTsx).toContain('max-[768px]:h-auto')
   })
 })

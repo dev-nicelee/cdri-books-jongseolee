@@ -1,5 +1,4 @@
 import { useCallback, useRef } from 'react'
-import styles from './load-more-sentinel.module.css'
 
 type LoadMoreSentinelProps = {
   enabled: boolean
@@ -45,7 +44,7 @@ export function LoadMoreSentinel({
   return (
     <div
       ref={setNode}
-      className={styles.sentinel}
+      className="h-px w-full"
       aria-hidden="true"
       data-testid="load-more-sentinel"
     />

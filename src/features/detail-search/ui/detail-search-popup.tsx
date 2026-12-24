@@ -6,7 +6,6 @@ import {
   type DetailSearchField,
 } from '../model/target'
 import type { BookSearchTarget } from '@/entities/book'
-import styles from './detail-search-popup.module.css'
 
 type DetailSearchPopupProps = {
   onClose: () => void
@@ -84,18 +83,18 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     <div
       ref={dialogRef}
       id="detail-search-dialog"
-      className={styles.popup}
+      className="absolute top-full left-1/2 z-[3] box-border h-[160px] w-[360px] -translate-x-1/2 rounded-[8px] bg-white px-[24px] pt-[48px] pb-[24px] shadow-[0px_4px_14px_6px_rgba(151,151,151,0.15)] max-[768px]:right-0 max-[768px]:left-auto max-[768px]:h-auto max-[768px]:min-h-[160px] max-[768px]:w-[min(360px,calc(100vw-32px))] max-[768px]:translate-x-0"
       role="dialog"
       aria-modal="true"
       aria-labelledby="detail-search-title"
       onKeyDown={handleDialogKeyDown}
     >
-      <h2 id="detail-search-title" className={styles.srOnly}>
+      <h2 id="detail-search-title" className="sr-only">
         상세 검색
       </h2>
       <button
         type="button"
-        className={styles.close}
+        className="absolute top-[20px] right-[8px] inline-flex h-[20px] w-[20px] cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ui-gray focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
         aria-label="상세 검색 닫기"
         onClick={onClose}
       >
@@ -109,10 +108,13 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           />
         </svg>
       </button>
-      <form className={styles.form} onSubmit={handleSubmit}>
-        <div className={styles.row}>
+      <form
+        className="flex w-[312px] flex-col gap-[16px] max-[768px]:w-full"
+        onSubmit={handleSubmit}
+      >
+        <div className="flex h-[36px] w-[312px] items-stretch gap-[4px] max-[768px]:w-full">
           <div
-            className={styles.filter}
+            className="relative z-[2] h-[36px] w-[100px] flex-none"
             onBlur={(event) => {
               const next = event.relatedTarget
               if (next instanceof Node && event.currentTarget.contains(next)) {
@@ -123,7 +125,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           >
             <button
               type="button"
-              className={styles.select}
+              className="box-border flex h-[36px] w-[100px] cursor-pointer items-center justify-between border-0 border-b border-divider bg-transparent pt-[2px] pr-[6px] pb-0 pl-[8px] text-[14px] leading-[17px] font-bold text-title focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
               role="combobox"
               aria-label="검색 조건"
               aria-expanded={menuOpen}
@@ -143,7 +145,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
             >
               <span>{selectedLabel}</span>
               <svg
-                className={styles.chevron}
+                className="inline-flex h-[20px] w-[20px] flex-none text-ui-gray"
                 viewBox="0 0 20 20"
                 width="20"
                 height="20"
@@ -162,7 +164,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
             {menuOpen ? (
               <ul
                 id="detail-search-options"
-                className={styles.drop}
+                className="absolute top-[42px] left-0 z-[4] box-border m-0 h-[60px] w-[100px] list-none overflow-hidden bg-white p-0 shadow-[0px_0px_4px_rgba(0,0,0,0.25)]"
                 role="listbox"
                 aria-label="검색 조건"
               >
@@ -170,7 +172,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
                   <li key={option.value} role="presentation">
                     <button
                       type="button"
-                      className={styles.option}
+                      className="box-border flex h-[30px] w-[100px] cursor-pointer items-center border-0 bg-transparent px-[8px] text-left text-[14px] leading-[22px] font-medium text-subtitle focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
                       role="option"
                       aria-selected="false"
                       onClick={() => {
@@ -185,10 +187,10 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
               </ul>
             ) : null}
           </div>
-          <label className={styles.inputWrap}>
-            <span className={styles.srOnly}>상세 검색어</span>
+          <label className="flex h-[36px] w-[208px] flex-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1">
+            <span className="sr-only">상세 검색어</span>
             <input
-              className={styles.input}
+              className="box-border h-[36px] w-[208px] border-0 border-b border-primary bg-transparent p-0 pl-[10px] text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-title placeholder:text-[14px] placeholder:leading-[22px] placeholder:font-medium placeholder:text-subtitle focus-visible:outline-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1"
               value={query}
               placeholder="검색어 입력"
               autoFocus
@@ -199,7 +201,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         <Button
           type="submit"
           variant="primary"
-          className={styles.submit ?? ''}
+          className="box-border !h-[36px] !min-h-[36px] !w-[312px] !rounded-[8px] !px-[10px] !py-[5px] !text-[14px] !leading-[22px] !font-medium max-[768px]:!w-full"
         >
           검색하기
         </Button>
