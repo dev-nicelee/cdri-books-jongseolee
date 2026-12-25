@@ -6,7 +6,7 @@ import { preview } from 'vite'
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const fontSize = (locator) => locator.evaluate((node) => getComputedStyle(node).fontSize)
 
-test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면', async (t) => {
+async function openMobileSearch(t) {
   const app = await preview({ preview: { host: '127.0.0.1', port: 0 } })
   t.after(() => app.close())
   const browser = await chromium.launch()
@@ -16,6 +16,12 @@ test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면
     json: { meta: { total_count: 0, pageable_count: 0, is_end: true }, documents: [] },
   }))
   await page.goto(app.resolvedUrls.local[0])
+  await button(page, '상세검색').waitFor()
+  return page
+}
+
+test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면', async (t) => {
+  const page = await openMobileSearch(t)
   const search = page.getByPlaceholder('검색어를 입력하세요')
   const detail = button(page, '상세검색')
   const logo = page.getByRole('link', { name: 'CERTICOS BOOKS' })
@@ -62,4 +68,71 @@ test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면
   await page.getByRole('link', { name: '내가 찜한 책' }).tap()
   await page.getByRole('heading', { name: '내가 찜한 책' }).waitFor()
   assert.equal(await fontSize(title), '18px')
+})
+
+test('AC-MOBSHEET-001/002 하단 시트만 조작하고 취소하면 조건과 포커스 복원', async (t) => {
+  const page = await openMobileSearch(t)
+  await page.setViewportSize({ width: 390, height: 844 })
+  const open = button(page, '상세검색')
+  const sheet = page.getByRole('dialog', { name: '상세 검색' })
+  const input = sheet.getByRole('textbox')
+  const search = button(page, '검색하기')
+  const main = page.getByPlaceholder('검색어를 입력하세요')
+  await main.fill('기존 검색')
+  await main.press('Enter')
+  await page.waitForURL((url) => url.searchParams.get('query') === '기존 검색')
+  const initialUrl = page.url()
+  const history = () => page.evaluate(() => localStorage.getItem('cdri-books.search-history'))
+  const initialHistory = await history()
+
+  for (const cancel of ['닫기', '배경', 'Escape']) {
+    await open.tap()
+    assert.ok(await sheet.evaluate((el) => el.matches(':modal')))
+    assert.ok(await sheet.getByRole('radio', { name: '제목' }).evaluate(
+      (radio) => radio.checked && radio === document.activeElement,
+    ))
+    await input.fill('   ')
+    assert.ok(await search.isDisabled())
+    await sheet.getByText('출판사', { exact: true }).tap()
+    await input.fill('취소할 검색')
+    if (cancel === '배경') await page.touchscreen.tap(30, 110)
+    else if (cancel === '닫기') await button(page, '상세 검색 닫기').tap()
+    else await page.keyboard.press('Escape')
+    await sheet.waitFor({ state: 'hidden' })
+    assert.ok(await open.evaluate((el) => el === document.activeElement))
+    assert.equal(page.url(), initialUrl)
+    assert.equal(await history(), initialHistory)
+  }
+})
+
+test('AC-MOBSHEET-002/003 조건과 입력 보존, 낮은 화면 제출, 데스크톱 전환', async (t) => {
+  const page = await openMobileSearch(t)
+  const resize = (width, height) => page.setViewportSize({ width, height })
+  await resize(320, 640)
+  const sheet = page.getByRole('dialog')
+  const input = sheet.getByRole('textbox')
+  const open = button(page, '상세검색')
+  for (const [name, target] of [['저자명', 'person'], ['출판사', 'publisher'], ['제목', 'title']]) {
+    await open.tap()
+    await sheet.getByText(name, { exact: true }).tap()
+    await input.fill('  검색어  ')
+    await resize(768, 640)
+    const select = sheet.getByRole('combobox')
+    assert.equal(await select.innerText(), name)
+    assert.equal(await input.inputValue(), '  검색어  ')
+    await resize(320, 228)
+    assert.ok(await sheet.getByRole('radio', { name }).isChecked())
+    await page.waitForFunction(() => {
+      const dialog = document.querySelector('dialog:modal')
+      return dialog && dialog.getBoundingClientRect().top >= 0
+    })
+    assert.equal(await input.inputValue(), '  검색어  ')
+    if (target === 'title') await input.press('Enter')
+    else await button(page, '검색하기').tap()
+    await sheet.waitFor({ state: 'hidden' })
+    const params = new URL(page.url()).searchParams
+    assert.equal(params.get('query'), '검색어')
+    assert.equal(params.get('target'), target)
+    await resize(320, 640)
+  }
 })

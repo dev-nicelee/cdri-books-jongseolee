@@ -120,12 +120,21 @@ test('AC-POPPIXEL-001/002/003 상세검색 원본 좌표, 1배율 비교, 좁은
     if (state === 'open') await checkBox(list, panel, [24, 78, 100, 60])
     await compare(page, origin, state, output)
   }
-  for (const width of [768, 767, 375, 320]) {
+  await page.setViewportSize({ width: 768, height: 800 })
+  await checkBox(popup, await page.locator('h1').boundingBox(), [354, 111, width, height])
+  for (const width of [767, 375, 320]) {
     await page.setViewportSize({ width, height: 800 })
+    await popup.getByRole('group', { name: '검색 조건' }).waitFor()
+    await popup.evaluate((dialog) =>
+      Promise.all(dialog.getAnimations().map((animation) => animation.finished)),
+    )
     const panel = await popup.boundingBox()
-    const menu = await list.boundingBox()
-    const label = await submit.locator('span').boundingBox()
-    assert.ok(panel.x >= 0 && panel.x + panel.width <= width)
-    assert.ok(menu.x + menu.width < label.x, `${width}px에서 검색하기 글자가 가려짐`)
+    assert.equal(panel.x, 0)
+    assert.equal(panel.width, width)
+    assert.equal(panel.y + panel.height, 800)
+    assert.equal(await popup.getByRole('radio').count(), 3)
+    assert.equal(await list.count(), 0)
+    const text = await popup.getByRole('textbox').boundingBox()
+    assert.ok(text.y + text.height <= (await submit.boundingBox()).y)
   }
 })

@@ -39,7 +39,7 @@ describe('AC-RESP-001 mobile layout rules', () => {
     expect(rowTsx).toContain('max-[768px]:')
     expect(detailTsx).toContain('max-[768px]:')
     expect(searchFormTsx).toContain('max-[768px]:')
-    expect(popupTsx).toContain('max-[768px]:')
+    expect(popupTsx).toContain('(width < 768px)')
     expect(searchPageTsx).toContain('max-[768px]:')
   })
 
