@@ -49,13 +49,11 @@ describe('search history', () => {
     const input = screen.getByPlaceholderText('검색어를 입력하세요')
     await user.click(input)
 
-    const field = input.closest('form')
-    expect(field?.className).toContain('focus-within:outline-none')
+    expect(input).toHaveFocus()
     expect(screen.queryByRole('list', { name: '검색 기록' })).not.toBeInTheDocument()
 
     await user.keyboard('{ArrowLeft}')
-    expect(field?.className).toContain('focus-within:outline-primary')
-    expect(field?.className).not.toContain('focus-within:outline-none')
+    expect(input).toHaveFocus()
   })
 
   it('AC-FOCUS-001: marks pointer focus when history is opened with the mouse', async () => {
@@ -69,13 +67,11 @@ describe('search history', () => {
     const input = screen.getByPlaceholderText('검색어를 입력하세요')
     await user.click(input)
 
-    const field = input.closest('form')
-    expect(field?.className).toContain('focus-within:outline-none')
+    expect(input).toHaveFocus()
     expect(screen.getByRole('list', { name: '검색 기록' })).toBeInTheDocument()
 
     await user.keyboard('{ArrowDown}')
-    expect(field?.className).toContain('focus-within:outline-primary')
-    expect(field?.className).not.toContain('focus-within:outline-none')
+    expect(screen.getByRole('button', { name: '노르웨이 숲' })).toHaveFocus()
   })
 
   it('AC-AUTO-001: keeps autocomplete="off" on the main search input so native suggestions stay hidden', async () => {

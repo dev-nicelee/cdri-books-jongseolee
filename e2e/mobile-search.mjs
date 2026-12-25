@@ -1,23 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { chromium } from 'playwright'
-import { preview } from 'vite'
+import { openPage } from './browser.mjs'
 
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const fontSize = (locator) => locator.evaluate((node) => getComputedStyle(node).fontSize)
 
-async function openMobileSearch(t) {
-  const app = await preview({ preview: { host: '127.0.0.1', port: 0 } })
-  t.after(() => app.close())
-  const browser = await chromium.launch()
-  t.after(() => browser.close())
-  const page = await browser.newPage({ isMobile: true, hasTouch: true, locale: 'ko-KR' })
-  await page.route('**/api/books?*', (route) => route.fulfill({
-    json: { meta: { total_count: 0, pageable_count: 0, is_end: true }, documents: [] },
-  }))
-  await page.goto(app.resolvedUrls.local[0])
-  await button(page, '상세검색').waitFor()
-  return page
+function openMobileSearch(t) {
+  return openPage(t, { isMobile: true, hasTouch: true }, (page) =>
+    page.route('**/api/books?*', (route) => route.fulfill({
+      json: { meta: { total_count: 0, pageable_count: 0, is_end: true }, documents: [] },
+    })),
+  )
 }
 
 test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면', async (t) => {

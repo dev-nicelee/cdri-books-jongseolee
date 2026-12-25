@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "cf:types": "wrangler types",
     "preview:cf": "npm run build && wrangler dev --local",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "test:browser": "vite build && node --test e2e/layout.mjs e2e/detail-search-popup.mjs e2e/mobile-search.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@feature-sliced/steiger-plugin": "0.8.2",
+    "@fontsource-variable/noto-sans-kr": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

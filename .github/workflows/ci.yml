@@ -20,3 +20,5 @@ jobs:
       - run: npm run lint:boundaries
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node --test e2e/layout.mjs e2e/detail-search-popup.mjs e2e/mobile-search.mjs
