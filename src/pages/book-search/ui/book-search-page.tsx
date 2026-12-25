@@ -212,8 +212,9 @@ export function BookSearchPage() {
               />
             ))}
           </div>
+          {/* 갱신 중 화면이 생략돼도 성공·실패 시점에 같은 위치의 하단을 다시 관찰한다. */}
           <LoadMoreSentinel
-            key={books.length}
+            key={`${searchQuery.dataUpdatedAt}-${searchQuery.errorUpdatedAt}`}
             enabled={canLoadMore}
             onLoadMore={loadMore}
           />
