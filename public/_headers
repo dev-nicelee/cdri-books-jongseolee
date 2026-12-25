@@ -1,0 +1,17 @@
+/
+  Content-Type: text/html; charset=utf-8
+
+/favorites
+  Content-Type: text/html; charset=utf-8
+
+/static/*.js
+  Content-Type: text/javascript; charset=utf-8
+
+/static/*.css
+  Content-Type: text/css; charset=utf-8
+
+/static/*.png
+  Content-Type: image/png
+
+/favicon.svg
+  Content-Type: image/svg+xml
