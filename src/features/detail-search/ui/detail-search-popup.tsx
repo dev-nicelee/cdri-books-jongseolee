@@ -19,7 +19,8 @@ type DetailSearchPopupProps = {
   onSearch: (query: string, target: BookSearchTarget) => void
 }
 
-const mobile = window.matchMedia?.('(width < 768px)')
+const tablet = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-tablet').trim()
+const mobile = tablet ? window.matchMedia?.(`(width < ${tablet})`) : undefined
 
 function subscribeToWidth(notify: () => void) {
   mobile?.addEventListener('change', notify)

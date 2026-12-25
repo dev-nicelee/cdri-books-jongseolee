@@ -261,3 +261,37 @@ test('검색 결과와 상세 행의 경계 너비에서 본문, 가격, 액션�
     }
   }
 })
+// AC-TWTOKEN-001~004. CSS 빌드 결과와 글꼴 확대 시 실제 글자 영역을 함께 확인한다.
+test('본문과 컨트롤이 기본 및 확대 글꼴에서 같은 분기점을 사용한다', async t => {
+  const page = await openPage(t, desktop, mockBooks)
+  await search(page)
+  const row = page.getByRole('article').first()
+  const buy = row.getByRole('link')
+  const count = page.locator('p[aria-live="polite"]')
+  const trigger = button(page, '상세검색')
+  const toggle = row.getByRole('button', { name: / 상세보기$/ })
+  for (const root of [16, 20]) {
+    await page.evaluate(px => { document.documentElement.style.fontSize = px + 'px' }, root)
+    for (const width of [320, 767, 768, 769, 959, 960, 961, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      const mobile = width < 768
+      const fontSize = mobile ? '14px' : '16px'
+      await css(count, { fontSize, lineHeight: mobile ? '20px' : '24px', fontWeight: '500', color: 'rgb(53, 60, 73)' })
+      await css(buy, { fontSize, lineHeight: mobile ? '20px' : '16px', fontWeight: '500', color: white, backgroundColor: primary })
+      await size(buy, mobile ? 76 : 115, mobile ? 40 : 48)
+      await size(trigger, mobile ? 64 : 72, 35)
+      for (const control of [trigger, buy, toggle]) {
+        const fits = await control.evaluate(el => {
+          const range = document.createRange()
+          range.selectNodeContents(el.querySelector('span').firstChild)
+          const label = range.getBoundingClientRect()
+          const rect = el.getBoundingClientRect()
+          const icon = el.querySelector('svg')?.getBoundingClientRect()
+          return label.left >= rect.left && label.right <= (icon?.left ?? rect.right)
+            && label.top >= rect.top && label.bottom <= rect.bottom
+        })
+        assert.ok(fits, [control, root, width].join(' '))
+      }
+    }
+  }
+})
