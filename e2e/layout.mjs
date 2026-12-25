@@ -215,7 +215,7 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
         const purchase = await size(buy, 240, 48)
         assert.deepEqual([purchase.x - panel.x, purchase.y - panel.y], [704, 256])
         const price = await box(text(row, '16,000원'))
-        assert.deepEqual([price.x - panel.x, price.y - panel.y], [864, 168])
+        assert.deepEqual([price.x - panel.x, price.y - panel.y, price.width], [864, 168, 76])
         await css(text(row, book.contents), { whiteSpace: 'pre-line', lineHeight: '16px', fontSize: '10px' })
         await css(buy, { fontSize: '16px', lineHeight: '24px', padding: '13px 20px', color: white })
         await css(text(row, '원가'), { fontSize: '10px', fontWeight: '500', color: 'rgb(141, 148, 160)' })
@@ -340,6 +340,12 @@ test('AC-TWAUDIT-004 긴 제목과 저자명이 액션을 가리거나 제목을
       assert.ok(author.x + author.width <= article.x + article.width)
       const action = await box(toggle)
       const price = await box(text(row, '122,000원'))
+      assert.ok(price.x + price.width <= article.x + article.width)
+      if (expanded) {
+        const label = await box(text(row, '할인가'))
+        assert.ok(label.x + label.width <= price.x)
+        assert.ok(price.width > 76)
+      }
       const end = expanded ? action : price
       assert.ok(author.x + author.width <= end.x || author.y + author.height <= end.y)
       if (width < 768) {

@@ -5,12 +5,18 @@ import type { Book } from '../model/types'
 import { BookCover } from './book-cover'
 import { DetailChevron } from './detail-chevron'
 
-const originalPrice = tv({
-  base: 'min-w-19 text-title',
+const priceAmount = tv({
+  base: 'whitespace-nowrap text-title',
   variants: {
+    // 시안의 다섯 자리 금액 칸은 76px 고정. 더 긴 금액은 오른쪽 기준으로 왼쪽으로 확장한다.
+    wide: { false: 'w-19', true: 'w-auto' },
     discounted: { true: 'text-original line-through', false: 'text-h3' },
   },
 })
+
+function priceStyle(amount: number, discounted = false) {
+  return priceAmount({ discounted, wide: amount >= 100_000 })
+}
 
 type BookDetailProps = {
   book: Book
@@ -86,7 +92,7 @@ export function BookDetail({
           <span className="w-9.25 text-right text-small leading-5.5 text-subtitle">
             원가
           </span>
-          <span className={originalPrice({ discounted: hasDiscount })}>
+          <span className={priceStyle(book.price, hasDiscount)}>
             {formatPrice(book.price)}
           </span>
         </p>
@@ -96,7 +102,7 @@ export function BookDetail({
             <span className="w-9.25 text-right text-small leading-5.5 text-subtitle">
               할인가
             </span>
-            <span className="min-w-19 text-h3 text-title">
+            <span className={priceStyle(salePrice)}>
               {formatPrice(salePrice)}
             </span>
           </p>
