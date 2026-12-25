@@ -48,6 +48,57 @@ afterEach(() => {
 })
 
 describe('search infinite scroll', () => {
+  it.each([
+    { ac: 'AC-REOBSERVE-001', refreshFails: false, nextFails: false },
+    { ac: 'AC-REOBSERVE-002', refreshFails: true, nextFails: false },
+    { ac: 'AC-REOBSERVE-003', refreshFails: true, nextFails: true },
+  ])(
+    '$ac: observes the list end again when a refresh settles before React renders',
+    async ({ refreshFails, nextFails }) => {
+      const first = pageResponse(1, 20)
+      const second = pageResponse(2, 20)
+      const unavailable = { ok: false, status: 503 }
+      const fetchMock = vi
+        .fn<(url: string) => Promise<typeof first | typeof unavailable>>()
+        .mockResolvedValueOnce(first)
+        .mockResolvedValueOnce(refreshFails ? unavailable : first)
+        .mockResolvedValueOnce(nextFails ? unavailable : second)
+        .mockResolvedValueOnce(second)
+      vi.stubGlobal('fetch', fetchMock)
+
+      const { queryClient } = renderApp('/?query=테스트')
+      const previous = await screen.findByTestId('load-more-sentinel')
+
+      // React가 갱신 상태를 그리기 전에 하단에 진입해 첫 추가 요청이 갱신과 겹치게 한다.
+      const refresh = queryClient.refetchQueries()
+      triggerLoadMore()
+      await refresh
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+      await waitFor(() => {
+        expect(screen.getByTestId('load-more-sentinel')).not.toBe(previous)
+      })
+      expect(screen.getAllByRole('article')).toHaveLength(10)
+
+      // 새로 관찰한 요소가 여전히 화면 안에 있을 때 브라우저가 보내는 최초 알림.
+      triggerLoadMore()
+      if (nextFails) {
+        const retry = await screen.findByRole('button', { name: '다시 시도' })
+        expect(screen.getAllByRole('article')).toHaveLength(10)
+        triggerLoadMore()
+        expect(fetchMock).toHaveBeenCalledTimes(3)
+        await userEvent.setup().click(retry)
+      }
+
+      expect(await screen.findByText('테스트 책 20')).toBeInTheDocument()
+      expect(screen.getAllByRole('article')).toHaveLength(20)
+      triggerLoadMore()
+      const pages = fetchMock.mock.calls.map(([url]) =>
+        new URL(url, 'http://localhost').searchParams.get('page'),
+      )
+      expect(pages).toEqual(nextFails ? ['1', '1', '2', '2'] : ['1', '1', '2'])
+    },
+  )
+
   it.each([10, 20])(
     'AC-REFETCH-001 AC-REFETCH-002 AC-REFETCH-003: resumes at the visible list end after refreshing to %i results',
     async (total) => {
