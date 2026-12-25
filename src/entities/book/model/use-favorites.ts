@@ -13,9 +13,12 @@ export function useFavorites() {
 
   const toggle = useCallback((book: Book) => {
     const next = toggleFavorite(favoritesRef.current, book)
+    if (!writeFavorites(next)) {
+      return
+    }
+
     favoritesRef.current = next
     setFavorites(next)
-    writeFavorites(next)
   }, [])
 
   return {

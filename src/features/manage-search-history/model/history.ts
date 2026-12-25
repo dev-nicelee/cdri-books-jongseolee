@@ -18,11 +18,9 @@ export function removeSearchHistory(history: string[], query: string) {
   return history.filter((item) => item !== query)
 }
 
-export function readSearchHistory(
-  storage: Pick<Storage, 'getItem'> = localStorage,
-) {
+export function readSearchHistory(storage?: Pick<Storage, 'getItem'>) {
   try {
-    const raw = storage.getItem(SEARCH_HISTORY_STORAGE_KEY)
+    const raw = (storage ?? localStorage).getItem(SEARCH_HISTORY_STORAGE_KEY)
     if (!raw) {
       return []
     }
@@ -44,7 +42,13 @@ export function readSearchHistory(
 
 export function writeSearchHistory(
   history: string[],
-  storage: Pick<Storage, 'setItem'> = localStorage,
-) {
-  storage.setItem(SEARCH_HISTORY_STORAGE_KEY, JSON.stringify(history))
+  storage?: Pick<Storage, 'setItem'>,
+): boolean {
+  try {
+    const target = storage ?? localStorage
+    target.setItem(SEARCH_HISTORY_STORAGE_KEY, JSON.stringify(history))
+    return true
+  } catch {
+    return false
+  }
 }

@@ -7,6 +7,7 @@ import { renderApp } from '@/test/render-app'
 afterEach(() => {
   localStorage.clear()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 describe('search history', () => {
@@ -111,6 +112,31 @@ describe('search history', () => {
     const { router } = renderApp('/')
     await user.click(screen.getByPlaceholderText('검색어를 입력하세요'))
     await user.click(screen.getByRole('button', { name: '노르웨이 숲' }))
+
+    expect(router.state.location.search).toContain('query=')
+    expect(fetchMock).toHaveBeenCalled()
+  })
+
+  it('AC-STORE-004: still searches when saving history throws QuotaExceededError', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        meta: { total_count: 0, pageable_count: 0, is_end: true },
+        documents: [],
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException(
+        'The quota has been exceeded.',
+        'QuotaExceededError',
+      )
+    })
+
+    const { router } = renderApp('/')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    await user.type(input, '노르웨이 숲{Enter}')
 
     expect(router.state.location.search).toContain('query=')
     expect(fetchMock).toHaveBeenCalled()

@@ -39,11 +39,27 @@ describe('search history', () => {
       },
     }
 
-    writeSearchHistory(['노르웨이 숲', '무라카미 하루키'], memoryStorage)
+    expect(
+      writeSearchHistory(['노르웨이 숲', '무라카미 하루키'], memoryStorage),
+    ).toBe(true)
     expect(storage.get(SEARCH_HISTORY_STORAGE_KEY)).toContain('노르웨이 숲')
     expect(readSearchHistory(memoryStorage)).toEqual([
       '노르웨이 숲',
       '무라카미 하루키',
     ])
+  })
+
+  it('AC-STORE-003: writeSearchHistory returns false when storage throws QuotaExceededError', () => {
+    const storage = {
+      setItem: () => {
+        throw new DOMException(
+          'The quota has been exceeded.',
+          'QuotaExceededError',
+        )
+      },
+    }
+
+    expect(() => writeSearchHistory(['노르웨이 숲'], storage)).not.toThrow()
+    expect(writeSearchHistory(['노르웨이 숲'], storage)).toBe(false)
   })
 })
