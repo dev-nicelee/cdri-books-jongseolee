@@ -79,11 +79,12 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     }
   }
 
+  // SearchBox의 버튼 래퍼는 (496, 52.89), 팝업은 두 상태 모두 (354, 111)에서 시작한다.
   return (
     <div
       ref={dialogRef}
       id="detail-search-dialog"
-      className="absolute top-full left-1/2 z-[3] box-border h-[160px] w-[360px] -translate-x-1/2 rounded-[8px] bg-white px-[24px] pt-[48px] pb-[24px] shadow-[0px_4px_14px_6px_rgba(151,151,151,0.15)] max-[768px]:right-0 max-[768px]:left-auto max-[768px]:h-auto max-[768px]:min-h-[160px] max-[768px]:w-[min(360px,calc(100vw-32px))] max-[768px]:translate-x-0"
+      className="absolute top-full left-1/2 z-[3] box-border h-[160px] w-[360px] -translate-x-1/2 rounded-[8px] bg-white px-[24px] py-[36px] antialiased contain-paint shadow-[0px_4px_14px_6px_rgba(151,151,151,0.15)] min-[768px]:mt-[8.11px] min-[768px]:ml-[2px] max-[768px]:right-0 max-[768px]:left-auto max-[768px]:h-auto max-[768px]:min-h-[160px] max-[768px]:w-[min(360px,calc(100vw-32px))] max-[768px]:translate-x-0"
       role="dialog"
       aria-modal="true"
       aria-labelledby="detail-search-title"
@@ -94,17 +95,14 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
       </h2>
       <button
         type="button"
-        className="absolute top-[20px] right-[8px] inline-flex h-[20px] w-[20px] cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ui-gray focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
+        className="absolute top-[8px] right-[8px] inline-flex h-[20px] w-[20px] cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ui-gray focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
         aria-label="상세 검색 닫기"
         onClick={onClose}
       >
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
           <path
-            d="M5 5 15 15M15 5 5 15"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
+            d="M14.6582 4.16666L9.99984 8.82499L5.3415 4.16666L4.1665 5.34166L8.82484 9.99999L4.1665 14.6583L5.3415 15.8333L9.99984 11.175L14.6582 15.8333L15.8332 14.6583L11.1748 9.99999L15.8332 5.34166L14.6582 4.16666Z"
+            fill="currentColor"
           />
         </svg>
       </button>
@@ -126,7 +124,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           >
             <button
               type="button"
-              className="box-border flex h-[36px] w-[100px] cursor-pointer items-center justify-between border-0 border-b border-divider bg-transparent pt-[2px] pr-[6px] pb-0 pl-[8px] text-[14px] leading-[17px] font-bold text-title focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
+              className="box-border flex h-[36px] w-[100px] cursor-pointer items-center justify-between border-0 border-b border-divider bg-transparent pt-px pr-[4px] pb-0 pl-[8px] text-[14px] leading-[20px] font-bold text-title focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
               role="combobox"
               aria-label="검색 조건"
               aria-expanded={menuOpen}
@@ -144,7 +142,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
                 }
               }}
             >
-              <span>{selectedLabel}</span>
+              <span className="relative top-px">{selectedLabel}</span>
               <svg
                 className="inline-flex h-[20px] w-[20px] flex-none text-ui-gray"
                 viewBox="0 0 20 20"
@@ -153,12 +151,8 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
                 aria-hidden="true"
               >
                 <path
-                  d="M4.75 7.5 10 12.5 15.25 7.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  d="M5.5 8L9.25 11.75L13 8L14.5 8.75L9.25 14L4 8.75L5.5 8Z"
+                  fill="currentColor"
                 />
               </svg>
             </button>
@@ -191,7 +185,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           <label className="flex h-[36px] w-[208px] flex-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1">
             <span className="sr-only">상세 검색어</span>
             <input
-              className="box-border h-[36px] w-[208px] border-0 border-b border-primary bg-transparent p-0 pl-[10px] text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-title placeholder:text-[14px] placeholder:leading-[22px] placeholder:font-medium placeholder:text-subtitle focus-visible:outline-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1"
+              className="box-border h-[36px] w-[208px] border-0 border-b border-primary bg-transparent pt-[2px] pr-0 pb-0 pl-[9.45px] text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-title placeholder:text-[14px] placeholder:leading-[22px] placeholder:font-medium placeholder:text-subtitle placeholder:[word-spacing:-0.25px] focus-visible:outline-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1"
               autoComplete="off"
               value={query}
               placeholder="검색어 입력"
@@ -203,7 +197,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         <Button
           type="submit"
           variant="primary"
-          className="box-border !h-[36px] !min-h-[36px] !w-[312px] !rounded-[8px] !px-[10px] !py-[5px] !text-[14px] !leading-[22px] !font-medium max-[768px]:!w-full"
+          className="box-border !h-[36px] !min-h-[36px] !w-[312px] !rounded-[8px] !px-[10px] !py-[5px] !text-[14px] !leading-[22px] !font-medium text-left [&>span]:min-w-[52px] max-[768px]:!w-full max-[352px]:!pl-[var(--space-40)]"
         >
           검색하기
         </Button>
