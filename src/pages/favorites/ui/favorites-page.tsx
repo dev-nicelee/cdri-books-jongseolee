@@ -1,88 +1,42 @@
-import { memo, useState } from 'react'
+import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
-import {
-  BOOK_SEARCH_PAGE_SIZE,
-  BookListItem,
-  useFavorites,
-  type Book,
-} from '@/entities/book'
+import { BOOK_SEARCH_PAGE_SIZE, useFavorites } from '@/entities/book'
 import { LoadMoreSentinel } from '@/features/load-more-books'
-import { ToggleFavorite } from '@/features/toggle-favorite'
 import { EmptyState, ResultCount } from '@/shared/ui'
-
-type BookAccordionOutletContext = {
-  isBookExpanded: (bookId: string) => boolean
-  toggleBookExpanded: (bookId: string) => void
-}
-
-type FavoriteBookRowProps = {
-  book: Book
-  expanded: boolean
-  favorite: boolean
-  onToggleExpand: (bookId: string) => void
-  onToggleFavorite: (book: Book) => void
-}
-
-const FavoriteBookRow = memo(function FavoriteBookRow({
-  book,
-  expanded,
-  favorite,
-  onToggleExpand,
-  onToggleFavorite,
-}: FavoriteBookRowProps) {
-  return (
-    <BookListItem
-      book={book}
-      expanded={expanded}
-      onToggle={() => onToggleExpand(book.id)}
-      favoriteSlot={
-        <ToggleFavorite
-          pressed={favorite}
-          title={book.title}
-          onToggle={() => onToggleFavorite(book)}
-        />
-      }
-    />
-  )
-})
+import { BookList, type BookAccordion } from '@/widgets/book-list'
 
 export function FavoritesPage() {
   const favorites = useFavorites()
-  const accordion = useOutletContext<BookAccordionOutletContext>()
+  const accordion = useOutletContext<BookAccordion>()
   const [visibleCount, setVisibleCount] = useState(BOOK_SEARCH_PAGE_SIZE)
   const visibleFavorites = favorites.favorites.slice(0, visibleCount)
-  const hasMore = visibleCount < favorites.favorites.length
+  const totalCount = favorites.favorites.length
 
   return (
     <section className="flex w-full flex-col">
       <h1 className="mt-0 mb-4 text-title2 text-heading">
         내가 찜한 책
       </h1>
-      <ResultCount label="찜한 책" count={favorites.favorites.length} />
-      {favorites.favorites.length === 0 ? (
+      <ResultCount label="찜한 책" count={totalCount} />
+      {totalCount === 0 ? (
         <div className="mt-23.25 flex justify-center">
           <EmptyState message="찜한 책이 없습니다." />
         </div>
       ) : (
-        <div className="mt-9 max-tablet:mt-2">
-          {visibleFavorites.map((book) => (
-            <FavoriteBookRow
-              key={book.id}
-              book={book}
-              expanded={accordion.isBookExpanded(book.id)}
-              favorite={favorites.isFavorite(book)}
-              onToggleExpand={accordion.toggleBookExpanded}
-              onToggleFavorite={favorites.toggle}
-            />
-          ))}
+        <>
+          <BookList
+            books={visibleFavorites}
+            accordion={accordion}
+            favorites={favorites}
+          />
           <LoadMoreSentinel
             key={visibleFavorites.length}
-            enabled={hasMore}
+            enabled={visibleCount < totalCount}
             onLoadMore={() => {
               setVisibleCount((count) => count + BOOK_SEARCH_PAGE_SIZE)
             }}
           />
-        </div>
+        </>
       )}
     </section>
   )

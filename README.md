@@ -50,6 +50,9 @@ src/
 ├─ pages/
 │  ├─ book-search/              # 도서 검색 화면(검색 조건, 결과, 로딩·에러·빈 상태)
 │  └─ favorites/                # 내가 찜한 책 목록과 빈 상태
+├─ widgets/
+│  ├─ book-search-panel/        # 검색 폼, 최근 검색 기록, 상세검색 조합
+│  └─ book-list/                # 검색과 찜 화면의 공통 도서 목록
 ├─ features/
 │  ├─ search-books/             # 검색창, URL 검색 조건 동기화, 전체/상세 배타 처리
 │  ├─ manage-search-history/    # 최근 검색 기록(최대 8건)
@@ -71,8 +74,8 @@ wrangler.jsonc                  # Worker 설정(cdri-books, SPA fallback, secret
 
 ### 구조 설계 메모
 
-- **FSD v2.1에서 `widgets` 레이어 제외**: 화면이 도서 검색과 내가 찜한 책 두 개뿐이라 레이어를 더 쪼개지 않고 단순하게 가져갔습니다. 대신 Steiger로 `fsd/forbidden-imports`, `fsd/no-public-api-sidestep`, `fsd/public-api` 세 규칙을 에러로 강제해 레이어 역방향 참조와 공개 API 우회를 막았습니다.
-- **목록과 아이템의 책임 분리**: 공통 헤더는 `app` 레이아웃에 두고 목록 컨테이너는 각 페이지에 배치했습니다. 개별 도서 행(`BookListItem`)은 `entities/book`에 두되 찜 버튼은 `features/toggle-favorite`으로 분리해 슬롯으로 주입받도록 했습니다. 엔티티가 피처를 직접 참조하지 않게 하려는 의도입니다.
+- **검색 입력과 결과 분리** — `BookSearchPanel`은 일반 검색, 최근 검색어 선택, 상세검색을 하나의 검색 조건으로 전달합니다. 검색 페이지는 이 조건을 URL에 반영하고 결과를 조회합니다.
+- **공통 도서 목록** — 검색과 찜 화면의 도서 행 구성이 같아 `BookList`에서 `BookListItem`과 찜 버튼을 조합합니다. 찜 버튼은 슬롯으로 전달해 엔티티가 피처에 의존하지 않도록 했습니다. 검색은 서버에서 다음 10권을 요청하고 찜은 저장된 목록에서 10권씩 더 보여 주므로 페이지네이션은 각 페이지에 두었습니다.
 - **역할별 상태 분리**: 검색 조건(`query`, `target`)은 URL에, 서버 응답 캐시는 TanStack Query에, 검색 기록 드롭다운이나 상세검색 팝업 같은 화면 전이는 XState v5에, 최근 검색어와 찜 목록은 `localStorage`에 맡겼습니다. 찜 목록은 나중에 API 검색 결과가 달라져도 화면이 깨지지 않도록 찜한 시점의 도서 정보를 스냅샷으로 함께 저장합니다.
 - **제품 코드에서 `useEffect` 배제**: 부수 효과 추적이 꼬이지 않도록 제품 코드에서는 `useEffect`를 린트 규칙으로 막았습니다. 대신 이벤트 핸들러, React Query, XState 머신, `key` 재생성, 콜백 ref 정리 함수로 흐름을 처리합니다.
 - **반응형 중단점**: Figma 시안에 모바일 화면이 따로 없어 768px 이하에서 헤더, 검색창, 도서 행, 아코디언이 자연스럽게 줄바꿈되도록 레이아웃을 보완했습니다.
