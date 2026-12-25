@@ -39,25 +39,22 @@ describe('detail search popup layout', () => {
     expect(popupTsx).toContain('border-b border-divider')
     expect(popupTsx).toContain('border-b border-primary')
     expect(popupTsx).toContain('font-bold')
-    expect(popupTsx).toContain('leading-[17px]')
+    expect(popupTsx).toContain('leading-[20px]')
     expect(tokens).toContain('--color-title: #353c49;')
     expect(tokens).toContain('--color-divider: #d2d6da;')
     expect(tokens).toContain('--color-primary: #4880ee;')
     expect(popupTsx).toContain('검색하기')
     expect(popupTsx).toContain('role="combobox"')
-    expect(popupTsx).toContain('pt-[2px] pr-[6px] pb-0 pl-[8px]')
-    expect(popupTsx).toContain('top-[20px]')
-    expect(popupTsx).toContain('right-[8px]')
   })
 
   it('AC-DPIN-001: places the condition label and close icon at the Figma insets', () => {
-    expect(popupTsx).toContain('pt-[2px] pr-[6px] pb-0 pl-[8px]')
-    expect(popupTsx).toContain('top-[20px] right-[8px]')
+    expect(popupTsx).toContain('pt-px pr-[4px] pb-0 pl-[8px]')
+    expect(popupTsx).toContain('top-[8px] right-[8px]')
   })
 
-  it('AC-DPIN-005: insets the placeholder 10px and the chevron 6px from the Figma edges', () => {
-    expect(popupTsx).toContain('pl-[10px]')
-    expect(popupTsx).toContain('pt-[2px] pr-[6px] pb-0 pl-[8px]')
+  it('AC-DPIN-005: uses the original placeholder and chevron insets', () => {
+    expect(popupTsx).toContain('pl-[9.45px]')
+    expect(popupTsx).toContain('pr-[4px]')
   })
 
   it('AC-DPIN-006: leaves a 6px gap between the select underline and the open list', () => {
@@ -81,8 +78,8 @@ describe('detail search popup layout', () => {
     expect(popupTsx).toContain('z-[4]')
   })
 
-  it('AC-DPOS-001: keeps the form gap at 16px so 검색하기 stays at the closed y', () => {
-    expect(popupTsx).toContain('gap-[16px]')
+  it('AC-DPOS-001 AC-POPPIXEL-001: keeps 검색하기 at y=88 in both states', () => {
+    expect(popupTsx).toContain('px-[24px] py-[36px]')
     expect(popupTsx).toContain('flex w-[312px] flex-col gap-[16px]')
     expect(popupTsx).not.toContain('formMenuOpen')
   })
