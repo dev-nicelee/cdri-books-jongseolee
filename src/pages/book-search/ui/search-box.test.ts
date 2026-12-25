@@ -10,6 +10,10 @@ const searchPageTsx = readFileSync(
   resolve(import.meta.dirname, './book-search-page.tsx'),
   'utf8',
 )
+const resultCountTsx = readFileSync(
+  resolve(import.meta.dirname, '../../../shared/ui/result-count/result-count.tsx'),
+  'utf8',
+)
 const searchFormTsx = readFileSync(
   resolve(
     import.meta.dirname,
@@ -94,10 +98,13 @@ describe('search box layout', () => {
   it('AC-COUNT-001: separates the search label and count by 16px and colors only the number Primary', () => {
     expect(tokens).toContain('--space-16: 16px;')
     expect(tokens).toContain('--color-primary: #4880ee;')
-    expect(searchPageTsx).toContain('gap-[var(--space-16)]')
-    expect(searchPageTsx).toContain('text-primary')
     expect(searchPageTsx).toContain(
-      '총 <span className="text-primary">{condition ? totalCount : 0}</span>건',
+      '<ResultCount label="도서 검색 결과" count={condition ? totalCount : 0} />',
+    )
+    expect(resultCountTsx).toContain('gap-[var(--space-16)]')
+    expect(resultCountTsx).toContain('text-primary')
+    expect(resultCountTsx).toContain(
+      '총 <span className="text-primary">{count}</span>건',
     )
   })
 

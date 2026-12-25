@@ -8,7 +8,7 @@ import {
 } from '@/entities/book'
 import { LoadMoreSentinel } from '@/features/load-more-books'
 import { ToggleFavorite } from '@/features/toggle-favorite'
-import { EmptyState } from '@/shared/ui'
+import { EmptyState, ResultCount } from '@/shared/ui'
 
 type BookAccordionOutletContext = {
   isBookExpanded: (bookId: string) => boolean
@@ -58,15 +58,7 @@ export function FavoritesPage() {
       <h1 className="mt-0 mb-[var(--space-16)] text-[length:var(--font-title2-size)] font-[number:var(--font-title2-weight)] leading-[var(--font-title2-line)] text-heading">
         내가 찜한 책
       </h1>
-      <p
-        className="m-0 flex items-start gap-[var(--space-16)] text-[length:var(--font-body-regular-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-body-regular-line)] text-title"
-        aria-live="polite"
-      >
-        <span>찜한 책</span>{' '}
-        <span className="text-title">
-          총 <span className="text-primary">{favorites.favorites.length}</span>건
-        </span>
-      </p>
+      <ResultCount label="찜한 책" count={favorites.favorites.length} />
       {favorites.favorites.length === 0 ? (
         <div className="mt-[93px] flex justify-center">
           <EmptyState message="찜한 책이 없습니다." />

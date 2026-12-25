@@ -13,8 +13,6 @@ type CommonProps = {
   size?: ButtonSize
   disabled?: boolean
   loading?: boolean
-  icon?: ReactNode
-  fullWidth?: boolean
   children: ReactNode
   className?: string
 }
@@ -54,8 +52,6 @@ export function Button(props: ButtonProps) {
     size = 'md',
     disabled = false,
     loading = false,
-    icon,
-    fullWidth = false,
     children,
     className,
   } = props
@@ -65,7 +61,6 @@ export function Button(props: ButtonProps) {
     'inline-flex cursor-pointer items-center justify-center gap-[var(--space-8)] rounded-8 border font-medium leading-[var(--font-caption-line)] disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     variantClass[variant],
     sizeClass[size],
-    fullWidth && 'w-full',
     className,
   )
 
@@ -78,7 +73,6 @@ export function Button(props: ButtonProps) {
           data-testid="button-spinner"
         />
       ) : null}
-      {!loading && icon ? <span className="inline-flex">{icon}</span> : null}
       <span>{children}</span>
     </>
   )
@@ -93,8 +87,6 @@ export function Button(props: ButtonProps) {
       size: _size,
       disabled: _disabled,
       loading: _loading,
-      icon: _icon,
-      fullWidth: _fullWidth,
       children: _children,
       className: _className,
       ...anchorProps
@@ -103,8 +95,6 @@ export function Button(props: ButtonProps) {
     void _size
     void _disabled
     void _loading
-    void _icon
-    void _fullWidth
     void _children
     void _className
     const safeRel = target === '_blank' ? 'noopener noreferrer' : rel
@@ -140,8 +130,6 @@ export function Button(props: ButtonProps) {
     size: _size,
     disabled: _disabled,
     loading: _loading,
-    icon: _icon,
-    fullWidth: _fullWidth,
     children: _children,
     className: _className,
     href: _href,
@@ -151,8 +139,6 @@ export function Button(props: ButtonProps) {
   void _size
   void _disabled
   void _loading
-  void _icon
-  void _fullWidth
   void _children
   void _className
   void _href
