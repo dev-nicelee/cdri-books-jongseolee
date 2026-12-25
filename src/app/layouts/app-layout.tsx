@@ -7,7 +7,7 @@ import {
   readSearchSessionHref,
   rememberSearchSession,
   resetSearchSession,
-  scrollWindowTo,
+  scrollPageTo,
 } from './search-session'
 
 const navLinkClass =
@@ -40,7 +40,7 @@ export function AppLayout() {
             onClick={() => {
               resetSearchSession()
               accordion.resetSearchExpandedBooks()
-              scrollWindowTo(0)
+              scrollPageTo(0)
             }}
           >
             CERTICOS BOOKS
@@ -75,7 +75,7 @@ export function AppLayout() {
                     readScrollYToRemember(),
                   )
                 }
-                scrollWindowTo(0)
+                scrollPageTo(0)
               }}
             >
               내가 찜한 책

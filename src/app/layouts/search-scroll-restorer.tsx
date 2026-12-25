@@ -1,20 +1,17 @@
 import {
   clearPendingSearchScroll,
+  getScrollContainer,
   noteSearchScroll,
   peekPendingSearchScroll,
-  scrollWindowTo,
+  scrollPageTo,
 } from './search-session'
 
 function isSearchContentReady() {
-  if (document.body.textContent?.includes('검색 결과를 불러오는 중이에요')) {
-    return false
-  }
+  const state = document
+    .querySelector('[data-search-state]')
+    ?.getAttribute('data-search-state')
 
-  return Boolean(
-    document.querySelector('article') ||
-      document.body.textContent?.includes('검색된 결과가 없습니다.') ||
-      document.body.textContent?.includes('검색에 실패했어요'),
-  )
+  return state === 'idle' || state === 'empty' || state === 'error' || state === 'results'
 }
 
 function restorePendingSearchScroll() {
@@ -27,7 +24,7 @@ function restorePendingSearchScroll() {
     return false
   }
 
-  scrollWindowTo(target)
+  scrollPageTo(target)
   clearPendingSearchScroll()
   return true
 }
@@ -41,7 +38,7 @@ export function SearchScrollRestorer() {
           return
         }
 
-        const scroller = document.getElementById('main-content') ?? window
+        const scroller = getScrollContainer() ?? window
         const onScroll = () => {
           noteSearchScroll(
             scroller instanceof Window ? window.scrollY : scroller.scrollTop,
@@ -63,6 +60,8 @@ export function SearchScrollRestorer() {
             childList: true,
             subtree: true,
             characterData: true,
+            attributes: true,
+            attributeFilter: ['data-search-state'],
           })
           frame = window.requestAnimationFrame(() => {
             restorePendingSearchScroll()

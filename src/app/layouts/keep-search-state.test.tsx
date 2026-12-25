@@ -1,9 +1,16 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '@/test/render-app'
 import { triggerLoadMore } from '@/test/setup'
 import { resetSearchSession } from './search-session'
+
+const restorerTsx = readFileSync(
+  resolve(import.meta.dirname, './search-scroll-restorer.tsx'),
+  'utf8',
+)
 
 function createDocument(index: number) {
   return {
@@ -140,6 +147,15 @@ describe('keep search state across header menus', () => {
     await waitFor(() => {
       expect(scrollTo).toHaveBeenCalledWith(0, 640)
     })
+  })
+
+  it('AC-SCROLL-STATE-002: restores scroll from data-search-state instead of status copy', () => {
+    expect(restorerTsx).toContain('data-search-state')
+    expect(restorerTsx).not.toContain('검색 결과를 불러오는 중이에요')
+    expect(restorerTsx).not.toContain('검색된 결과가 없습니다.')
+    expect(restorerTsx).not.toContain('검색에 실패했어요')
+    expect(restorerTsx).toContain('getScrollContainer')
+    expect(restorerTsx).toContain('scrollPageTo')
   })
 
   it('AC-SEARCH-KEEP-005: a reload keeps the URL search and drops the in-memory menu restore', async () => {

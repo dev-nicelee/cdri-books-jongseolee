@@ -29,7 +29,7 @@ import {
   toSearchParams,
 } from '@/features/search-books'
 import { searchFlowMachine } from '@/features/search-flow'
-import { EmptyState, ErrorState } from '@/shared/ui'
+import { EmptyState, ErrorState, ResultCount } from '@/shared/ui'
 
 type BookAccordionOutletContext = {
   isBookExpanded: (bookId: string) => boolean
@@ -44,9 +44,6 @@ type SearchBookRowProps = {
   onToggleExpand: (bookId: string) => void
   onToggleFavorite: (book: Book) => void
 }
-
-const countClass =
-  'm-0 flex items-start gap-[var(--space-16)] text-[length:var(--font-body-regular-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-body-regular-line)] text-title'
 
 const SearchBookRow = memo(function SearchBookRow({
   book,
@@ -100,6 +97,18 @@ export function BookSearchPage() {
       !searchQuery.isFetchingNextPage &&
       !searchQuery.isFetchNextPageError,
   )
+  const showEmpty =
+    (!condition || (searchQuery.data && books.length === 0)) &&
+    !(condition && (searchQuery.isPending || isInitialError))
+  const searchState = !condition
+    ? 'idle'
+    : searchQuery.isPending
+      ? 'loading'
+      : isInitialError
+        ? 'error'
+        : showEmpty
+          ? 'empty'
+          : 'results'
 
   const loadMore = () => {
     if (
@@ -136,7 +145,10 @@ export function BookSearchPage() {
   }
 
   return (
-    <section className="flex w-full flex-col gap-[var(--space-24)]">
+    <section
+      className="flex w-full flex-col gap-[var(--space-24)]"
+      data-search-state={searchState}
+    >
       <div className="flex min-h-[102.9px] w-[568px] max-w-full flex-col gap-[28.9px] max-[768px]:min-h-0 max-[768px]:w-full max-[768px]:gap-[var(--space-16)]">
         <h1 className="m-0 text-left text-[length:var(--font-title2-size)] font-[number:var(--font-title2-weight)] leading-[var(--font-title2-line)] text-heading">
           도서 검색
@@ -188,27 +200,15 @@ export function BookSearchPage() {
           }}
         />
       ) : null}
-      {(!condition ||
-        (searchQuery.data && books.length === 0)) &&
-      !(condition && (searchQuery.isPending || isInitialError)) ? (
+      {showEmpty ? (
         <div className="flex flex-col items-stretch gap-[120px] [&>:last-child]:self-center">
-          <p className={countClass} aria-live="polite">
-            <span>도서 검색 결과</span>{' '}
-            <span className="text-title">
-              총 <span className="text-primary">{condition ? totalCount : 0}</span>건
-            </span>
-          </p>
+          <ResultCount label="도서 검색 결과" count={condition ? totalCount : 0} />
           <EmptyState message="검색된 결과가 없습니다." />
         </div>
       ) : null}
       {condition && books.length > 0 ? (
         <div className="flex flex-col">
-          <p className={countClass} aria-live="polite">
-            <span>도서 검색 결과</span>{' '}
-            <span className="text-title">
-              총 <span className="text-primary">{totalCount}</span>건
-            </span>
-          </p>
+          <ResultCount label="도서 검색 결과" count={totalCount} />
           <div className="mt-[36px]">
             {books.map((book) => (
               <SearchBookRow

@@ -56,8 +56,12 @@ export function noteSearchScroll(scrollY: number) {
   lastScrollAt = now
 }
 
+export function getScrollContainer() {
+  return document.getElementById('main-content')
+}
+
 export function readPageScrollY() {
-  const main = document.getElementById('main-content')
+  const main = getScrollContainer()
   if (main) {
     return main.scrollTop
   }
@@ -86,8 +90,8 @@ export function resetSearchSession() {
   scrollBeforeJump = 0
 }
 
-export function scrollWindowTo(scrollY: number) {
-  const main = document.getElementById('main-content')
+export function scrollPageTo(scrollY: number) {
+  const main = getScrollContainer()
   if (main) {
     main.scrollTo(0, scrollY)
     return
