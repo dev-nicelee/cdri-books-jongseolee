@@ -146,7 +146,6 @@ export function BookSearchPage() {
           도서 검색
         </h1>
         <SearchForm
-          key={condition?.query ?? ''}
           initialQuery={condition?.query ?? ''}
           onSearch={runSearch}
           onFocus={() => send({ type: 'FOCUS' })}
