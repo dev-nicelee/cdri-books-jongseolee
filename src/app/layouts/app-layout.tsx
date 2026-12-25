@@ -11,10 +11,7 @@ import {
 } from './search-session'
 
 const navLinkClass =
-  "relative w-max text-body1 text-title max-tablet:before:absolute max-tablet:before:-inset-y-3 max-tablet:before:inset-x-0"
-
-const navLinkActiveClass =
-  "after:absolute after:right-0 after:bottom-[-8px] after:left-0 after:h-[2px] after:bg-primary after:content-[''] max-tablet:after:bottom-[-6px]"
+  'relative w-max text-body1 text-title max-tablet:before:absolute max-tablet:before:-inset-y-3 max-tablet:before:inset-x-0 after:absolute after:inset-x-0 after:-bottom-2 after:h-0.5 aria-[current=page]:after:bg-primary max-tablet:after:-bottom-1.5'
 
 export function AppLayout() {
   const location = useLocation()
@@ -52,9 +49,7 @@ export function AppLayout() {
             <NavLink
               to={searchHref}
               end
-              className={({ isActive }) =>
-                isActive ? `${navLinkClass} ${navLinkActiveClass}` : navLinkClass
-              }
+              className={navLinkClass}
               onClick={() => {
                 if (!onSearch) {
                   beginSearchScrollRestore()
@@ -65,9 +60,7 @@ export function AppLayout() {
             </NavLink>
             <NavLink
               to="/favorites"
-              className={({ isActive }) =>
-                isActive ? `${navLinkClass} ${navLinkActiveClass}` : navLinkClass
-              }
+              className={navLinkClass}
               onClick={() => {
                 if (onSearch) {
                   rememberSearchSession(

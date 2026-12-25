@@ -44,10 +44,10 @@ export function BookListItem({
         </div>
       ) : (
         <div className="box-border flex h-[100px] w-full items-center border-b border-divider py-[16px] pr-[16px] pl-[48px] max-tablet:h-auto max-tablet:min-h-[100px] max-tablet:flex-wrap max-tablet:items-start max-tablet:gap-[var(--space-12)] max-tablet:px-0 max-tablet:py-4 max-tablet:gap-x-2">
-          <div className="relative mr-[48px] h-[68px] w-[48px] flex-none max-tablet:mr-0">
+          <div className="relative mr-[48px] flex-none max-tablet:mr-0">
             <BookCover src={book.thumbnail} alt={`${book.title} 표지`} size="sm" />
             {favoriteSlot ? (
-              <div className="absolute top-0 left-[66.67%] h-[16px] w-[16px]">
+              <div className="absolute top-0 right-0 size-4">
                 {favoriteSlot}
               </div>
             ) : null}
