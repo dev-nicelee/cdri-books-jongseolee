@@ -43,27 +43,29 @@ export function BookListItem({
           />
         </div>
       ) : (
-        <div className="box-border flex h-[100px] w-full items-center border-b border-divider py-[16px] pr-[16px] pl-[48px] max-tablet:h-auto max-tablet:min-h-[100px] max-tablet:flex-wrap max-tablet:items-start max-tablet:gap-[var(--space-12)] max-tablet:px-0 max-tablet:py-4 max-tablet:gap-x-2">
-          <div className="relative mr-[48px] flex-none max-tablet:mr-0">
-            <BookCover src={book.thumbnail} alt={`${book.title} 표지`} size="sm" />
-            {favoriteSlot ? (
-              <div className="absolute top-0 right-0 size-4">
-                {favoriteSlot}
-              </div>
-            ) : null}
+        <div className="box-border flex h-25 w-full items-center border-b border-divider py-4 pr-4 pl-12 max-tablet:h-auto max-tablet:min-h-25 max-tablet:flex-wrap max-tablet:items-start max-tablet:gap-3 max-tablet:px-0 max-tablet:gap-x-2">
+          <div className="contents max-tablet:flex max-tablet:w-full max-tablet:gap-2">
+            <div className="relative mr-12 flex-none max-tablet:mr-0">
+              <BookCover src={book.thumbnail} alt={`${book.title} 표지`} size="sm" />
+              {favoriteSlot ? (
+                <div className="absolute top-0 right-0 size-4">
+                  {favoriteSlot}
+                </div>
+              ) : null}
+            </div>
+            <div className="mr-4 flex min-w-0 flex-1 items-center gap-4 max-tablet:mr-0 max-tablet:flex-wrap max-tablet:items-start max-tablet:gap-y-1">
+              <h2 className="m-0 min-w-0 overflow-hidden text-title3 text-ellipsis whitespace-nowrap text-title max-tablet:w-full max-tablet:overflow-visible max-tablet:text-clip max-tablet:whitespace-normal max-tablet:wrap-anywhere">
+                {book.title}
+              </h2>
+              <p className="m-0 flex-none overflow-hidden text-body2 tablet:max-w-3/5 text-ellipsis whitespace-nowrap text-text max-tablet:w-full max-tablet:overflow-visible max-tablet:whitespace-normal max-tablet:wrap-anywhere">
+                {book.authors.join(', ')}
+              </p>
+            </div>
           </div>
-          <div className="mr-[var(--space-16)] flex min-w-0 flex-1 items-center gap-[var(--space-16)] max-tablet:mr-0 max-tablet:flex-[1_1_calc(100%-56px)] max-tablet:flex-wrap max-tablet:items-start max-tablet:gap-y-[var(--space-4)]">
-            <h2 className="m-0 min-w-0 overflow-hidden text-[length:var(--font-title3-size)] font-[number:var(--font-title3-weight)] leading-[var(--font-title3-line)] text-ellipsis whitespace-nowrap text-title max-tablet:flex-[1_1_100%] max-tablet:overflow-visible max-tablet:text-clip max-tablet:whitespace-normal max-tablet:wrap-anywhere">
-              {book.title}
-            </h2>
-            <p className="m-0 flex-none overflow-hidden text-[length:var(--font-body2-size)] font-[number:var(--font-body2-weight)] leading-[var(--font-body2-line)] text-ellipsis whitespace-nowrap text-text max-tablet:flex-[1_1_100%] max-tablet:whitespace-normal max-tablet:wrap-anywhere">
-              {book.authors.join(', ')}
-            </p>
-          </div>
-          <p className="m-0 mr-[56px] min-w-[76px] flex-none text-right text-[length:var(--font-title3-size)] font-[number:var(--font-title3-weight)] leading-[var(--font-title3-line)] whitespace-nowrap text-title max-tablet:m-0 max-tablet:min-w-0 max-tablet:flex-[1_1_auto] max-tablet:text-left max-tablet:self-center">
+          <p className="m-0 mr-14 min-w-19 flex-none text-right text-title3 whitespace-nowrap text-title max-tablet:m-0 max-tablet:min-w-0 max-tablet:flex-auto max-tablet:text-left max-tablet:self-center">
             {formatPrice(displayPrice)}
           </p>
-          <div className="flex flex-none gap-[var(--space-8)] max-tablet:ml-auto max-tablet:gap-1.5">
+          <div className="flex flex-none gap-2 max-tablet:ml-auto max-tablet:gap-1.5">
             <Button
               href={book.url}
               target="_blank"

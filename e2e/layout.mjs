@@ -211,7 +211,12 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
         const panel = await size(row, 960, 344)
         const cover = await coverAndHeart(row, true, i !== 0)
         assert.deepEqual([cover.x - panel.x, cover.y - panel.y], [54, 24])
-        await size(buy, 240, 48)
+        // AC-TWAUDIT-003. Figma BookListItemDetail의 내부 좌표와 줄바꿈.
+        const purchase = await size(buy, 240, 48)
+        assert.deepEqual([purchase.x - panel.x, purchase.y - panel.y], [704, 256])
+        const price = await box(text(row, '16,000원'))
+        assert.deepEqual([price.x - panel.x, price.y - panel.y, price.width], [864, 168, 76])
+        await css(text(row, book.contents), { whiteSpace: 'pre-line', lineHeight: '16px', fontSize: '10px' })
         await css(buy, { fontSize: '16px', lineHeight: '24px', padding: '13px 20px', color: white })
         await css(text(row, '원가'), { fontSize: '10px', fontWeight: '500', color: 'rgb(141, 148, 160)' })
         await css(text(row, '16,000원'), { textDecorationLine: book.sale_price > 0 ? 'line-through' : 'none' })
@@ -310,6 +315,59 @@ test('본문과 컨트롤이 기본 및 확대 글꼴에서 같은 분기점을 
         })
         assert.ok(fits, [control, root, width].join(' '))
       }
+    }
+  }
+})
+
+test('AC-TWAUDIT-004 긴 제목과 저자명이 액션을 가리거나 제목을 밀어내지 않는다', async t => {
+  const book = {
+    ...documents[0],
+    title: '아주긴책이름'.repeat(10),
+    authors: ['작가가여럿있는경우'.repeat(6)],
+    sale_price: 1_222_000,
+  }
+  const page = await openPage(t, desktop, p => mockBooks(p, [book]))
+  await search(page)
+  const row = page.getByRole('article')
+  const toggle = row.getByRole('button', { name: / 상세보기$/ })
+  for (const width of [320, 767, 768, 769, 959, 960, 961, 1920]) {
+    await page.setViewportSize({ width, height: 960 })
+    for (const expanded of [false, true]) {
+      const title = await box(row.getByRole('heading'))
+      const author = await box(text(row, book.authors[0]))
+      const article = await box(row)
+      assert.ok(title.width > 0 && author.width > 0)
+      assert.ok(author.x + author.width <= article.x + article.width)
+      const action = await box(toggle)
+      const amount = text(row, '1,222,000원')
+      const price = await box(amount)
+      assert.ok(price.x + price.width <= article.x + article.width)
+      if (expanded) {
+        const label = await box(text(row, '할인가'))
+        assert.ok(label.x + label.width <= price.x)
+        // 일곱 자리 금액은 모바일과 데스크톱 모두에서 기본 76px 칸보다 길다.
+        assert.ok(price.width > 76, [width, price.width].join(' '))
+        assert.ok(await amount.evaluate(el => el.scrollWidth <= el.clientWidth))
+      }
+      const end = expanded ? action : price
+      assert.ok(author.x + author.width <= end.x || author.y + author.height <= end.y)
+      if (width < 768) {
+        assert.ok(title.y + title.height <= author.y || title.x + title.width <= author.x)
+        for (const node of [row.getByRole('heading'), text(row, book.authors[0])]) {
+          // Noto Sans KR의 글리프가 행간을 넘어도 잘리지 않고 다음 줄과 분리돼야 한다.
+          const visible = await node.evaluate(el => {
+            const style = getComputedStyle(el)
+            const range = document.createRange()
+            range.selectNodeContents(el)
+            const ink = range.getBoundingClientRect()
+            return el.clientWidth >= el.scrollWidth && style.overflowY === 'visible'
+              && ink.bottom <= el.closest('article').getBoundingClientRect().bottom
+          })
+          assert.ok(visible, [node, width, expanded].join(' '))
+        }
+      }
+      await toggle.press('Enter')
+      assert.equal(await toggle.getAttribute('aria-expanded'), String(!expanded))
     }
   }
 })

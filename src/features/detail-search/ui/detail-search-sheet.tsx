@@ -121,7 +121,7 @@ export function DetailSearchSheet({
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className="relative mx-auto max-w-lg px-5 pt-5 pb-[calc(var(--space-24)+env(safe-area-inset-bottom))]">
+      <div className="relative mx-auto max-w-lg px-5 pt-5 pb-[calc(--spacing(6)+env(safe-area-inset-bottom))]">
         <SheetHandle onClose={onClose} />
         <div className="mb-3 flex items-center justify-between">
           <h2 id="detail-search-title" className="text-lg font-bold text-heading">

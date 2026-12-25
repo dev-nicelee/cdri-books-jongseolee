@@ -12,7 +12,7 @@ import { Button } from '@/shared/ui'
 import { isBlankQuery } from '../model/search-params'
 
 const searchField = tv({
-  base: 'relative top-[-0.890625px] box-border flex min-h-[50px] w-[480px] max-w-[calc(100%-88px)] flex-col rounded-[100px] bg-light-gray has-[#search-history-list]:rounded-[24px] max-tablet:top-0 max-tablet:min-h-10 max-tablet:min-w-0 max-tablet:max-w-none max-tablet:flex-1',
+  base: 'box-border flex min-h-search min-w-0 flex-1 flex-col rounded-search bg-light-gray has-aria-expanded:rounded-panel max-tablet:min-h-10',
   variants: {
     pointerFocus: {
       true: 'focus-within:outline-none',
@@ -98,7 +98,7 @@ export function SearchForm({
   }
 
   return (
-    <div className="flex w-[568px] max-w-full items-start gap-[16px] max-tablet:w-full max-tablet:gap-2">
+    <div className="flex w-full items-start gap-4 max-tablet:gap-2">
       <form
         ref={fieldRef}
         className={searchField({ pointerFocus })}
@@ -107,12 +107,12 @@ export function SearchForm({
         onBlur={handleFieldBlur}
         onPointerDown={() => setPointerFocus(true)}
       >
-        <div className="box-border flex min-h-[50px] items-center gap-[11px] pt-[10px] pr-0 pb-[10px] pl-[10px] max-tablet:min-h-10 max-tablet:gap-1.5 max-tablet:px-3 max-tablet:py-2">
+        <div className="box-border flex min-h-search items-center gap-2.75 py-2.5 pr-0 pl-2.5 max-tablet:min-h-10 max-tablet:gap-1.5 max-tablet:px-3 max-tablet:py-2">
           <label className="sr-only" htmlFor="book-search-query">
             검색어
           </label>
           <span
-            className="inline-flex h-[30px] w-[30px] flex-none text-title max-tablet:size-6 max-tablet:[&>svg]:size-6"
+            className="inline-flex size-7.5 flex-none text-title max-tablet:size-6 max-tablet:*:size-6"
             aria-hidden="true"
           >
             {/* Figma Icon 30×30. 원본 path는 없어 픽셀에 맞추고, ink 세로 중심을 입력 글자에 맞춤. */}
@@ -138,7 +138,7 @@ export function SearchForm({
             key={searchEntryKey}
             ref={inputRef}
             id="book-search-query"
-            className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)] text-black placeholder:text-subtitle focus-visible:outline-none max-tablet:text-base max-tablet:placeholder:text-sm"
+            className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-caption text-black placeholder:text-subtitle focus-visible:outline-none max-tablet:text-base max-tablet:placeholder:text-sm"
             autoComplete="off"
             defaultValue={initialQuery}
             placeholder="검색어를 입력하세요"
@@ -168,12 +168,12 @@ export function SearchForm({
           </div>
         ) : null}
       </form>
-      <div className="relative flex h-[50px] flex-none items-center max-tablet:h-10">
+      <div className="relative flex h-search flex-none items-center max-tablet:h-10">
         <Button
           id="detail-search-button"
           type="button"
           variant="outline"
-          className="relative top-[0.61px] h-8.75 min-h-8.75 w-18 border-subtitle px-2.5 py-1.25 whitespace-nowrap text-subtitle max-tablet:top-0 max-tablet:w-16 max-tablet:border-divider max-tablet:px-2 max-tablet:text-text max-tablet:after:absolute max-tablet:after:-inset-y-1 max-tablet:after:inset-x-0"
+          className="relative mt-2.25 self-start h-8.75 min-h-8.75 w-18 border-subtitle px-2.5 py-1.25 whitespace-nowrap text-subtitle max-tablet:mt-0 max-tablet:self-center max-tablet:w-16 max-tablet:border-divider max-tablet:px-2 max-tablet:text-text max-tablet:after:absolute max-tablet:after:-inset-y-1 max-tablet:after:inset-x-0"
           aria-expanded={Boolean(detailSlot)}
           aria-controls="detail-search-dialog"
           aria-haspopup="dialog"
