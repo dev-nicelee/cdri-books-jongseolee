@@ -158,17 +158,26 @@ test('AC-FIG-001 공백이 있는 한글 제목과 책 소개가 시안의 폭�
   const intro = text(row, book.contents)
   await intro.waitFor()
   await fontsReady(page)
-  const title = await box(row.getByRole('heading'))
-  assert.ok(Math.abs(title.width - 120) < 0.5, String(title.width))
+  // Linux는 글자마다 폭을 반올림하므로 한글 전체 폭 대신 공백을 직접 잰다.
+  const spaceWidth = locator => locator.evaluate(el => {
+    const index = el.textContent.indexOf(' ')
+    const range = document.createRange()
+    range.setStart(el.firstChild, index)
+    range.setEnd(el.firstChild, index + 1)
+    return range.getBoundingClientRect().width
+  })
+  const titleSpace = await spaceWidth(row.getByRole('heading'))
+  const introSpace = await spaceWidth(intro)
+  assert.ok(Math.abs(titleSpace - 4.1) < 0.3, String(titleSpace))
+  assert.ok(Math.abs(introSpace - 2.25) < 0.3, String(introSpace))
   await size(intro, 360, 180)
   await css(intro, { fontSize: '10px', lineHeight: '16px', letterSpacing: 'normal' })
-  const lineWidth = await intro.evaluate(el => {
+  const lines = await intro.evaluate(el => {
     const range = document.createRange()
     range.selectNodeContents(el)
-    const rects = Array.from(range.getClientRects())
-    return new Set(rects.map(rect => rect.y)).size === 1 ? range.getBoundingClientRect().width : 0
+    return new Set(Array.from(range.getClientRects(), rect => rect.y)).size
   })
-  assert.ok(Math.abs(lineWidth - 356) < 1, String(lineWidth))
+  assert.equal(lines, 1)
 })
 
 test('AC-WIDGET-001/002 찜 해제 후 상세검색 조건과 검색 목록의 펼침 상태가 유지된다', async t => {
