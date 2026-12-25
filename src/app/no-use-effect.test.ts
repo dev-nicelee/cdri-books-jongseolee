@@ -1,16 +1,12 @@
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
-import { afterEach, describe, expect, it } from 'vitest'
+import { tmpdir } from 'node:os'
+import { describe, expect, it } from 'vitest'
 
 const repoRoot = resolve(import.meta.dirname, '../..')
 const srcRoot = resolve(repoRoot, 'src')
 const productLayers = ['app', 'pages', 'features', 'entities', 'shared']
-const probePath = resolve(
-  srcRoot,
-  'features/search-books/ui/use-effect-lint-probe.tsx',
-)
-
 function collectProductFiles(directory: string): string[] {
   const files: string[] = []
 
@@ -35,15 +31,11 @@ function collectProductFiles(directory: string): string[] {
 }
 
 function lintFile(path: string) {
-  return spawnSync(resolve(repoRoot, 'node_modules/.bin/oxlint'), [path], {
+  return spawnSync(resolve(repoRoot, 'node_modules/.bin/oxlint'), ['--config', '.oxlintrc.json', path], {
     cwd: repoRoot,
     encoding: 'utf8',
   })
 }
-
-afterEach(() => {
-  rmSync(probePath, { force: true })
-})
 
 describe('no useEffect in product code', () => {
   it('AC-EFF-001: product slices do not contain useEffect', () => {
@@ -60,7 +52,10 @@ describe('no useEffect in product code', () => {
     expect(offenders.map((file) => relative(repoRoot, file))).toEqual([])
   })
 
-  it('AC-EFF-002: lint blocks useEffect import in a product slice', () => {
+  it('AC-EFF-002: lint blocks useEffect import in a product slice', ({ onTestFinished }) => {
+    const directory = mkdtempSync(join(tmpdir(), 'cdri-lint-'))
+    const probePath = join(directory, 'probe.tsx')
+    onTestFinished(() => rmSync(directory, { recursive: true, force: true }))
     writeFileSync(
       probePath,
       [

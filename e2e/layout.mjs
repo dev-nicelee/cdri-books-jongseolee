@@ -1,0 +1,263 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { openPage, fontsReady } from './browser.mjs'
+import { documents, mockBooks } from './books.mjs'
+
+const desktop = { viewport: { width: 1920, height: 1080 } }
+const primary = 'rgb(72, 128, 238)'
+const white = 'rgb(255, 255, 255)'
+const muted = 'rgb(109, 117, 130)'
+const gray = 'rgb(242, 244, 246)'
+const button = (page, name) => page.getByRole('button', { name, exact: true })
+const text = (page, name) => page.getByText(name, { exact: true })
+const box = (node) => node.boundingBox()
+const center = (b) => b.x + b.width / 2
+
+async function size(node, width, height) {
+  const b = await box(node)
+  assert.deepEqual([b.width, b.height], [width, height], node.toString())
+  return b
+}
+
+async function css(node, expected, pseudo = null) {
+  const actual = await node.evaluate((el, [keys, pseudo]) => {
+    const style = getComputedStyle(el, pseudo)
+    return Object.fromEntries(keys.map(key => [key, style[key]]))
+  }, [Object.keys(expected), pseudo])
+  assert.deepEqual(actual, expected, node.toString())
+}
+
+async function search(page) {
+  const input = page.getByPlaceholder('검색어를 입력하세요')
+  await input.fill('도서')
+  await input.press('Enter')
+  await page.getByRole('article').last().waitFor()
+  await fontsReady(page)
+}
+
+// AC-HDR-001~003, AC-HDRUI-001/002/004, AC-STICKY-001, AC-LAYOUT-SCROLL-001
+async function header(page, current) {
+  const bar = page.getByRole('banner')
+  const logo = page.getByRole('link', { name: 'CERTICOS BOOKS' })
+  const nav = page.getByRole('navigation')
+  const links = nav.getByRole('link')
+  const width = page.viewportSize().width
+  const mobile = width < 768
+  await css(bar, { backgroundColor: white, position: 'sticky' })
+  assert.equal((await box(bar)).width, width)
+  const link = nav.getByRole('link', { name: current })
+  const underline = await link.evaluate(el => getComputedStyle(el, '::after').width)
+  await css(link, { height: '2px', backgroundColor: primary, bottom: mobile ? '-6px' : '-8px' }, '::after')
+  assert.ok(Math.abs(parseFloat(underline) - (await box(link)).width) < 0.1)
+  if (mobile) return
+  const brand = await box(logo)
+  assert.equal((await box(bar)).height, 80)
+  assert.ok(brand.x + brand.width <= (await box(nav)).x)
+  const [a, b] = await Promise.all([box(links.first()), box(links.last())])
+  assert.equal(b.x - a.x - a.width, 56)
+  assert.ok(Math.abs(center(await box(nav)) - center(await box(page.locator('section').first()))) < 1)
+  await css(logo, { fontSize: '24px', fontWeight: '700', lineHeight: '24px' })
+  await css(link, { fontSize: '20px', fontWeight: '500', lineHeight: '20px' })
+  if (width === 1920) assert.ok(Math.abs(brand.x - 160) < 2)
+}
+
+// AC-EMPTY-001~003, AC-EMPTY-WIDE-001, AC-COUNT-001, AC-MARGIN-001~004, AC-TYPO-003
+async function empty(page, title) {
+  const h1 = page.getByRole('heading', { name: title, exact: true })
+  await h1.waitFor()
+  await fontsReady(page)
+  await header(page, title)
+  await css(h1, { fontSize: '22px', lineHeight: '24px', fontWeight: '700', color: 'rgb(26, 30, 39)' })
+  const heading = await box(h1)
+  const column = await box(page.locator('main section').first())
+  assert.equal(column.width, 960)
+  assert.equal(heading.y, 160)
+  assert.equal(heading.x, column.x)
+  const count = page.locator('p[aria-live="polite"]')
+  assert.equal((await box(count)).x, column.x)
+  await css(count, { columnGap: '16px', fontSize: '16px', lineHeight: '24px', fontWeight: '500' })
+  await css(text(count, '0'), { color: primary })
+  const state = page.getByRole('status')
+  const bounds = await size(state, 160, 120)
+  assert.equal(center(bounds), center(column))
+  const icon = state.locator('img[alt=""]')
+  await size(icon, 80, 80)
+  assert.equal(await icon.evaluate(el => el.naturalWidth), 160)
+  await css(state.locator('p'), { color: muted, fontSize: '16px', fontWeight: '500', textAlign: 'center', marginTop: '24px' })
+  const counter = await box(count)
+  const favorites = title === '내가 찜한 책'
+  if (favorites) assert.equal(counter.y - heading.y - heading.height, 16)
+  assert.equal(bounds.y - counter.y - counter.height, favorites ? 93 : 120)
+}
+
+test('AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003 검색, 기록, 찜과 포커스', async t => {
+  const page = await openPage(t, desktop, mockBooks)
+  await empty(page, '도서 검색')
+  const skip = page.getByRole('link', { name: '본문으로 건너뛰기' })
+  assert.ok((await box(skip)).y < 0)
+  await page.keyboard.press('Tab')
+  assert.equal((await box(skip)).y, 8)
+  const form = page.locator('form')
+  const input = page.getByPlaceholder('검색어를 입력하세요')
+  const origin = await box(page.locator('h1'))
+  const field = await size(form, 480, 50)
+  assert.equal(field.x, origin.x)
+  assert.equal(field.y - origin.y, 52)
+  const action = button(page, '상세검색')
+  const trigger = await size(action, 72, 35)
+  assert.equal(trigger.x - field.x, 496)
+  assert.equal(trigger.y - origin.y, 61)
+  await css(action, { color: 'rgb(141, 148, 160)', borderRadius: '8px', backgroundColor: white })
+  await css(form, { backgroundColor: gray, borderRadius: '100px' })
+  await css(input, { padding: '0px', fontSize: '16px', fontWeight: '500' })
+  const icon = await size(form.locator('svg'), 30, 30)
+  const fieldText = await box(input)
+  assert.equal(icon.y + 15, fieldText.y + fieldText.height / 2)
+  assert.equal(fieldText.x - field.x, 51)
+  await css(form.locator('circle'), { strokeWidth: '2.2px', r: '7.8px', cx: '13.9px', cy: '14.9px' })
+  for (const open of [false, true]) {
+    if (open) {
+      await page.evaluate(() => localStorage.setItem('cdri-books.search-history', JSON.stringify(['노르웨이 숲', '무라카미 하루키'])))
+      await page.reload()
+      await input.waitFor()
+    }
+    await input.click()
+    await css(form, { outlineStyle: 'none' })
+    if (open) {
+      const list = page.getByRole('list', { name: '검색 기록' })
+      await list.waitFor()
+      await fontsReady(page)
+      const panel = await size(form, 480, 153)
+      assert.equal(panel.y, field.y)
+      await css(form, { borderRadius: '24px' })
+      await css(list, { backgroundColor: gray, borderRadius: '0px 0px 24px 24px' })
+      await size(list, 480, 103)
+      const close = button(page, '노르웨이 숲 검색 기록 삭제')
+      assert.equal((await size(close, 24, 24)).x, panel.x + 431)
+      await size(close.locator('svg'), 16, 16)
+      await css(close.locator('path'), { strokeWidth: '1.8px', strokeLinecap: 'round' })
+    }
+    await input.press(open ? 'ArrowDown' : 'ArrowLeft')
+    await css(form, { outlineColor: primary, outlineWidth: '2px' })
+  }
+  await page.getByRole('link', { name: '내가 찜한 책' }).click()
+  await empty(page, '내가 찜한 책')
+})
+
+async function coverAndHeart(row, expanded, fallback) {
+  const cover = row.getByRole('img')
+  const dimensions = expanded ? [210, 280] : [48, 68]
+  if (fallback) await row.getByRole('img', { name: /대체 이미지$/ }).waitFor()
+  else await cover.evaluate(img => img.decode())
+  const bounds = await size(cover, ...dimensions)
+  assert.deepEqual(await cover.evaluate(el => [el.parentElement.offsetWidth, el.parentElement.offsetHeight]), dimensions)
+  const heart = row.getByRole('button', { name: / 찜하기$| 찜 해제$/ })
+  const iconSize = expanded ? 24 : 16
+  const icon = await size(heart.locator('svg'), iconSize, iconSize)
+  assert.deepEqual([icon.x - bounds.x, icon.y - bounds.y], expanded ? [178, 8] : [32, 0])
+  await css(heart, { width: '44px', height: '44px' }, '::after')
+  await heart.scrollIntoViewIfNeeded()
+  assert.ok(await heart.evaluate(el => {
+    const rect = el.getBoundingClientRect()
+    return [-21, 21].every(dx => [-21, 21].every(dy =>
+      el.contains(document.elementFromPoint(rect.x + rect.width / 2 + dx, rect.y + rect.height / 2 + dy))))
+  }))
+  return bounds
+}
+
+test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, 찜 목록', async t => {
+  const page = await openPage(t, desktop, mockBooks)
+  await search(page)
+  const rows = page.getByRole('article')
+  for (const i of [0, 1, 2]) {
+    const row = rows.nth(i)
+    const book = documents[i]
+    const bounds = await size(row, 960, 100)
+    const cover = await coverAndHeart(row, false, i !== 0)
+    assert.equal(cover.x - bounds.x, 48)
+    const title = await box(row.getByRole('heading'))
+    assert.equal(title.x - bounds.x, 144)
+    assert.equal((await box(text(row, book.authors[0]))).x - title.x - title.width, 16)
+    const buy = row.getByRole('link')
+    const toggle = row.getByRole('button', { name: / 상세보기$/ })
+    await size(buy, 115, 48)
+    await size(toggle, 115, 48)
+    await css(buy, { backgroundColor: primary, color: white })
+    await css(toggle, { backgroundColor: gray, color: 'rgb(53, 60, 73)' })
+    const heart = button(row, book.title + ' 찜하기')
+    await css(heart.locator('path'), { fill: white, fillRule: 'evenodd' })
+    await buy.focus()
+    await page.keyboard.press('Shift+Tab')
+    await css(heart, { outlineColor: primary, outlineWidth: '2px', outlineOffset: '2px' })
+    await heart.press('Enter')
+    const saved = button(row, book.title + ' 찜 해제')
+    await css(saved.locator('path'), { fill: 'rgb(232, 65, 24)', strokeWidth: '2px' })
+    for (const expanded of [false, true]) {
+      const arrow = await size(toggle.locator('svg'), 14, 8)
+      const target = await box(toggle)
+      assert.deepEqual([arrow.x - target.x, arrow.y - target.y], [84, expanded ? 21 : 22])
+      await css(toggle.locator('path'), { strokeWidth: '1.75px', strokeLinecap: 'round', strokeLinejoin: 'round' })
+      await css(toggle.locator('svg'), { rotate: expanded ? '180deg' : 'none' })
+      await toggle.click()
+      if (!expanded) {
+        const panel = await size(row, 960, 344)
+        const cover = await coverAndHeart(row, true, i !== 0)
+        assert.deepEqual([cover.x - panel.x, cover.y - panel.y], [54, 24])
+        await size(buy, 240, 48)
+        await css(text(row, '원가'), { fontSize: '10px', fontWeight: '500', color: 'rgb(141, 148, 160)' })
+        await css(text(row, '16,000원'), { textDecorationLine: book.sale_price > 0 ? 'line-through' : 'none' })
+        assert.equal(await text(row, '할인가').count(), Number(book.sale_price > 0))
+      }
+    }
+  }
+  await page.getByRole('link', { name: '내가 찜한 책' }).click()
+  await page.getByRole('heading', { name: '내가 찜한 책' }).waitFor()
+  assert.equal(await rows.count(), 3)
+  const first = rows.first()
+  const rect = await size(first, 960, 100)
+  const count = await box(page.locator('p[aria-live="polite"]'))
+  assert.equal(rect.y - count.y - count.height, 36)
+  assert.equal(rect.x, count.x)
+  await size(first.getByRole('link'), 115, 48)
+  await first.getByRole('button', { name: / 상세보기$/ }).click()
+  await size(first, 960, 344)
+  await first.getByRole('button', { name: / 찜 해제$/ }).click()
+  assert.equal(await rows.count(), 2)
+})
+
+// AC-RESP-001~003, AC-RENDER-003/004. 928px은 뷰포트가 아니라 실제 상세 영역 너비다.
+test('검색 결과와 상세 행의 경계 너비에서 본문, 가격, 액션이 겹치지 않는다', async t => {
+  const page = await openPage(t, desktop, mockBooks)
+  await search(page)
+  const row = page.getByRole('article').first()
+  const main = page.locator('main')
+  const toggle = row.getByRole('button', { name: / 상세보기$/ })
+  for (const width of [320, 390, 767, 768, 769, 780, 820, 959, 960, 961, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    await header(page, '도서 검색')
+    const mobile = width < 768
+    const padding = mobile ? '16px' : width < 960 ? '24px' : '0px'
+    await css(main, { paddingLeft: padding, paddingRight: padding })
+    await size(row.getByRole('link'), mobile ? 76 : 115, mobile ? 40 : 48)
+    await size(toggle, mobile ? 92 : 115, mobile ? 40 : 48)
+    for (const expanded of [false, true]) {
+      assert.equal(await main.evaluate(el => el.scrollWidth <= el.clientWidth), true, String(width))
+      const buy = await box(row.getByRole('link'))
+      const action = await box(toggle)
+      if (expanded) {
+        const panel = await box(row)
+        const intro = await box(text(row, '책 소개'))
+        const price = await box(text(row, '원가'))
+        const body = await box(text(row, documents[0].contents))
+        assert.ok(price.y + price.height <= buy.y || price.x + price.width <= buy.x)
+        assert.ok(action.y + action.height <= price.y)
+        if (panel.width < 928) assert.ok(body.y + body.height <= price.y)
+        else assert.ok(intro.x + intro.width <= buy.x)
+        assert.equal(buy.width, mobile ? panel.width - 32 : 240)
+      } else {
+        assert.equal(action.x - buy.x - buy.width, mobile ? 6 : 8)
+      }
+      await toggle.click()
+    }
+  }
+})

@@ -3,9 +3,8 @@ import { mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { chromium } from 'playwright'
+import { openPage } from './browser.mjs'
 import sharp from 'sharp'
-import { preview } from 'vite'
 
 const width = 360
 const height = 160
@@ -82,22 +81,21 @@ async function checkBox(locator, origin, expected) {
 }
 
 test('AC-POPPIXEL-001/002/003 상세검색 원본 좌표, 1배율 비교, 좁은 화면', async (t) => {
-  const app = await preview({ preview: { host: '127.0.0.1', port: 0 } })
-  t.after(() => app.close())
-  const browser = await chromium.launch()
-  t.after(() => browser.close())
-  const page = await browser.newPage({
-    viewport: { width: 1920, height: 1080 },
-    deviceScaleFactor: 1,
-    locale: 'ko-KR',
-  })
-  await page.goto(app.resolvedUrls.local[0])
+  const page = await openPage(t, { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 })
   const button = (name) => page.getByRole('button', { name, exact: true })
   await button('상세검색').click()
   const popup = page.getByRole('dialog')
   const condition = popup.getByRole('combobox')
   const list = popup.getByRole('listbox')
   const submit = button('검색하기')
+  // AC-DPOP-001/002/003, AC-DPIN-001~007, AC-DPOS-001, AC-AUTO-002
+  assert.equal(await popup.getByPlaceholder('검색어 입력').getAttribute('autocomplete'), 'off')
+  assert.equal(await popup.locator('form').getAttribute('autocomplete'), 'off')
+  const panelStyle = await popup.evaluate((el) => {
+    const { backgroundColor, borderRadius, boxShadow } = getComputedStyle(el)
+    return [backgroundColor, borderRadius, boxShadow.replaceAll('rgba(0, 0, 0, 0) 0px 0px 0px 0px, ', '')]
+  })
+  assert.deepEqual(panelStyle, ['rgb(255, 255, 255)', '8px', 'rgba(151, 151, 151, 0.15) 0px 4px 14px 6px'])
   const output = await mkdtemp(join(tmpdir(), 'cdri-popup-'))
   console.log('비교 이미지', output)
   for (const state of ['closed', 'open']) {
@@ -117,9 +115,14 @@ test('AC-POPPIXEL-001/002/003 상세검색 원본 좌표, 1배율 비교, 좁은
     await checkBox(popup.getByRole('textbox'), panel, [128, 36, 208, 36])
     await checkBox(submit, panel, [24, 88, 312, 36])
     await checkBox(submit.locator('span'), panel, [154, 95, 52, 22])
-    if (state === 'open') await checkBox(list, panel, [24, 78, 100, 60])
+    if (state === 'open') {
+      await checkBox(list, panel, [24, 78, 100, 60])
+      for (const i of [0, 1]) await checkBox(list.getByRole('option').nth(i), panel, [24, 78 + 30 * i, 100, 30])
+    }
     await compare(page, origin, state, output)
   }
+  await condition.press('ArrowDown')
+  assert.equal(await condition.evaluate(el => getComputedStyle(el).outlineOffset), '-2px')
   await page.setViewportSize({ width: 768, height: 800 })
   await checkBox(popup, await page.locator('h1').boundingBox(), [354, 111, width, height])
   for (const width of [767, 375, 320]) {

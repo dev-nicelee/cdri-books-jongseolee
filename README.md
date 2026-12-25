@@ -119,13 +119,15 @@ wrangler.jsonc                  # Worker 설정(cdri-books, SPA fallback, secret
 
 ### 테스트와 CI
 
-- Vitest와 Testing Library 기반으로 57개 파일, 225개 테스트를 운영합니다.
+- Vitest와 Testing Library로 동작과 접근성을 검증하고, Playwright로 실제 Chromium의 렌더링과 터치 동작을 검사합니다.
 - GitHub Actions CI에서 타입 검사(`typecheck`), 코드 린트(`oxlint`), FSD 경계 검사(`steiger`), 테스트, 프로덕션 빌드를 자동으로 검증합니다.
 
 ## 테스트 실행
 
 ```bash
 npm run test
+npx playwright install chromium
+npm run test:browser
 ```
 
 로컬 브라우저에서 확인할 때는 `npm run dev` 실행 후 `http://localhost:5173`으로 접속합니다. `.env`에 `KAKAO_REST_API_KEY`가 비어 있으면 `/api/books` 요청이 실패하므로 실제 검색 결과를 보려면 키를 먼저 채워야 합니다.
