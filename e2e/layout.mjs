@@ -324,7 +324,7 @@ test('AC-TWAUDIT-004 긴 제목과 저자명이 액션을 가리거나 제목을
     ...documents[0],
     title: '아주긴책이름'.repeat(10),
     authors: ['작가가여럿있는경우'.repeat(6)],
-    sale_price: 122000,
+    sale_price: 1_222_000,
   }
   const page = await openPage(t, desktop, p => mockBooks(p, [book]))
   await search(page)
@@ -339,12 +339,15 @@ test('AC-TWAUDIT-004 긴 제목과 저자명이 액션을 가리거나 제목을
       assert.ok(title.width > 0 && author.width > 0)
       assert.ok(author.x + author.width <= article.x + article.width)
       const action = await box(toggle)
-      const price = await box(text(row, '122,000원'))
+      const amount = text(row, '1,222,000원')
+      const price = await box(amount)
       assert.ok(price.x + price.width <= article.x + article.width)
       if (expanded) {
         const label = await box(text(row, '할인가'))
         assert.ok(label.x + label.width <= price.x)
-        assert.ok(price.width > 76)
+        // 일곱 자리 금액은 모바일과 데스크톱 모두에서 기본 76px 칸보다 길다.
+        assert.ok(price.width > 76, [width, price.width].join(' '))
+        assert.ok(await amount.evaluate(el => el.scrollWidth <= el.clientWidth))
       }
       const end = expanded ? action : price
       assert.ok(author.x + author.width <= end.x || author.y + author.height <= end.y)
