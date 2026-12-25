@@ -6,6 +6,7 @@ import {
   isFavorite,
   readFavorites,
   toggleFavorite,
+  writeFavorites,
 } from './favorites'
 
 const book: Book = {
@@ -48,5 +49,19 @@ describe('favorites', () => {
     }
 
     expect(readFavorites(storage)).toEqual([book])
+  })
+
+  it('AC-STORE-001: writeFavorites returns false when storage throws QuotaExceededError', () => {
+    const storage = {
+      setItem: () => {
+        throw new DOMException(
+          'The quota has been exceeded.',
+          'QuotaExceededError',
+        )
+      },
+    }
+
+    expect(() => writeFavorites([book], storage)).not.toThrow()
+    expect(writeFavorites([book], storage)).toBe(false)
   })
 })

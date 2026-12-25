@@ -23,11 +23,9 @@ export function isFavorite(
   return favorites.some((item) => favoriteId(item) === favoriteId(book))
 }
 
-export function readFavorites(
-  storage: Pick<Storage, 'getItem'> = localStorage,
-): Book[] {
+export function readFavorites(storage?: Pick<Storage, 'getItem'>): Book[] {
   try {
-    const raw = storage.getItem(FAVORITES_STORAGE_KEY)
+    const raw = (storage ?? localStorage).getItem(FAVORITES_STORAGE_KEY)
     if (!raw) {
       return []
     }
@@ -45,7 +43,13 @@ export function readFavorites(
 
 export function writeFavorites(
   favorites: Book[],
-  storage: Pick<Storage, 'setItem'> = localStorage,
-) {
-  storage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites))
+  storage?: Pick<Storage, 'setItem'>,
+): boolean {
+  try {
+    const target = storage ?? localStorage
+    target.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites))
+    return true
+  } catch {
+    return false
+  }
 }
