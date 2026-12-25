@@ -1,6 +1,13 @@
-type DetailChevronProps = {
-  expanded: boolean
-}
+import { tv, type VariantProps } from '@/shared/lib'
+
+const chevron = tv({
+  base: 'pointer-events-none absolute left-20.75 block h-2 w-3.5 text-ui-gray max-tablet:top-1/2 max-tablet:right-2 max-tablet:left-auto max-tablet:w-3 max-tablet:-translate-y-1/2',
+  variants: {
+    expanded: { true: 'top-5 rotate-180', false: 'top-5.25' },
+  },
+})
+
+type DetailChevronProps = Required<VariantProps<typeof chevron>>
 
 // Figma 상세보기 Vector: 14×8 아래 방향 화살표. 펼치면 중심 기준 180deg.
 // Figma 접힌 Vector ink: 버튼 바깥 기준 x=84..97, y=22..29.
@@ -9,9 +16,7 @@ type DetailChevronProps = {
 export function DetailChevron({ expanded }: DetailChevronProps) {
   return (
     <svg
-      className={`pointer-events-none absolute block h-[8px] w-[14px] text-ui-gray max-tablet:top-1/2 max-tablet:right-2 max-tablet:left-auto max-tablet:w-3 max-tablet:-translate-y-1/2 ${
-        expanded ? 'top-[20px] left-[83px] rotate-180' : 'top-[21px] left-[83px]'
-      }`}
+      className={chevron({ expanded })}
       width="14"
       height="8"
       viewBox="0 0 14 8"

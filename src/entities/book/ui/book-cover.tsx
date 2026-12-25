@@ -1,44 +1,45 @@
 import { useState } from 'react'
+import { tv, type VariantProps } from '@/shared/lib'
+
+const cover = tv({
+  base: 'block object-cover',
+  variants: {
+    size: { sm: 'bg-light-gray', lg: 'bg-white' },
+  },
+})
+
+type CoverSize = NonNullable<VariantProps<typeof cover>['size']>
+
+const dimensions = {
+  sm: { width: 48, height: 68 },
+  lg: { width: 210, height: 280 },
+} satisfies Record<CoverSize, { width: number; height: number }>
 
 type BookCoverProps = {
   src: string
   alt: string
-  size: 'sm' | 'lg'
+  size: CoverSize
 }
 
-const sizeClass = {
-  sm: 'h-[68px] w-[48px] bg-light-gray object-cover',
-  lg: 'h-[280px] w-[210px] bg-white object-cover',
-} as const
-
 export function BookCover({ src, alt, size }: BookCoverProps) {
-  const [failed, setFailed] = useState(false)
-  const showFallback = !src || failed
-  const classes = sizeClass[size]
+  const [failedSrc, setFailedSrc] = useState<string>()
+  const frame = dimensions[size]
+  const className = cover({ size })
 
-  if (showFallback) {
-    return (
-      <div
-        className={classes}
-        role="img"
-        aria-label={`${alt} 대체 이미지`}
-      />
-    )
+  if (!src || failedSrc === src) {
+    return <div className={className} style={frame} role="img" aria-label={`${alt} 대체 이미지`} />
   }
-
-  const width = size === 'lg' ? 210 : 48
-  const height = size === 'lg' ? 280 : 68
 
   return (
     <img
-      className={classes}
+      className={className}
+      style={frame}
+      {...frame}
       src={src}
       alt={alt}
-      width={width}
-      height={height}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
     />
   )
 }

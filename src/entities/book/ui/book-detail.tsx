@@ -1,9 +1,16 @@
 import type { ReactNode } from 'react'
-import { formatPrice } from '@/shared/lib'
+import { formatPrice, tv } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 import type { Book } from '../model/types'
 import { BookCover } from './book-cover'
 import { DetailChevron } from './detail-chevron'
+
+const originalPrice = tv({
+  base: 'text-title',
+  variants: {
+    discounted: { true: 'text-original line-through', false: 'text-h3' },
+  },
+})
 
 type BookDetailProps = {
   book: Book
@@ -26,14 +33,14 @@ export function BookDetail({
   return (
     <div
       className="relative box-border h-[344px] w-full border-b border-divider bg-white max-tablet:flex max-tablet:h-auto max-tablet:flex-col max-tablet:gap-[var(--space-16)] max-tablet:p-[var(--space-16)]
-        @max-detail/detail:grid @max-detail/detail:h-auto @max-detail/detail:grid-cols-[210px_minmax(0,1fr)_240px] @max-detail/detail:gap-x-[var(--space-24)] @max-detail/detail:gap-y-[var(--space-16)] @max-detail/detail:px-[var(--space-16)] @max-detail/detail:py-[var(--space-24)]"
+        @max-detail/detail:grid @max-detail/detail:h-auto @max-detail/detail:grid-cols-[max-content_minmax(0,1fr)_240px] @max-detail/detail:gap-x-[var(--space-24)] @max-detail/detail:gap-y-[var(--space-16)] @max-detail/detail:px-[var(--space-16)] @max-detail/detail:py-[var(--space-24)]"
       data-testid="book-detail"
     >
-      <div className="absolute top-[24px] left-[54px] h-[280px] w-[210px] max-tablet:relative max-tablet:top-auto max-tablet:left-auto max-tablet:mx-auto max-tablet:self-center
-        @max-detail/detail:relative @max-detail/detail:inset-auto @max-detail/detail:row-span-3">
+      <div className="absolute top-[24px] left-[54px] w-fit max-tablet:relative max-tablet:top-auto max-tablet:left-auto max-tablet:mx-auto max-tablet:self-center
+        @max-detail/detail:relative @max-detail/detail:inset-auto @max-detail/detail:row-span-3 @max-detail/detail:self-start">
         <BookCover src={book.thumbnail} alt={`${book.title} 큰 표지`} size="lg" />
         {favoriteSlot ? (
-          <div className="absolute top-[8px] left-[178px] h-[24px] w-[24px]">
+          <div className="absolute top-2 right-2 size-6">
             {favoriteSlot}
           </div>
         ) : null}
@@ -78,13 +85,7 @@ export function BookDetail({
           <span className="text-right text-[length:var(--font-small-size)] font-[number:var(--font-weight-medium)] leading-[22px] text-subtitle">
             원가
           </span>
-          <span
-            className={
-              hasDiscount
-                ? 'text-[length:var(--font-original-size)] font-[number:var(--font-weight-price)] leading-[var(--font-original-line)] text-title line-through'
-                : 'text-[length:var(--font-h3-size)] font-[number:var(--font-weight-bold)] leading-[var(--font-h3-line)] text-title'
-            }
-          >
+          <span className={originalPrice({ discounted: hasDiscount })}>
             {formatPrice(book.price)}
           </span>
         </p>

@@ -7,8 +7,19 @@ import {
   type ReactNode,
 } from 'react'
 import { useLocation } from 'react-router-dom'
+import { tv } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 import { isBlankQuery } from '../model/search-params'
+
+const searchField = tv({
+  base: 'relative top-[-0.890625px] box-border flex min-h-[50px] w-[480px] max-w-[calc(100%-88px)] flex-col rounded-[100px] bg-light-gray has-[#search-history-list]:rounded-[24px] max-tablet:top-0 max-tablet:min-h-10 max-tablet:min-w-0 max-tablet:max-w-none max-tablet:flex-1',
+  variants: {
+    pointerFocus: {
+      true: 'focus-within:outline-none',
+      false: 'focus-within:outline-2 focus-within:outline-primary focus-within:outline-offset-2',
+    },
+  },
+})
 
 type SearchFormProps = {
   initialQuery?: string
@@ -90,11 +101,7 @@ export function SearchForm({
     <div className="flex w-[568px] max-w-full items-start gap-[16px] max-tablet:w-full max-tablet:gap-2">
       <form
         ref={fieldRef}
-        className={`relative top-[-0.890625px] box-border flex min-h-[50px] w-[480px] max-w-[calc(100%-88px)] flex-col rounded-[100px] bg-light-gray has-[#search-history-list]:rounded-[24px] max-tablet:top-0 max-tablet:min-h-10 max-tablet:min-w-0 max-tablet:max-w-none max-tablet:flex-1 ${
-          pointerFocus
-            ? 'focus-within:outline-none'
-            : 'focus-within:outline-2 focus-within:outline-primary focus-within:outline-offset-2'
-        }`}
+        className={searchField({ pointerFocus })}
         autoComplete="off"
         onSubmit={handleSubmit}
         onBlur={handleFieldBlur}
