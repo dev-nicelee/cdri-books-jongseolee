@@ -27,6 +27,8 @@ function bookSearchProxyPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), bookSearchProxyPlugin()],
+  // 유형이 누락된 /assets 응답을 캐시한 브라우저도 새 URL로 모듈을 받게 한다.
+  build: { assetsDir: 'static' },
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),
