@@ -14,7 +14,7 @@ export function FavoritesPage() {
 
   return (
     <section className="flex w-full flex-col">
-      <h1 className="mt-0 mb-4 text-title2 text-heading">
+      <h1 className="mt-0 mb-4 text-title2 text-heading tablet:no-locl">
         내가 찜한 책
       </h1>
       <ResultCount label="찜한 책" count={totalCount} />

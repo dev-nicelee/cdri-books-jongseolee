@@ -263,9 +263,9 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           </div>
           <label className="flex h-control-md w-52 flex-none">
             <span className="sr-only">상세 검색어</span>
-            {/* Figma 입력 글자의 시작점과 단어 간격. 9.5px로 반올림하면 1배율에서 획이 이동한다. */}
+            {/* Figma 입력 글자의 시작점. 9.5px로 반올림하면 1배율에서 획이 이동한다. */}
             <input
-              className="box-border h-control-md w-52 border-0 border-b border-primary bg-transparent pt-0.5 pr-0 pb-0 pl-[9.45px] text-caption-medium text-title placeholder:text-subtitle placeholder:[word-spacing:-0.25px] focus-visible:outline-none"
+              className="box-border h-control-md w-52 border-0 border-b border-primary bg-transparent pt-0.5 pr-0 pb-0 pl-[9.45px] text-caption-medium text-title placeholder:text-subtitle tablet:no-locl focus-visible:outline-none"
               autoComplete="off"
               value={query}
               placeholder="검색어 입력"

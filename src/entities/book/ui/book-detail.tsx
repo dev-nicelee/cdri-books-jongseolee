@@ -6,7 +6,8 @@ import { BookCover } from './book-cover'
 import { DetailChevron } from './detail-chevron'
 
 const priceAmount = tv({
-  base: 'whitespace-nowrap text-title',
+  // Figma와 같은 18/26px에서도 Noto Sans KR의 제목과 금액은 기준선이 1px 낮다.
+  base: 'whitespace-nowrap text-title tablet:relative tablet:bottom-px',
   variants: {
     // 시안의 다섯 자리 금액 칸은 76px 고정. 더 긴 금액은 오른쪽 기준으로 왼쪽으로 확장한다.
     wide: { false: 'w-19', true: 'min-w-19' },
@@ -54,7 +55,7 @@ export function BookDetail({
       </div>
       <div className="absolute top-11 right-36.75 left-74 flex min-w-0 items-center gap-4 max-tablet:static max-tablet:flex-wrap
         @max-detail/detail:static @max-detail/detail:col-span-2 @max-detail/detail:min-h-control-lg @max-detail/detail:flex-wrap @max-detail/detail:gap-y-1 @max-detail/detail:pr-32.75">
-        <h3 className="m-0 min-w-0 overflow-hidden text-h3 text-ellipsis whitespace-nowrap text-title max-tablet:overflow-visible max-tablet:text-clip max-tablet:whitespace-normal wrap-anywhere
+        <h3 className="m-0 min-w-0 overflow-hidden text-h3 tablet:relative tablet:bottom-px text-ellipsis whitespace-nowrap text-title max-tablet:overflow-visible max-tablet:text-clip max-tablet:whitespace-normal wrap-anywhere
           @max-detail/detail:overflow-visible @max-detail/detail:whitespace-normal">
           {book.title}
         </h3>
@@ -77,7 +78,7 @@ export function BookDetail({
         type="button"
         variant="secondary"
         size="lg"
-        className="absolute top-6.5 right-4 w-action leading-5.5 tablet:pt-3.25 max-tablet:relative max-tablet:inset-auto max-tablet:w-23 max-tablet:self-end"
+        className="absolute top-6.5 right-4 w-action leading-5.5 tablet:pt-3 max-tablet:relative max-tablet:inset-auto max-tablet:w-23 max-tablet:self-end"
         aria-expanded="true"
         aria-controls={detailId}
         aria-label={`${book.title} 상세보기`}
@@ -113,7 +114,7 @@ export function BookDetail({
         target="_blank"
         variant="primary"
         size="lg"
-        className="absolute right-4 bottom-10 w-60 text-body-regular tablet:h-control-lg tablet:py-3.25 max-tablet:static max-tablet:w-full max-tablet:self-stretch @max-detail/detail:static @max-detail/detail:self-center"
+        className="absolute right-4 bottom-10 w-60 text-body-regular tablet:h-control-lg tablet:pt-3 tablet:pb-3.5 max-tablet:static max-tablet:w-full max-tablet:self-stretch @max-detail/detail:static @max-detail/detail:self-center"
       >
         구매하기
       </Button>

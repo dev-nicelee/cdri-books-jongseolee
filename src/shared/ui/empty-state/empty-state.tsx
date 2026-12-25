@@ -17,7 +17,7 @@ export function EmptyState({ message }: EmptyStateProps) {
         width={80}
         height={80}
       />
-      <p className="mt-6 mb-0 w-full whitespace-nowrap text-center text-caption text-text max-tablet:mt-4">
+      <p className="mt-6 mb-0 w-full whitespace-nowrap text-center text-caption text-text tablet:no-locl tablet:relative tablet:left-px max-tablet:mt-4">
         {message}
       </p>
     </div>
