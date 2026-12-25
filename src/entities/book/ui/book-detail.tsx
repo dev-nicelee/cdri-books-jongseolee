@@ -63,7 +63,7 @@ export function BookDetail({
         type="button"
         variant="secondary"
         size="lg"
-        className="absolute top-[26px] right-[16px] !h-[48px] !w-[115px] !items-start !justify-start !gap-0 !pt-[13px] !pr-0 !pb-0 !pl-[20px] !leading-[22px] text-text max-tablet:relative max-tablet:top-auto max-tablet:right-auto max-tablet:bottom-auto max-tablet:left-auto max-tablet:self-end max-tablet:w-23! max-tablet:pl-3!"
+        className="absolute top-6.5 right-4 w-action leading-5.5 tablet:pt-3.25 max-tablet:relative max-tablet:inset-auto max-tablet:w-23 max-tablet:self-end"
         aria-expanded="true"
         aria-controls={detailId}
         aria-label={`${book.title} 상세보기`}
@@ -105,8 +105,7 @@ export function BookDetail({
         target="_blank"
         variant="primary"
         size="lg"
-        className="absolute right-[16px] bottom-[40px] !h-[48px] !w-[240px] !px-[20px] !py-[13px] !text-[length:var(--font-caption-size)] !font-[number:var(--font-weight-medium)] !leading-[var(--font-body-regular-line)] max-tablet:static max-tablet:top-auto max-tablet:right-auto max-tablet:bottom-auto max-tablet:left-auto max-tablet:!w-full max-tablet:self-stretch
-          @max-detail/detail:static @max-detail/detail:self-center"
+        className="absolute right-4 bottom-10 w-60 text-body-regular tablet:h-control-lg tablet:py-3.25 max-tablet:static max-tablet:w-full max-tablet:self-stretch @max-detail/detail:static @max-detail/detail:self-center"
       >
         구매하기
       </Button>

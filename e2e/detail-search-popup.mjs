@@ -96,6 +96,11 @@ test('AC-POPPIXEL-001/002/003 상세검색 원본 좌표, 1배율 비교, 좁은
     return [backgroundColor, borderRadius, boxShadow.replaceAll('rgba(0, 0, 0, 0) 0px 0px 0px 0px, ', '')]
   })
   assert.deepEqual(panelStyle, ['rgb(255, 255, 255)', '8px', 'rgba(151, 151, 151, 0.15) 0px 4px 14px 6px'])
+  // AC-TVBUTTON-003
+  assert.deepEqual(await submit.evaluate(el => {
+    const { fontSize, fontWeight, lineHeight, padding, color, backgroundColor } = getComputedStyle(el)
+    return [fontSize, fontWeight, lineHeight, padding, color, backgroundColor]
+  }), ['14px', '500', '22px', '5px 10px', 'rgb(255, 255, 255)', 'rgb(72, 128, 238)'])
   const output = await mkdtemp(join(tmpdir(), 'cdri-popup-'))
   console.log('비교 이미지', output)
   for (const state of ['closed', 'open']) {

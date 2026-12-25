@@ -257,8 +257,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         </div>
         <Button
           type="submit"
-          variant="primary"
-          className="box-border !h-[36px] !min-h-[36px] !w-[312px] !rounded-[8px] !px-[10px] !py-[5px] !text-[14px] !leading-[22px] !font-medium text-left [&>span]:min-w-[52px]"
+          className="h-control-md w-78 px-2.5 py-1.25 text-caption-medium text-left *:min-w-13"
         >
           검색하기
         </Button>

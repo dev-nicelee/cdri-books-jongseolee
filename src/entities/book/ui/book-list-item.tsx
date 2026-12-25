@@ -69,7 +69,7 @@ export function BookListItem({
               target="_blank"
               variant="primary"
               size="lg"
-              className="!h-[48px] !w-[115px] !p-0 max-tablet:w-19!"
+              className="w-action p-0 max-tablet:w-19"
             >
               구매하기
             </Button>
@@ -77,7 +77,7 @@ export function BookListItem({
               type="button"
               variant="secondary"
               size="lg"
-              className="relative !h-[48px] !w-[115px] !items-start !justify-start !gap-0 !pt-[16px] !pr-0 !pb-0 !pl-[20px] !leading-[16px] text-text max-tablet:w-23! max-tablet:pl-3!"
+              className="relative w-action max-tablet:w-23"
               aria-expanded={isExpanded}
               aria-controls={detailId}
               aria-label={`${book.title} 상세보기`}

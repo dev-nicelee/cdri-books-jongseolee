@@ -166,7 +166,7 @@ export function SearchForm({
           id="detail-search-button"
           type="button"
           variant="outline"
-          className="relative top-[0.61px] box-border !h-[35px] !min-h-[35px] !w-[72px] !rounded-8 !border !border-subtitle !bg-white !px-[10px] !py-[5px] !text-[length:var(--font-body2-size)] !font-[number:var(--font-body2-weight)] !leading-[var(--font-body2-line)] whitespace-nowrap !text-subtitle max-tablet:top-0 max-tablet:w-16! max-tablet:border-divider! max-tablet:px-2! max-tablet:text-text! max-tablet:after:absolute max-tablet:after:-inset-y-1 max-tablet:after:inset-x-0"
+          className="relative top-[0.61px] h-8.75 min-h-8.75 w-18 border-subtitle px-2.5 py-1.25 whitespace-nowrap text-subtitle max-tablet:top-0 max-tablet:w-16 max-tablet:border-divider max-tablet:px-2 max-tablet:text-text max-tablet:after:absolute max-tablet:after:-inset-y-1 max-tablet:after:inset-x-0"
           aria-expanded={Boolean(detailSlot)}
           aria-controls="detail-search-dialog"
           aria-haspopup="dialog"

@@ -4,9 +4,36 @@ import type {
   MouseEvent,
   ReactNode,
 } from 'react'
+import { tv, type VariantProps } from '@/shared/lib'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
-export type ButtonSize = 'sm' | 'md' | 'lg'
+const buttonStyles = tv({
+  base: 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-8 border disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+  variants: {
+    variant: {
+      primary: 'border-transparent bg-primary text-white',
+      secondary: 'border-transparent bg-light-gray text-text',
+      outline: 'border-gray bg-white text-text',
+      ghost: 'border-transparent bg-transparent text-title',
+    },
+    size: {
+      sm: 'min-h-control-sm px-3 text-caption',
+      md: 'min-h-control-md px-4 text-body2',
+      lg: 'min-h-control-lg px-5 text-caption max-tablet:min-h-10',
+    },
+  },
+  compoundVariants: [
+    {
+      variant: 'secondary',
+      size: 'lg',
+      class: 'justify-start gap-0 pr-0 max-tablet:pl-3 tablet:items-start tablet:pt-4',
+    },
+  ],
+  defaultVariants: { variant: 'primary', size: 'md' },
+})
+
+type Options = VariantProps<typeof buttonStyles>
+export type ButtonVariant = NonNullable<Options['variant']>
+export type ButtonSize = NonNullable<Options['size']>
 
 type CommonProps = {
   variant?: ButtonVariant
@@ -20,6 +47,8 @@ type CommonProps = {
 type ButtonAsButtonProps = CommonProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled' | 'children'> & {
     href?: undefined
+    target?: never
+    rel?: never
   }
 
 type ButtonAsLinkProps = CommonProps &
@@ -29,27 +58,10 @@ type ButtonAsLinkProps = CommonProps &
 
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps
 
-const variantClass: Record<ButtonVariant, string> = {
-  primary: 'border-transparent bg-primary text-white',
-  secondary: 'border-transparent bg-light-gray text-title',
-  outline: 'border-gray bg-white text-text',
-  ghost: 'border-transparent bg-transparent text-title',
-}
-
-const sizeClass: Record<ButtonSize, string> = {
-  sm: 'min-h-control-sm px-3 text-caption',
-  md: 'min-h-control-md px-4 text-body2',
-  lg: 'max-tablet:h-10! max-tablet:min-h-10 max-tablet:items-center! max-tablet:py-0! min-h-control-lg px-5 text-caption',
-}
-
-function cx(...values: Array<string | false | undefined>) {
-  return values.filter(Boolean).join(' ')
-}
-
 export function Button(props: ButtonProps) {
   const {
-    variant = 'primary',
-    size = 'md',
+    variant,
+    size,
     disabled = false,
     loading = false,
     children,
@@ -57,12 +69,7 @@ export function Button(props: ButtonProps) {
   } = props
 
   const isDisabled = disabled || loading
-  const classes = cx(
-    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-8 border disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
-    variantClass[variant],
-    sizeClass[size],
-    className,
-  )
+  const classes = buttonStyles({ variant, size, className })
 
   const content = (
     <>
