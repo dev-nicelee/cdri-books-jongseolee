@@ -9,11 +9,9 @@ type DetailChevronProps = {
 export function DetailChevron({ expanded }: DetailChevronProps) {
   return (
     <svg
-      className={
-        expanded
-          ? 'pointer-events-none absolute top-[20px] left-[83px] block h-[8px] w-[14px] rotate-180 text-ui-gray'
-          : 'pointer-events-none absolute top-[21px] left-[83px] block h-[8px] w-[14px] text-ui-gray'
-      }
+      className={`pointer-events-none absolute block h-[8px] w-[14px] text-ui-gray max-[768px]:top-1/2 max-[768px]:right-2 max-[768px]:left-auto max-[768px]:w-3 max-[768px]:-translate-y-1/2 ${
+        expanded ? 'top-[20px] left-[83px] rotate-180' : 'top-[21px] left-[83px]'
+      }`}
       width="14"
       height="8"
       viewBox="0 0 14 8"

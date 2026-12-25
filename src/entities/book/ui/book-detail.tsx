@@ -63,7 +63,7 @@ export function BookDetail({
         type="button"
         variant="secondary"
         size="lg"
-        className="absolute top-[26px] right-[16px] !h-[48px] !w-[115px] !items-start !justify-start !gap-0 !pt-[13px] !pr-0 !pb-0 !pl-[20px] !leading-[22px] text-text max-[768px]:relative max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end"
+        className="absolute top-[26px] right-[16px] !h-[48px] !w-[115px] !items-start !justify-start !gap-0 !pt-[13px] !pr-0 !pb-0 !pl-[20px] !leading-[22px] text-text max-[768px]:relative max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end max-[768px]:w-23! max-[768px]:pl-3!"
         aria-expanded="true"
         aria-controls={detailId}
         aria-label={`${book.title} 상세보기`}

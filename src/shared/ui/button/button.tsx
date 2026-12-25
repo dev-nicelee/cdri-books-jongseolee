@@ -39,7 +39,7 @@ const variantClass: Record<ButtonVariant, string> = {
 const sizeClass: Record<ButtonSize, string> = {
   sm: 'min-h-[32px] px-[var(--space-12)] text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)]',
   md: 'min-h-[36px] px-[var(--space-16)] text-[length:var(--font-body2-size)] font-[number:var(--font-body2-weight)] leading-[var(--font-body2-line)]',
-  lg: 'min-h-[48px] px-[var(--space-20)] text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)]',
+  lg: 'max-[768px]:h-10! max-[768px]:min-h-10 max-[768px]:items-center! max-[768px]:py-0! min-h-[48px] px-[var(--space-20)] text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)]',
 }
 
 function cx(...values: Array<string | false | undefined>) {

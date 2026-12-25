@@ -11,6 +11,7 @@
     "lint:boundaries": "steiger ./src",
     "test": "vitest run",
     "test:popup": "vite build && node --test e2e/detail-search-popup.mjs",
+    "test:mobile": "vite build && node --test e2e/mobile-search.mjs",
     "preview": "vite preview",
     "cf:types": "wrangler types",
     "preview:cf": "npm run build && wrangler dev --local",

@@ -156,11 +156,10 @@ describe('search box layout', () => {
     expect(searchFormTsx).toContain('viewBox="0 0 30 30"')
   })
 
-  it('AC-MOBILE-003: sits 상세검색 close under the search pill on mobile', () => {
-    expect(searchFormTsx).toContain('max-[768px]:gap-[10px]')
-    expect(searchFormTsx).toContain('max-[768px]:h-auto')
-    expect(searchFormTsx).toContain('h-[50px]')
-    expect(searchFormTsx).toContain('gap-[16px]')
+  it('AC-MOBILE-003 AC-MOBUI-002: lets the input shrink beside 상세검색', () => {
+    expect(searchFormTsx).toContain('max-[768px]:min-w-0')
+    expect(searchFormTsx).toContain('max-[768px]:flex-1')
+    expect(searchFormTsx).not.toContain('max-[768px]:flex-wrap')
   })
 
   it('AC-AUTO-001: turns off native autocomplete on the search form and input', () => {

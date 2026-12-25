@@ -192,7 +192,7 @@ export function BookSearchPage() {
         />
       ) : null}
       {showEmpty ? (
-        <div className="flex flex-col items-stretch gap-[120px] [&>:last-child]:self-center">
+        <div className="flex flex-col items-stretch gap-[120px] [&>:last-child]:self-center max-[768px]:gap-20">
           <ResultCount label="도서 검색 결과" count={condition ? totalCount : 0} />
           <EmptyState message="검색된 결과가 없습니다." />
         </div>
@@ -200,7 +200,7 @@ export function BookSearchPage() {
       {condition && books.length > 0 ? (
         <div className="flex flex-col">
           <ResultCount label="도서 검색 결과" count={totalCount} />
-          <div className="mt-[36px]">
+          <div className="mt-[36px] max-[768px]:mt-2">
             {books.map((book) => (
               <SearchBookRow
                 key={book.id}
