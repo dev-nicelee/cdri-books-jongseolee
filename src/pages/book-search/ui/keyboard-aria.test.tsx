@@ -10,6 +10,73 @@ afterEach(() => {
 })
 
 describe('keyboard and aria', () => {
+  async function openDetailSearch() {
+    const user = userEvent.setup()
+    renderApp('/')
+    const open = screen.getByRole('button', { name: '상세검색' })
+    await user.click(open)
+    const select = screen.getByRole('combobox', { name: '검색 조건' })
+    return { user, open, select, input: screen.getByLabelText('상세 검색어') }
+  }
+
+  it('AC-DETAILFOCUS-001: arrows preview options and Enter commits without losing focus', async () => {
+    const { user, select } = await openDetailSearch()
+    await user.tab({ shift: true })
+    await user.keyboard('{ArrowDown}')
+    const author = screen.getByRole('option', { name: '저자명' })
+    const publisher = screen.getByRole('option', { name: '출판사' })
+    expect(select).toHaveAttribute('aria-activedescendant', author.id)
+    await user.keyboard('{ArrowDown}')
+    expect(select).toHaveAttribute('aria-activedescendant', publisher.id)
+    expect(select).toHaveTextContent('제목')
+    expect(select).toHaveFocus()
+
+    await user.keyboard('{ArrowUp}{Enter}')
+    expect(select).toHaveTextContent('저자명')
+    expect(select).toHaveFocus()
+    expect(select).not.toHaveAttribute('aria-activedescendant')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  })
+
+  it('AC-DETAILFOCUS-002: clicking an option leaves the input one Tab away', async () => {
+    const { user, select, input } = await openDetailSearch()
+    await user.click(select)
+    await user.click(screen.getByRole('option', { name: '출판사' }))
+    expect(select).toHaveTextContent('출판사')
+    expect(select).toHaveFocus()
+    await user.tab()
+    expect(input).toHaveFocus()
+  })
+
+  it('AC-DETAILFOCUS-003: Escape cancels the menu before closing the dialog', async () => {
+    const { user, select, open } = await openDetailSearch()
+    await user.tab({ shift: true })
+    await user.keyboard('{ArrowUp}')
+    expect(select).toHaveAttribute('aria-expanded', 'true')
+    await user.keyboard('{Escape}')
+    expect(select).toHaveAttribute('aria-expanded', 'false')
+    expect(select).toHaveTextContent('제목')
+    expect(select).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(open).toHaveFocus()
+  })
+
+  it('AC-DETAILFOCUS-004: Tab skips options and wraps both ways in the dialog', async () => {
+    const { user, select, input } = await openDetailSearch()
+    await user.click(select)
+    await user.tab()
+    expect(input).toHaveFocus()
+    expect(select).toHaveAttribute('aria-expanded', 'false')
+    await user.tab()
+    const submit = screen.getByRole('button', { name: '검색하기' })
+    expect(submit).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: '상세 검색 닫기' })).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(submit).toHaveFocus()
+  })
+
   it('AC-A11Y-001 AC-EFF-003: opens the popup, closes it with Escape, and restores focus', async () => {
     const user = userEvent.setup()
     renderApp('/')
