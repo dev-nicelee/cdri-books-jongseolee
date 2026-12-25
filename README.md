@@ -2,153 +2,126 @@
 
 ## 프로젝트 개요
 
-카카오 Daum 책 검색 REST API를 연동해 도서를 검색하고 상세검색, 최근 검색 기록, 내가 찜한 책 목록을 관리하는 웹 앱입니다. 검색 결과와 찜 목록 모두 10권 단위로 무한 스크롤을 지원합니다.
+[도서 검색 열기](https://cdri-books.cdri-books.workers.dev/) · [내가 찜한 책](https://cdri-books.cdri-books.workers.dev/favorites)
 
-배포된 화면은 [https://cdri-books.cdri-books.workers.dev/](https://cdri-books.cdri-books.workers.dev/)에서 확인할 수 있습니다.
+카카오의 Daum 책 검색 API로 책을 찾고 관심 있는 책을 찜해 두는 웹 앱입니다. 검색어를 입력하고 Enter를 누르면 전체 도서를 검색합니다. 제목, 저자명, 출판사 중 한 가지로 범위를 좁히려면 **상세검색**을 여세요.
+
+검색 결과와 찜 목록은 10권씩 보여 줍니다. 아래로 스크롤하면 다음 10권이 이어집니다. **상세보기**를 열면 책 소개와 가격을 확인할 수 있습니다. 할인가가 없으면 원가만 표시합니다. **구매하기**를 누르면 카카오가 제공한 도서 페이지가 새 탭에서 열립니다.
 
 ## 실행 방법 및 환경 설정
 
-Node.js 22 환경에서 실행합니다.
+Node.js 22를 쓴다면 22.22.2 이상, Node.js 24를 쓴다면 24.15.0 이상을 설치하세요. 테스트에 쓰는 `jsdom`의 최소 요구 버전입니다. CI는 Node.js 22에서 실행합니다.
+
+저장소 루트에서 의존성을 설치합니다. 이미 `.env`가 있다면 복사 단계는 건너뜁니다.
 
 ```bash
-npm install
-cp .env.example .env
-npm run dev
+npm ci
+cp -n .env.example .env
 ```
 
-`.env` 파일에 카카오 REST API 키를 넣어두면 바로 동작합니다. `.env`는 `.gitignore`에 포함되어 있어 저장소에 올라가지 않습니다. 환경 변수 이름에 `VITE_` 접두사를 붙이지 않은 이유는 API 키가 클라이언트 번들에 섞여 들어가는 일을 막기 위해서입니다.
+책을 검색하려면 개발 서버를 시작하기 전에 `.env`의 `KAKAO_REST_API_KEY`에 카카오 REST API 키를 입력하세요. 키 없이도 첫 화면을 열고 자동 테스트를 실행할 수 있습니다.
 
-```bash
-# .env.example
+```dotenv
 KAKAO_REST_API_KEY=
 ```
 
-프론트엔드는 같은 출처의 `/api/books` 경로로만 요청을 보냅니다. Vite 개발·preview 서버와 Cloudflare Worker가 허용된 쿼리 파라미터만 추려 카카오 API로 전달하면서 `Authorization: KakaoAK` 헤더를 서버 측에서 붙여주는 구조입니다.
+```bash
+npm run dev
+```
 
-자주 쓰는 스크립트는 다음과 같습니다.
+터미널에 표시된 주소로 접속합니다. 기본 주소는 [http://localhost:5173](http://localhost:5173)입니다. 실행 중에 키를 바꿨다면 서버를 다시 시작하세요.
+
+브라우저는 같은 출처의 `/api/books`로 검색을 요청합니다. Vite 개발·미리보기 서버와 Cloudflare Worker가 같은 프록시를 사용합니다. 프록시는 허용한 검색 조건만 카카오에 전달하고 서버에서 인증 헤더를 붙입니다. 키 이름에 `VITE_`를 붙이거나 `.env`를 커밋하지 마세요.
+
+### 테스트와 빌드
 
 ```bash
 npm run typecheck
 npm run lint
 npm run lint:boundaries
-npm run test
+npm test
 npm run build
-npm run preview:cf
-npm run deploy
-```
-
-## 폴더 구조 및 주요 코드 설명
-
-FSD v2.1 구조를 기준으로 잡았고 당장 쓰지 않는 빈 레이어 폴더는 만들지 않았습니다. 경로 별칭은 `@/*` → `./src/*`입니다.
-
-```
-src/
-├─ app/                         # 앱 진입점, QueryClient, 라우터, 공통 레이아웃
-│  ├─ layouts/                  # 헤더, 스킵 링크, 검색·아코디언 세션 유지
-│  ├─ providers/                # QueryClient 기본 설정
-│  └─ styles/                   # Tailwind CSS v4, Figma 디자인 토큰(@theme)
-├─ pages/
-│  ├─ book-search/              # 도서 검색 화면(검색 조건, 결과, 로딩·에러·빈 상태)
-│  └─ favorites/                # 내가 찜한 책 목록과 빈 상태
-├─ widgets/
-│  ├─ book-search-panel/        # 검색 폼, 최근 검색 기록, 상세검색 조합
-│  └─ book-list/                # 검색과 찜 화면의 공통 도서 목록
-├─ features/
-│  ├─ search-books/             # 검색창, URL 검색 조건 동기화, 전체/상세 배타 처리
-│  ├─ manage-search-history/    # 최근 검색 기록(최대 8건)
-│  ├─ detail-search/            # 상세 검색 팝업
-│  ├─ search-flow/              # 검색 UI 흐름 상태머신
-│  ├─ load-more-books/          # 무한 스크롤 바닥 감지 sentinel
-│  └─ toggle-favorite/          # 도서 찜 토글 버튼
-├─ entities/
-│  └─ book/                     # 카카오 API 호출, 도메인 정규화, 도서 행·아코디언, 찜 스냅샷
-└─ shared/
-   ├─ api/                      # fetch 래퍼
-   ├─ config/                   # API 엔드포인트 상수
-   ├─ lib/                      # 가격 포맷, unknown 응답 검증
-   └─ ui/                       # Button, EmptyState, ErrorState, ResultCount
-server/                         # 도서 검색 프록시(Vite 개발·preview 서버와 Worker 공용)
-worker/                         # Cloudflare Worker(/api/books 처리 후 정적 자산 서빙)
-wrangler.jsonc                  # Worker 설정(cdri-books, SPA fallback, secret)
-```
-
-### 구조 설계 메모
-
-- **검색 입력과 결과 분리** — `BookSearchPanel`은 일반 검색, 최근 검색어 선택, 상세검색을 하나의 검색 조건으로 전달합니다. 검색 페이지는 이 조건을 URL에 반영하고 결과를 조회합니다.
-- **공통 도서 목록** — 검색과 찜 화면의 도서 행 구성이 같아 `BookList`에서 `BookListItem`과 찜 버튼을 조합합니다. 찜 버튼은 슬롯으로 전달해 엔티티가 피처에 의존하지 않도록 했습니다. 검색은 서버에서 다음 10권을 요청하고 찜은 저장된 목록에서 10권씩 더 보여 주므로 페이지네이션은 각 페이지에 두었습니다.
-- **역할별 상태 분리**: 검색 조건(`query`, `target`)은 URL에, 서버 응답 캐시는 TanStack Query에, 검색 기록 드롭다운이나 상세검색 팝업 같은 화면 전이는 XState v5에, 최근 검색어와 찜 목록은 `localStorage`에 맡겼습니다. 찜 목록은 나중에 API 검색 결과가 달라져도 화면이 깨지지 않도록 찜한 시점의 도서 정보를 스냅샷으로 함께 저장합니다.
-- **제품 코드에서 `useEffect` 배제**: 부수 효과 추적이 꼬이지 않도록 제품 코드에서는 `useEffect`를 린트 규칙으로 막았습니다. 대신 이벤트 핸들러, React Query, XState 머신, `key` 재생성, 콜백 ref 정리 함수로 흐름을 처리합니다.
-- **반응형 중단점**: Figma 시안에 모바일 화면이 따로 없어 768px 이하에서 헤더, 검색창, 도서 행, 아코디언이 자연스럽게 줄바꿈되도록 레이아웃을 보완했습니다.
-
-## 라이브러리 선택 이유
-
-- **Vite + React 19 + TypeScript**: 과제 필수 스택에 맞춰 가볍게 구성했습니다. 외부 카카오 API 응답 타입과 앱 내부 도메인 모델(`Book`)을 정규화 경계에서 분리해 컴포넌트 쪽으로 불완전한 데이터가 넘어오지 않게 했습니다.
-- **TanStack Query v5**: 검색 결과 캐싱, 로딩·에러 상태, 무한 스크롤 페이지네이션을 일관되게 관리하기 위해 사용했습니다.
-- **React Router v7**: `/`와 `/favorites` 간 이동과 브라우저 뒤로가기를 자연스럽게 처리하고 검색 조건을 URL 쿼리스트링과 동기화합니다.
-- **XState v5**: 검색창 포커스, 최근 검색어 드롭다운, 상세검색 팝업처럼 서로 겹치면 안 되는 UI 전이를 명시적인 상태머신으로 묶어 예외 상태를 줄였습니다.
-- **Tailwind CSS v4 (`@tailwindcss/vite`)**: 런타임 스타일 계산 없이 빌드 시점에 단일 CSS 번들로 떨어져 가볍습니다. Figma 색상·타이포 토큰은 `src/app/styles/tokens.css`의 `@theme`에 매핑해 컴포넌트 안에서 hex 값을 직접 쓰지 않도록 맞췄습니다.
-- **oxlint & Steiger**: `oxlint`로 빠른 코드 정적 검사와 `useEffect` 금지 규칙을 돌리고 `Steiger`로 FSD 의존성 경계를 자동으로 검사합니다.
-- **Vitest + Testing Library**: 검색 흐름, 기록 관리, 찜, 키보드 접근성, 리렌더 횟수 같은 핵심 동작을 빠르게 회귀 검증하기 위해 구성했습니다.
-
-### 의도적으로 넣지 않은 것
-
-- **전역 상태 관리 라이브러리(Zustand, Redux 등)**: 서버 상태(React Query), 검색 조건(URL), UI 전이(XState), 영속 데이터(`localStorage`)로 이미 역할이 명확히 나뉘어 있어 별도 전역 스토어를 추가하면 오히려 관리 지점만 늘어납니다.
-- **리스트 가상화 라이브러리**: 카카오 책 검색 API는 `page` 1~50(`size=10`, 최대 500건)으로 응답 상한이 정해져 있습니다. 가변 높이 아코디언과 스크롤 복원까지 얽히는 가상화 복잡도를 감수하기보다 행 단위 `React.memo`와 이미지 지연 로딩으로 실용적인 성능을 확보하는 쪽을 택했습니다.
-
-## 강조하고 싶은 기능
-
-### 성능 최적화
-
-- 도서 검색 페이지와 내가 찜한 책 페이지를 `React.lazy`와 `Suspense`로 분리해 초기 번들 크기를 줄였습니다.
-- 도서 행 컴포넌트를 `React.memo`로 감싸고 찜·아코디언 콜백 참조를 안정화해 한 행의 상태가 바뀔 때 형제 행이 불필요하게 다시 그려지지 않도록 했습니다. 이 동작은 렌더 카운트 테스트로 검증합니다.
-- 도서 표지 이미지에 `loading="lazy"`와 `decoding="async"`, 고정 크기를 지정해 초기 로딩 부담과 레이아웃 흔들림(CLS)을 줄였습니다.
-- TanStack Query에 `staleTime: 60s`, `gcTime: 5m`, `refetchOnWindowFocus: false`를 적용하고 검색 조건이 바뀔 때 `AbortSignal`로 이전 요청을 취소해 불필요한 네트워크 호출을 막았습니다.
-
-### UX 디테일과 엣지 케이스
-
-- 한글 IME 조합 중 Enter를 눌러도 검색이 중복 실행되지 않도록 처리했고 검색창과 상세검색 입력창에 `autoComplete="off"`를 적용해 브라우저 기본 자동완성 팝업이 최근 검색어 목록을 가리지 않게 했습니다.
-- 전체 검색과 상세 검색은 배타적으로 동작합니다. 한쪽 검색을 실행하면 반대쪽 조건을 비워 혼동을 줄였습니다.
-- 최근 검색 기록은 최대 8건까지 유지되며 같은 검색어를 다시 입력하면 중복 추가하지 않고 맨 앞으로 올립니다.
-- 할인가가 없는 도서는 할인가 영역을 숨기고 원가만 표시합니다.
-- 내가 찜한 책 탭으로 이동했다가 도서 검색으로 돌아와도 이전 검색 결과, 스크롤 위치, 펼쳐둔 아코디언 상태가 그대로 복원됩니다.
-- `localStorage` 용량 초과(`QuotaExceededError`)나 스토리지 차단(`SecurityError`) 상황에서도 예외가 화면으로 번지지 않도록 쓰기 로직을 방어했고 찜 저장에 실패하면 이전 상태를 그대로 유지합니다.
-
-### 접근성, 반응형, 보안
-
-- 키보드 사용자를 위한 본문 건너뛰기(Skip Link)를 두었습니다. 상세검색 팝업은 열려 있는 동안 포커스를 내부에 가두고 Escape로 닫으면 상세검색 버튼으로 포커스를 돌려보냅니다.
-- 검색창에서 아래 방향키로 최근 검색어 목록에 진입할 수 있고 목록 안에 포커스가 머무는 동안 드롭다운이 닫히지 않습니다.
-- 찜 하트 버튼은 모바일 터치 편의성을 위해 `44×44px` 터치 영역을 확보했고 본문 텍스트 명도 대비를 테스트로 확인합니다.
-- `/api/books` 서버 프록시에서만 카카오 API 키를 주입하므로 브라우저 네트워크 탭이나 번들에 키가 노출되지 않습니다.
-
-### 테스트와 CI
-
-- Vitest와 Testing Library로 동작과 접근성을 검증하고, Playwright로 실제 Chromium의 렌더링과 터치 동작을 검사합니다.
-- GitHub Actions CI에서 타입 검사(`typecheck`), 코드 린트(`oxlint`), FSD 경계 검사(`steiger`), 테스트, 프로덕션 빌드를 자동으로 검증합니다.
-
-## 테스트 실행
-
-```bash
-npm run test
 npx playwright install chromium
 npm run test:browser
 ```
 
-로컬 브라우저에서 확인할 때는 `npm run dev` 실행 후 `http://localhost:5173`으로 접속합니다. `.env`에 `KAKAO_REST_API_KEY`가 비어 있으면 `/api/books` 요청이 실패하므로 실제 검색 결과를 보려면 키를 먼저 채워야 합니다.
+`npm test`는 Vitest로 실행합니다. `npm run test:browser`는 앱을 빌드한 뒤 Chromium에서 화면 배치와 키보드·터치 동작을 검사합니다. 상세검색 팝업만 확인할 때는 `npm run test:popup`, 모바일 화면만 확인할 때는 `npm run test:mobile`을 사용하세요. [GitHub Actions](.github/workflows/ci.yml)도 PR과 `main` 푸시마다 같은 검사를 실행합니다.
 
-## Cloudflare 배포
+빌드 결과를 Vite로 확인하려면 `npm run preview`를 실행합니다. `npm run preview:cf`는 새로 빌드한 뒤 로컬에서 Worker와 정적 파일을 함께 실행합니다.
 
-Cloudflare 계정 `cdri-books`의 Worker `cdri-books`에 배포합니다. Vite 빌드 산출물(`dist`)은 Workers Static Assets로 서빙하고 `/api/books` 요청만 Worker가 가로채 카카오 API로 프록시합니다. `/favorites` 같은 클라이언트 라우트를 새로고침해도 SPA fallback 설정 덕분에 `index.html`이 정상 응답합니다.
+<details>
+<summary>Cloudflare 배포와 직전 정적 파일 보관 방법</summary>
 
-카카오 키는 `wrangler.jsonc`의 일반 변수나 프론트엔드 번들에 넣지 않고 Worker secret(`KAKAO_REST_API_KEY`)으로만 등록해 사용합니다.
+[설정 파일](wrangler.jsonc)에 지정한 Worker는 `cdri-books`입니다. `/api/*`는 Worker가 먼저 처리하고 정적 파일은 `dist`에서 제공합니다. `/favorites`를 직접 열거나 새로고침하면 `index.html`을 받아 클라이언트 라우터가 찜 화면을 엽니다.
+
+처음 배포하는 환경에서는 Wrangler에 로그인하고 카카오 키를 Worker의 비밀값으로 등록합니다. 이미 등록한 키는 바꿀 때만 다시 입력하세요.
 
 ```bash
 npx wrangler login
 npx wrangler secret put KAKAO_REST_API_KEY
-npm run deploy
 ```
 
-로컬에서 Cloudflare Worker와 동일한 환경으로 미리 보려면 `.env`에 키를 둔 상태에서 아래 명령을 실행합니다. `.env`와 `.dev.vars`는 커밋하지 않습니다.
+`npm run deploy`는 새로 빌드한 파일을 배포합니다. **기존 탭에서 아직 열지 않은 화면까지 지원하려면** 직전 배포본의 `dist/static`을 보관했다가 새 빌드에 합쳐야 합니다. 직전 배포본의 `dist` 폴더를 저장소 밖에 `../previous-dist`라는 이름으로 보관했다면 아래처럼 `rsync`로 새 빌드에 없는 파일만 복사하세요.
 
 ```bash
-npm run preview:cf
+npm run build &&
+  rsync -a --ignore-existing ../previous-dist/static/ dist/static/ &&
+  npx wrangler deploy
 ```
+
+이때 이전 `index.html`은 복사하지 않습니다. 파일을 합친 뒤 `npm run deploy`를 실행하면 다시 빌드하면서 복사한 파일이 사라집니다. 배포 후에는 기존 탭에서 찜 화면을 열고 새 탭에서 `/`와 `/favorites`를 각각 새로고침해 보세요. 흰 화면이 뜨면 `/static/` 아래의 모듈이 JavaScript용 `Content-Type`으로 응답하는지도 확인합니다.
+
+</details>
+
+## 폴더 구조 및 주요 코드 설명
+
+FSD v2.1을 따릅니다. `@/`는 `src/`를 가리킵니다. 검색 한 번에 어떤 코드가 실행되는지 순서대로 살펴보면 다음과 같습니다.
+
+1. [BookSearchPanel](src/widgets/book-search-panel/ui/book-search-panel.tsx)이 입력한 검색어나 최근 검색어를 받아 검색 조건을 만듭니다. 상세검색이면 검색 대상도 함께 전달합니다.
+2. [BookSearchPage](src/pages/book-search/ui/book-search-page.tsx)가 펼친 책을 접고 URL에 검색 조건을 반영합니다. [useBookSearchResults](src/pages/book-search/model/use-book-search-results.ts)가 이 조건으로 결과를 조회하고 첫 요청과 추가 요청의 로딩·오류 상태를 구분합니다.
+3. [BookList](src/widgets/book-list/ui/book-list.tsx)가 각 도서 행에 찜 버튼을 넣습니다. [내가 찜한 책](src/pages/favorites/ui/favorites-page.tsx)도 이 목록을 씁니다. 검색 화면은 다음 페이지를 요청하고 찜 화면은 저장한 책을 더 보여 줍니다. 이 차이 때문에 다음 10권을 불러오는 코드는 각 페이지에 두었습니다.
+
+| 경로 | 역할 |
+| --- | --- |
+| [src/app](src/app) | 라우터, 공통 헤더, 검색 화면 복원, QueryClient, 디자인 토큰 |
+| [src/pages](src/pages) | 도서 검색(`/`)과 내가 찜한 책(`/favorites`)의 데이터와 화면 구성 |
+| [src/widgets](src/widgets) | 검색 패널과 두 화면이 공유하는 도서 목록 |
+| [src/features](src/features) | 검색 조건과 기록, 상세검색, 찜 전환, 목록 끝 감지 |
+| [src/entities/book](src/entities/book) | 검색 응답 검증, 도서 정보 변환, 찜 저장, 표지와 도서 행 |
+| [src/shared](src/shared) | HTTP 요청, 가격 표시, Button, EmptyState, ErrorState, ResultCount |
+| [server](server) · [worker](worker) | 카카오 검색 프록시와 Cloudflare Worker 진입점 |
+| [e2e](e2e) | 실제 브라우저에서 화면 크기별 배치와 상호작용 검증 |
+
+## 라이브러리 선택 이유
+
+- React 19와 TypeScript로 화면을 만들고 Vite로 빌드합니다. 카카오에서 받은 책 정보와 브라우저에 저장한 찜 목록은 읽을 때 검증합니다. 화면에서는 `Book` 타입으로 다룹니다.
+- React Router v7로 검색어(`query`)와 상세검색 대상(`target`)을 URL에 남깁니다. 예를 들어 [저자명으로 한강 검색](https://cdri-books.cdri-books.workers.dev/?query=한강&target=person) 링크를 열거나 새로고침하면 같은 조건으로 검색합니다.
+- TanStack Query v5가 검색 조건별로 응답을 캐시합니다. `useInfiniteQuery`로 페이지를 이어 붙이고 이전 요청을 취소할 수 있게 `AbortSignal`을 전달합니다.
+- XState v5로 [검색 흐름](src/features/search-flow/model/machine.ts)을 정의했습니다. 최근 검색어를 보다가 상세검색을 열면 기록 목록이 닫힙니다. 두 창의 열림 여부를 따로 관리할 때 생기는 상태 충돌을 막습니다.
+- Tailwind CSS v4의 [디자인 토큰](src/app/styles/tokens.css)으로 Figma의 색상과 글자 크기, 간격을 공유합니다. Tailwind Variants로 버튼의 크기와 모양을 조합합니다. [tailwind-merge 설정](src/shared/lib/tv.ts)에서 글자 크기와 색상을 구분해 한쪽 스타일이 사라지지 않게 했습니다.
+- Oxlint는 제품 코드에서 금지한 `useEffect` 사용을 검사하고 Steiger는 FSD 의존 방향과 공개 API를 검사합니다. Vitest와 Testing Library로 동작을 검증하고 Playwright로 글자와 버튼이 실제로 어떻게 배치되는지 확인합니다.
+
+이렇게 검색 조건과 서버 응답, 화면 전환을 나눠 관리하므로 별도 전역 저장소를 두지 않았습니다.
+
+## 강조하고 싶은 기능
+
+### 검색을 이어 가는 방법
+
+- 한글을 조합하는 중에 Enter를 눌러도 검색이 두 번 실행되지 않습니다. 두 검색창에 `autoComplete="off"`를 지정해 브라우저의 자동 완성 목록이 입력란을 가리지 않도록 했습니다.
+- 상세검색 후 일반 검색을 하거나 최근 검색어를 선택하면 제목·저자명·출판사 조건을 해제합니다.
+- 최근 검색어는 8개까지 저장합니다. 같은 검색어를 다시 쓰면 맨 앞으로 옮깁니다. 검색창에서 아래쪽 방향키를 누르면 기록 목록으로 이동합니다.
+- 상단 메뉴로 찜 목록을 보고 도서 검색으로 돌아오면 검색 조건과 스크롤 위치, 펼쳐 둔 책이 복원됩니다. 로고를 누르면 초기 검색 화면으로 돌아갑니다.
+- 검색 기록과 찜 목록은 같은 브라우저의 `localStorage`에 남습니다. 찜할 때 책 정보도 함께 저장하므로 목록을 열 때 다시 검색할 필요가 없습니다. 저장 공간이 부족하거나 저장이 차단되면 기존 찜 상태를 유지합니다.
+
+### 모바일과 키보드
+
+화면 너비가 **768px 미만**이면 검색창과 상세검색 버튼이 한 줄에 놓이고 상세검색은 바텀시트로 열립니다. 손잡이를 아래로 64px 이상 끌었다 놓으면 시트가 닫힙니다. 짧게 당기면 제자리로 돌아갑니다. 화면이 넓어져 팝업으로 바뀌어도 선택한 조건과 입력 중인 검색어는 유지됩니다.
+
+키보드로는 본문 건너뛰기 링크를 이용할 수 있습니다. 상세검색 팝업 안에서 Tab으로 이동하고 Escape로 닫으면 상세검색 버튼으로 포커스가 돌아갑니다. 조건 목록이 열려 있다면 Escape로 목록부터 닫습니다. 표지 위 하트는 44×44px 영역에서 누를 수 있습니다.
+
+### 긴 목록과 느린 응답
+
+- 두 페이지의 코드를 `React.lazy`와 `Suspense`로 나눠 필요한 시점에 불러옵니다. 표지는 크기를 미리 지정하고 화면에 가까워질 때 불러옵니다.
+- 한 번의 검색으로 최대 50페이지(500권)까지 불러옵니다. 펼치면 높이가 바뀌는 행과 스크롤 복원을 고려해 목록 가상화는 도입하지 않았습니다. 대신 `React.memo`를 적용하고 책 한 권을 찜할 때 다른 행까지 다시 그리지 않는지 테스트합니다.
+- 검색 결과는 1분 동안 최신으로 간주하고 사용하지 않는 캐시는 5분 뒤에 정리합니다. 다른 창을 보다가 돌아와도 자동으로 다시 검색하지 않습니다.
+- 다음 페이지를 불러오지 못해도 이미 읽은 목록은 그대로 남습니다. 목록 아래의 **다시 시도**를 누르면 실패한 페이지부터 이어서 불러옵니다.
