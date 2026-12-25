@@ -1,8 +1,7 @@
 import { useCallback, useState } from 'react'
+import type { BookAccordion } from '@/widgets/book-list'
 
-export type BookAccordionOutletContext = {
-  isBookExpanded: (bookId: string) => boolean
-  toggleBookExpanded: (bookId: string) => void
+export type BookAccordionOutletContext = BookAccordion & {
   resetSearchExpandedBooks: () => void
 }
 

@@ -147,6 +147,38 @@ test('AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003 검색, 기록, 찜과 포
   await empty(page, '내가 찜한 책')
 })
 
+test('AC-WIDGET-001/002 찜 해제 후 상세검색 조건과 검색 목록의 펼침 상태가 유지된다', async t => {
+  const page = await openPage(t, desktop, mockBooks)
+  const title = documents[0].title
+  const expand = button(page, title + ' 상세보기')
+  const input = page.getByPlaceholder('검색어를 입력하세요')
+
+  await button(page, '상세검색').click()
+  await page.getByRole('combobox', { name: '검색 조건' }).click()
+  await page.getByRole('option', { name: '저자명' }).click()
+  await page.getByPlaceholder('검색어 입력').fill('하루키')
+  await button(page, '검색하기').click()
+  await expand.click()
+  await button(page, title + ' 찜하기').click()
+  await page.getByRole('link', { name: '내가 찜한 책' }).click()
+  await page.getByRole('heading', { name: '내가 찜한 책' }).waitFor()
+  assert.equal(await expand.getAttribute('aria-expanded'), 'false')
+  await button(page, title + ' 찜 해제').click()
+  await text(page, '찜한 책이 없습니다.').waitFor()
+
+  await page.getByRole('link', { name: '도서 검색' }).click()
+  await button(page, title + ' 찜하기').waitFor()
+  assert.equal(await expand.getAttribute('aria-expanded'), 'true')
+  assert.equal(await input.inputValue(), '하루키')
+  assert.equal(new URL(page.url()).searchParams.get('target'), 'person')
+  await input.click()
+  await button(page, '하루키').click()
+  await page.waitForURL(url =>
+    url.searchParams.get('query') === '하루키' && !url.searchParams.has('target'),
+  )
+  assert.equal(await expand.getAttribute('aria-expanded'), 'false')
+})
+
 async function coverAndHeart(row, expanded, fallback) {
   const cover = row.getByRole('img')
   const dimensions = expanded ? [210, 280] : [48, 68]
