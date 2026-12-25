@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Button } from '@/shared/ui'
 import { isBlankQuery } from '../model/search-params'
 
@@ -28,26 +29,20 @@ export function SearchForm({
   historySlot,
   detailSlot,
 }: SearchFormProps) {
-  const [query, setQuery] = useState(initialQuery)
+  // 같은 조건을 다시 제출해도 방문 기록이 바뀌면 입력란만 새로 시작한다.
+  const { key: searchEntryKey } = useLocation()
   const [pointerFocus, setPointerFocus] = useState(false)
   const composingRef = useRef(false)
   const fieldRef = useRef<HTMLFormElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const submitSearch = () => {
-    const nextQuery = query.trim()
-    if (isBlankQuery(nextQuery)) {
-      return
-    }
-    onSearch(nextQuery)
-  }
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (composingRef.current) {
+    const query = inputRef.current?.value.trim() ?? ''
+    if (composingRef.current || isBlankQuery(query)) {
       return
     }
-    submitSearch()
+    onSearch(query)
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -133,15 +128,15 @@ export function SearchForm({
             </svg>
           </span>
           <input
+            key={searchEntryKey}
             ref={inputRef}
             id="book-search-query"
             className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)] text-black placeholder:text-subtitle focus-visible:outline-none"
             autoComplete="off"
-            value={query}
+            defaultValue={initialQuery}
             placeholder="검색어를 입력하세요"
             aria-controls={historySlot ? 'search-history-list' : undefined}
             aria-expanded={historySlot ? true : undefined}
-            onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
             onFocus={onFocus}
             onCompositionStart={() => {
