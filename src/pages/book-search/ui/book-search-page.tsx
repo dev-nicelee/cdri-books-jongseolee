@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMachine } from '@xstate/react'
-import { memo, useRef, useState } from 'react'
+import { memo, useState } from 'react'
 import { useOutletContext, useSearchParams } from 'react-router-dom'
 import {
   BOOK_SEARCH_PAGE_SIZE,
@@ -90,11 +90,11 @@ export function BookSearchPage() {
     ) ?? []
   const totalCount = searchQuery.data?.pages[0]?.totalCount ?? 0
   const isInitialError = Boolean(condition && searchQuery.isError && !searchQuery.data)
-  const loadingMoreRef = useRef(false)
+  // 갱신 중에는 하단 관찰을 멈춰, 갱신이 끝나면 같은 위치에서도 다시 감지한다.
   const canLoadMore = Boolean(
     condition &&
       searchQuery.hasNextPage &&
-      !searchQuery.isFetchingNextPage &&
+      !searchQuery.isFetching &&
       !searchQuery.isFetchNextPageError,
   )
   const showEmpty =
@@ -111,19 +111,11 @@ export function BookSearchPage() {
           : 'results'
 
   const loadMore = () => {
-    if (
-      loadingMoreRef.current ||
-      !searchQuery.hasNextPage ||
-      searchQuery.isFetchingNextPage ||
-      searchQuery.isFetchNextPageError
-    ) {
+    if (!canLoadMore) {
       return
     }
 
-    loadingMoreRef.current = true
-    void searchQuery.fetchNextPage({ cancelRefetch: false }).finally(() => {
-      loadingMoreRef.current = false
-    })
+    void searchQuery.fetchNextPage({ cancelRefetch: false })
   }
 
   const runSearch = (query: string, target?: BookSearchTarget) => {
