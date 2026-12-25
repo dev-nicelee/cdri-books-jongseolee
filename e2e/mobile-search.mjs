@@ -136,3 +136,54 @@ test('AC-MOBSHEET-002/003 조건과 입력 보존, 낮은 화면 제출, 데스�
     await resize(320, 640)
   }
 })
+
+test('AC-MOBSHEET-004 손잡이 터치 이동, 취소와 닫기 경계', async (t) => {
+  const page = await openMobileSearch(t)
+  await page.setViewportSize({ width: 390, height: 844 })
+  const open = button(page, '상세검색')
+  const sheet = page.getByRole('dialog')
+  const input = sheet.getByRole('textbox')
+  const url = page.url()
+  await open.tap()
+  await sheet.getByText('저자명', { exact: true }).tap()
+  await input.fill('작성 중')
+  const { x, y, width } = await sheet.boundingBox()
+
+  // Playwright의 tap만으로는 실제 포인터 캡처와 touchcancel을 검증할 수 없다.
+  const client = await page.context().newCDPSession(page)
+  const touch = (type, dy, dx = 0) => client.send('Input.dispatchTouchEvent', {
+    type,
+    touchPoints: dy === undefined ? [] : [{ x: x + width / 2 + dx, y: y + 14 + dy }],
+  })
+  const at = (top) => page.waitForFunction(
+    (target) => document.querySelector('dialog:modal')?.getBoundingClientRect().top === target,
+    top, { timeout: 2000 },
+  )
+
+  for (const [dy, dx, offset, end] of [
+    [63, 0, 63, 'touchEnd'],
+    [88, 0, 88, 'touchCancel'],
+    [-70, 0, 0, 'touchEnd'],
+    [70, 105, 0, 'touchEnd'],
+  ]) {
+    await touch('touchStart', 0)
+    await touch('touchMove', dy, dx)
+    await at(y + offset)
+    await touch(end)
+    await at(y)
+    assert.equal(await input.inputValue(), '작성 중')
+    assert.ok(await sheet.getByRole('radio', { name: '저자명' }).isChecked())
+  }
+  await touch('touchStart', (await input.boundingBox()).y - y)
+  await touch('touchMove', 230)
+  await touch('touchEnd')
+  await at(y)
+  await touch('touchStart', 0)
+  await touch('touchMove', 64)
+  await at(y + 64)
+  await touch('touchEnd')
+  await sheet.waitFor({ state: 'hidden', timeout: 2000 })
+  assert.ok(await open.evaluate((el) => el === document.activeElement))
+  assert.equal(page.url(), url)
+  assert.equal(await page.evaluate(() => localStorage.getItem('cdri-books.search-history')), null)
+})
