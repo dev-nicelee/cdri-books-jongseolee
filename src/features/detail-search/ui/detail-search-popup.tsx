@@ -19,16 +19,34 @@ type DetailSearchPopupProps = {
   onSearch: (query: string, target: BookSearchTarget) => void
 }
 
-const tablet = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-tablet').trim()
-const mobile = tablet ? window.matchMedia?.(`(width < ${tablet})`) : undefined
+// WebKit에서는 CSS보다 모듈이 먼저 실행될 수 있어 토큰을 읽은 뒤에만 구독 대상을 저장한다.
+let mobile: MediaQueryList | undefined
+
+function mobileQuery() {
+  if (!mobile) {
+    const tablet = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-tablet').trim()
+    if (tablet) mobile = window.matchMedia?.(`(width < ${tablet})`)
+  }
+  return mobile
+}
 
 function subscribeToWidth(notify: () => void) {
-  mobile?.addEventListener('change', notify)
-  return () => mobile?.removeEventListener('change', notify)
+  const subscribe = () => {
+    mobileQuery()?.addEventListener('change', notify)
+    notify()
+  }
+  const query = mobileQuery()
+  if (query) query.addEventListener('change', notify)
+  else window.addEventListener('load', subscribe, { once: true })
+
+  return () => {
+    window.removeEventListener('load', subscribe)
+    mobile?.removeEventListener('change', notify)
+  }
 }
 
 function isMobile() {
-  return mobile?.matches ?? false
+  return mobileQuery()?.matches ?? false
 }
 
 function getFocusable(dialog: HTMLElement) {

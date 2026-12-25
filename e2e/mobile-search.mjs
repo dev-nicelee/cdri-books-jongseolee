@@ -13,6 +13,30 @@ function openMobileSearch(t) {
   )
 }
 
+test('AC-SHEETCSS-001/002 앱이 먼저 시작하고 CSS가 뒤늦게 적용돼도 모바일 시트를 연다', async (t) => {
+  // WebKit의 로드 순서를 Chromium에서도 재현할 수 있게 실제 빌드 CSS 적용만 늦춘다.
+  let css
+  const page = await openPage(t, {
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+  }, p => p.route('**/static/*.css', async route => {
+    const response = await route.fetch()
+    css = await response.text()
+    await route.fulfill({ contentType: 'text/css', body: '' })
+  }))
+  assert.ok(css)
+  await page.addStyleTag({ content: css })
+  await button(page, '상세검색').tap()
+  const dialog = page.getByRole('dialog')
+  assert.ok(await dialog.evaluate(el => el.matches(':modal')))
+  await dialog.getByText('저자명', { exact: true }).tap()
+  await dialog.getByRole('textbox').fill('한강')
+  await page.setViewportSize({ width: 768, height: 844 })
+  assert.equal(await dialog.getByRole('combobox').innerText(), '저자명')
+  await page.setViewportSize({ width: 767, height: 844 })
+  assert.ok(await dialog.getByRole('radio', { name: '저자명' }).isChecked())
+  assert.equal(await dialog.getByRole('textbox').inputValue(), '한강')
+})
+
 test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면', async (t) => {
   const page = await openMobileSearch(t)
   const search = page.getByPlaceholder('검색어를 입력하세요')
