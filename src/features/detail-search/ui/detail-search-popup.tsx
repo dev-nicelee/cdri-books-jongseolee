@@ -1,5 +1,12 @@
-import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react'
 import { Button } from '@/shared/ui'
+import { DetailSearchSheet } from './detail-search-sheet'
 import {
   DETAIL_SEARCH_OPTIONS,
   toBookSearchTarget,
@@ -12,6 +19,17 @@ type DetailSearchPopupProps = {
   onSearch: (query: string, target: BookSearchTarget) => void
 }
 
+const mobile = window.matchMedia?.('(width < 768px)')
+
+function subscribeToWidth(notify: () => void) {
+  mobile?.addEventListener('change', notify)
+  return () => mobile?.removeEventListener('change', notify)
+}
+
+function isMobile() {
+  return mobile?.matches ?? false
+}
+
 function getFocusable(dialog: HTMLElement) {
   return [
     ...dialog.querySelectorAll<HTMLElement>(
@@ -21,6 +39,7 @@ function getFocusable(dialog: HTMLElement) {
 }
 
 export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps) {
+  const showSheet = useSyncExternalStore(subscribeToWidth, isMobile)
   const [field, setField] = useState<DetailSearchField>('title')
   const [query, setQuery] = useState('')
   const [menu, setMenu] = useState<{ activeIndex?: number } | null>(null)
@@ -112,12 +131,25 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     }
   }
 
+  if (showSheet) {
+    return (
+      <DetailSearchSheet
+        field={field}
+        query={query}
+        onFieldChange={setField}
+        onQueryChange={setQuery}
+        onSubmit={handleSubmit}
+        onClose={onClose}
+      />
+    )
+  }
+
   // SearchBox의 버튼 래퍼는 (496, 52.89), 팝업은 두 상태 모두 (354, 111)에서 시작한다.
   return (
     <div
       ref={dialogRef}
       id="detail-search-dialog"
-      className="absolute top-full left-1/2 z-[3] box-border h-[160px] w-[360px] -translate-x-1/2 rounded-[8px] bg-white px-[24px] py-[36px] antialiased contain-paint shadow-[0px_4px_14px_6px_rgba(151,151,151,0.15)] min-[768px]:mt-[8.11px] min-[768px]:ml-[2px] max-[768px]:right-0 max-[768px]:left-auto max-[768px]:h-auto max-[768px]:min-h-[160px] max-[768px]:w-[min(360px,calc(100vw-32px))] max-[768px]:translate-x-0"
+      className="absolute top-full left-1/2 z-[3] box-border h-[160px] w-[360px] -translate-x-1/2 rounded-[8px] bg-white px-[24px] py-[36px] antialiased contain-paint shadow-[0px_4px_14px_6px_rgba(151,151,151,0.15)] mt-[8.11px] ml-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="detail-search-title"
@@ -140,11 +172,11 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         </svg>
       </button>
       <form
-        className="flex w-[312px] flex-col gap-[16px] max-[768px]:w-full"
+        className="flex w-[312px] flex-col gap-[16px]"
         autoComplete="off"
         onSubmit={handleSubmit}
       >
-        <div className="flex h-[36px] w-[312px] items-stretch gap-[4px] max-[768px]:w-full">
+        <div className="flex h-[36px] w-[312px] items-stretch gap-[4px]">
           <div
             className="relative z-[2] h-[36px] w-[100px] flex-none"
             onBlur={(event) => {
@@ -210,10 +242,10 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
               </ul>
             ) : null}
           </div>
-          <label className="flex h-[36px] w-[208px] flex-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1">
+          <label className="flex h-[36px] w-[208px] flex-none">
             <span className="sr-only">상세 검색어</span>
             <input
-              className="box-border h-[36px] w-[208px] border-0 border-b border-primary bg-transparent pt-[2px] pr-0 pb-0 pl-[9.45px] text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-title placeholder:text-[14px] placeholder:leading-[22px] placeholder:font-medium placeholder:text-subtitle placeholder:[word-spacing:-0.25px] focus-visible:outline-none max-[768px]:w-auto max-[768px]:min-w-0 max-[768px]:flex-1"
+              className="box-border h-[36px] w-[208px] border-0 border-b border-primary bg-transparent pt-[2px] pr-0 pb-0 pl-[9.45px] text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-title placeholder:text-[14px] placeholder:leading-[22px] placeholder:font-medium placeholder:text-subtitle placeholder:[word-spacing:-0.25px] focus-visible:outline-none"
               autoComplete="off"
               value={query}
               placeholder="검색어 입력"
@@ -225,7 +257,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         <Button
           type="submit"
           variant="primary"
-          className="box-border !h-[36px] !min-h-[36px] !w-[312px] !rounded-[8px] !px-[10px] !py-[5px] !text-[14px] !leading-[22px] !font-medium text-left [&>span]:min-w-[52px] max-[768px]:!w-full max-[352px]:!pl-[var(--space-40)]"
+          className="box-border !h-[36px] !min-h-[36px] !w-[312px] !rounded-[8px] !px-[10px] !py-[5px] !text-[14px] !leading-[22px] !font-medium text-left [&>span]:min-w-[52px]"
         >
           검색하기
         </Button>

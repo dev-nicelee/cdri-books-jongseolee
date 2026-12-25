@@ -85,7 +85,7 @@ export function AppLayout() {
       </header>
       <main
         id="main-content"
-        className="min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto px-0 pt-[80px] pb-[48px] [scrollbar-gutter:stable] max-[960px]:px-[var(--space-24)] max-[768px]:px-[var(--space-16)] max-[768px]:py-[var(--space-24)]"
+        className="min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto has-[dialog:modal]:overflow-y-hidden px-0 pt-[80px] pb-[48px] [scrollbar-gutter:stable] max-[960px]:px-[var(--space-24)] max-[768px]:px-[var(--space-16)] max-[768px]:py-[var(--space-24)]"
         tabIndex={-1}
       >
         {onSearch ? <SearchScrollRestorer /> : null}
