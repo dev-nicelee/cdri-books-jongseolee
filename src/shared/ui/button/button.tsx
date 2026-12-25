@@ -25,7 +25,7 @@ const buttonStyles = tv({
     {
       variant: 'secondary',
       size: 'lg',
-      class: 'justify-start gap-0 pr-0 max-tablet:pl-3 tablet:items-start tablet:pt-4',
+      class: 'justify-start gap-0 pr-0 max-tablet:pl-3 tablet:items-start tablet:border-0 tablet:pt-4',
     },
   ],
   defaultVariants: { variant: 'primary', size: 'md' },

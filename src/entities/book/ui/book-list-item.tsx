@@ -32,7 +32,7 @@ export function BookListItem({
   }
 
   return (
-    <article className="box-border">
+    <article className="box-border tablet:no-locl">
       {isExpanded ? (
         <div id={detailId} className="tablet:@container/detail">
           <BookDetail

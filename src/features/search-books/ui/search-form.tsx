@@ -12,7 +12,7 @@ import { Button } from '@/shared/ui'
 import { isBlankQuery } from '../model/search-params'
 
 const searchField = tv({
-  base: 'box-border flex min-h-search min-w-0 flex-1 flex-col rounded-search bg-light-gray has-aria-expanded:rounded-panel max-tablet:min-h-10',
+  base: 'box-border flex min-h-search min-w-0 flex-1 flex-col rounded-search bg-light-gray has-aria-expanded:rounded-panel tablet:no-locl max-tablet:min-h-10',
   variants: {
     pointerFocus: {
       true: 'focus-within:outline-none',
@@ -138,7 +138,7 @@ export function SearchForm({
             key={searchEntryKey}
             ref={inputRef}
             id="book-search-query"
-            className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-caption text-black placeholder:text-subtitle focus-visible:outline-none max-tablet:text-base max-tablet:placeholder:text-sm"
+            className="w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-caption text-black tablet:pt-0.5 placeholder:text-subtitle focus-visible:outline-none max-tablet:text-base max-tablet:placeholder:text-sm"
             autoComplete="off"
             defaultValue={initialQuery}
             placeholder="검색어를 입력하세요"

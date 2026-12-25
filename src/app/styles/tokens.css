@@ -35,6 +35,12 @@
   --color-subtitle: #8d94a0;
 }
 
+/* Noto Sans KR의 한국어용 공백은 0.28em이다. 시안의 기본 공백(500 기준 0.225em)을
+   쓰는 텍스트에만 적용해 글자 간격과 문서 언어를 유지한다. */
+@utility no-locl {
+  font-feature-settings: 'locl' 0;
+}
+
 :root {
   --font-family-sans: 'Noto Sans KR', sans-serif;
   --font-weight-price: 350;

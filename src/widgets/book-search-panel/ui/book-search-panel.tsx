@@ -62,7 +62,7 @@ export function BookSearchPanel({
 
   return (
     <div className="flex w-142 max-w-full flex-col gap-7 pb-px max-tablet:pb-0 max-tablet:w-full max-tablet:gap-4">
-      <h1 className="m-0 text-left text-title2 text-heading">도서 검색</h1>
+      <h1 className="m-0 text-left text-title2 text-heading tablet:no-locl">도서 검색</h1>
       <SearchForm
         initialQuery={initialQuery}
         onSearch={submit}

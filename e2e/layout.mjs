@@ -112,7 +112,7 @@ test('AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003 검색, 기록, 찜과 포
   assert.equal(trigger.y - origin.y, 61)
   await css(action, { color: 'rgb(141, 148, 160)', borderRadius: '8px', backgroundColor: white, fontSize: '14px', lineHeight: '14px', minHeight: '35px', padding: '5px 10px' })
   await css(form, { backgroundColor: gray, borderRadius: '100px' })
-  await css(input, { padding: '0px', fontSize: '16px', fontWeight: '500' })
+  await css(input, { padding: '2px 0px 0px', fontSize: '16px', fontWeight: '500' })
   const icon = await size(form.locator('svg'), 30, 30)
   const fieldText = await box(input)
   assert.equal(icon.y + 15, fieldText.y + fieldText.height / 2)
@@ -145,6 +145,30 @@ test('AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003 검색, 기록, 찜과 포
   }
   await page.getByRole('link', { name: '내가 찜한 책' }).click()
   await empty(page, '내가 찜한 책')
+})
+
+test('AC-FIG-001 공백이 있는 한글 제목과 책 소개가 시안의 폭에 들어간다', async t => {
+  // 한글 36자와 공백 11개는 Noto Sans KR 10px에서 약 356px이다.
+  // 한국어용 넓은 공백을 쓰면 362px로 늘어나 마지막 단어가 꺾인다.
+  const book = { ...documents[0], title: '고양이를 버리다', contents: '도서관 '.repeat(12).trim() }
+  const page = await openPage(t, desktop, p => mockBooks(p, [book]))
+  await search(page)
+  const row = page.getByRole('article')
+  await row.getByRole('button', { name: / 상세보기$/ }).click()
+  const intro = text(row, book.contents)
+  await intro.waitFor()
+  await fontsReady(page)
+  const title = await box(row.getByRole('heading'))
+  assert.ok(Math.abs(title.width - 120) < 0.5, String(title.width))
+  await size(intro, 360, 180)
+  await css(intro, { fontSize: '10px', lineHeight: '16px', letterSpacing: 'normal' })
+  const lineWidth = await intro.evaluate(el => {
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    const rects = Array.from(range.getClientRects())
+    return new Set(rects.map(rect => rect.y)).size === 1 ? range.getBoundingClientRect().width : 0
+  })
+  assert.ok(Math.abs(lineWidth - 356) < 1, String(lineWidth))
 })
 
 test('AC-WIDGET-001/002 찜 해제 후 상세검색 조건과 검색 목록의 펼침 상태가 유지된다', async t => {
@@ -230,11 +254,14 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
     await css(saved.locator('path'), { fill: 'rgb(232, 65, 24)', strokeWidth: '2px' })
     for (const expanded of [false, true]) {
       await css(toggle, {
-        padding: expanded ? '13px 0px 0px 20px' : '16px 0px 0px 20px',
+        padding: expanded ? '12px 0px 0px 20px' : '16px 0px 0px 20px',
         lineHeight: expanded ? '22px' : '16px', fontSize: '16px', fontWeight: '500', color: muted,
       })
+      // AC-FIG-002 버튼 외곽부터 잰 글자 칸의 시작점. 투명 테두리로 밀리면 실패한다.
+      const label = await box(toggle.locator('span'))
       const arrow = await size(toggle.locator('svg'), 14, 8)
       const target = await box(toggle)
+      assert.deepEqual([label.x - target.x, label.y - target.y], [20, expanded ? 12 : 16])
       assert.deepEqual([arrow.x - target.x, arrow.y - target.y], [84, expanded ? 21 : 22])
       await css(toggle.locator('path'), { strokeWidth: '1.75px', strokeLinecap: 'round', strokeLinejoin: 'round' })
       await css(toggle.locator('svg'), { rotate: expanded ? '180deg' : 'none' })
@@ -247,9 +274,12 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
         const purchase = await size(buy, 240, 48)
         assert.deepEqual([purchase.x - panel.x, purchase.y - panel.y], [704, 256])
         const price = await box(text(row, '16,000원'))
-        assert.deepEqual([price.x - panel.x, price.y - panel.y, price.width], [864, 168, 76])
+        // 가격 행의 위치는 그대로 두고 금액 글자만 1px 위로 맞춘다.
+        const original = await box(row.locator('p').filter({ hasText: '원가' }))
+        assert.equal(original.y - panel.y, 168)
+        assert.deepEqual([price.x - panel.x, price.y - panel.y, price.width], [864, 167, 76])
         await css(text(row, book.contents), { whiteSpace: 'pre-line', lineHeight: '16px', fontSize: '10px' })
-        await css(buy, { fontSize: '16px', lineHeight: '24px', padding: '13px 20px', color: white })
+        await css(buy, { fontSize: '16px', lineHeight: '24px', padding: '12px 20px 14px', color: white })
         await css(text(row, '원가'), { fontSize: '10px', fontWeight: '500', color: 'rgb(141, 148, 160)' })
         await css(text(row, '16,000원'), { textDecorationLine: book.sale_price > 0 ? 'line-through' : 'none' })
         assert.equal(await text(row, '할인가').count(), Number(book.sale_price > 0))
