@@ -32,12 +32,14 @@ describe('book detail accordion layout', () => {
     expect(detailTsx).toContain('gap-[var(--space-8)]')
   })
 
-  it('AC-ACCUI-003: keeps the expanded panel 344px, cover 210×280, buy 240×48', () => {
+  it('AC-ACCUI-003 AC-DETAILWIDTH-003: keeps the desktop panel 344px, cover 210×280, buy 240×48', () => {
     expect(detailTsx).toContain('h-[344px]')
     expect(detailTsx).toContain('bg-white')
     expect(coverTsx).toContain("lg: 'h-[280px] w-[210px] bg-white object-cover'")
     expect(detailTsx).toContain('top-[24px] left-[54px]')
     expect(detailTsx).toContain('h-[280px] w-[210px]')
+    expect(detailTsx).toContain('top-[86px] left-[296px] h-[218px] w-[360px]')
+    expect(detailTsx).toContain('right-[16px] bottom-[40px]')
     expect(detailTsx).toContain('!w-[240px]')
     expect(detailTsx).toContain('!h-[48px]')
     expect(detailTsx).toContain('top-[8px] left-[178px] h-[24px] w-[24px]')
