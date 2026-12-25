@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMachine } from '@xstate/react'
 import { memo, useRef, useState } from 'react'
-import { useOutletContext, useSearchParams } from 'react-router-dom'
+import { useLocation, useOutletContext, useSearchParams } from 'react-router-dom'
 import {
   BOOK_SEARCH_PAGE_SIZE,
   BookListItem,
@@ -69,6 +69,8 @@ const SearchBookRow = memo(function SearchBookRow({
 })
 
 export function BookSearchPage() {
+  // 검색어와 조건이 같아도 다시 제출하면 새 방문 기록에서 입력을 시작한다.
+  const { key: searchEntryKey } = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [history, setHistory] = useState(() => readSearchHistory())
   const favorites = useFavorites()
@@ -154,7 +156,7 @@ export function BookSearchPage() {
           도서 검색
         </h1>
         <SearchForm
-          key={condition?.query ?? ''}
+          key={searchEntryKey}
           initialQuery={condition?.query ?? ''}
           onSearch={runSearch}
           onFocus={() => send({ type: 'FOCUS' })}
