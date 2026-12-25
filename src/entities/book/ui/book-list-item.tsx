@@ -34,7 +34,7 @@ export function BookListItem({
   return (
     <article className="box-border">
       {isExpanded ? (
-        <div id={detailId}>
+        <div id={detailId} className="min-[768px]:@container/detail">
           <BookDetail
             book={book}
             favoriteSlot={favoriteSlot}

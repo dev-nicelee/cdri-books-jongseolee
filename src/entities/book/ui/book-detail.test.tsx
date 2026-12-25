@@ -21,6 +21,49 @@ const discounted: Book = {
 }
 
 describe('book accordion', () => {
+  it.each([discounted.salePrice, null])(
+    'AC-DETAILWIDTH-001: intro and prices use separate grid rows at limited width (sale %s)',
+    (salePrice) => {
+      render(<BookListItem book={{ ...discounted, salePrice }} expanded />)
+      const panel = screen.getByTestId('book-detail')
+      const compact = '@max-[928px]/detail:'
+      expect(panel.parentElement).toHaveClass('min-[768px]:@container/detail')
+      expect(panel).toHaveClass(compact + 'grid', compact + 'h-auto')
+      const intro = screen.getByText(discounted.contents)
+      expect(intro.parentElement).toHaveClass(compact + 'static', compact + 'col-span-2')
+      expect(intro).toHaveClass(compact + 'h-auto')
+      const prices = screen.getByText('원가').parentElement?.parentElement
+      expect(prices).toHaveClass(compact + 'flex', compact + 'flex-col')
+      const labels = screen.getAllByText(/^(원가|할인가)$/)
+      expect(labels).toHaveLength(salePrice === null ? 1 : 2)
+      for (const label of labels) {
+        expect(label.parentElement).toHaveClass(compact + 'static')
+        expect(prices).toContainElement(label)
+      }
+    },
+  )
+
+  it('AC-DETAILWIDTH-002: long text keeps both actions available after expansion', async () => {
+    const user = userEvent.setup()
+    const title = '긴 제목 '.repeat(12).trim()
+    const contents = '책을 소개하는 문장입니다. '.repeat(30).trim()
+    render(<BookListItem book={{ ...discounted, title, contents }} />)
+    const toggle = () => screen.getByRole('button', { name: title + ' 상세보기' })
+    await user.click(toggle())
+    expect(screen.getByRole('heading', { name: title })).toHaveClass(
+      '@max-[928px]/detail:whitespace-normal',
+    )
+    expect(screen.getByText(contents)).toBeInTheDocument()
+    const buy = screen.getByRole('link', { name: '구매하기' })
+    expect(buy).toHaveClass('@max-[928px]/detail:static')
+    expect(buy).toHaveAttribute('href', discounted.url)
+    expect(buy).toHaveAttribute('target', '_blank')
+    expect(buy.getAttribute('rel')).toContain('noopener')
+    expect(buy.getAttribute('rel')).toContain('noreferrer')
+    await user.click(toggle())
+    expect(screen.queryByTestId('book-detail')).not.toBeInTheDocument()
+  })
+
   it('AC-ACC-001: expands and collapses the selected book', async () => {
     const user = userEvent.setup()
     render(<BookListItem book={discounted} />)
