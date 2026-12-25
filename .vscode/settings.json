@@ -1,0 +1,4 @@
+{
+  "tailwindCSS.classFunctions": ["tv"],
+  "tailwindCSS.experimental.configFile": "src/app/styles/global.css"
+}

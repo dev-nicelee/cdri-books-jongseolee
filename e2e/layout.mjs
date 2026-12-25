@@ -107,7 +107,7 @@ test('AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003 검색, 기록, 찜과 포
   const trigger = await size(action, 72, 35)
   assert.equal(trigger.x - field.x, 496)
   assert.equal(trigger.y - origin.y, 61)
-  await css(action, { color: 'rgb(141, 148, 160)', borderRadius: '8px', backgroundColor: white })
+  await css(action, { color: 'rgb(141, 148, 160)', borderRadius: '8px', backgroundColor: white, fontSize: '14px', lineHeight: '14px', minHeight: '35px', padding: '5px 10px' })
   await css(form, { backgroundColor: gray, borderRadius: '100px' })
   await css(input, { padding: '0px', fontSize: '16px', fontWeight: '500' })
   const icon = await size(form.locator('svg'), 30, 30)
@@ -182,8 +182,9 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
     const toggle = row.getByRole('button', { name: / 상세보기$/ })
     await size(buy, 115, 48)
     await size(toggle, 115, 48)
-    await css(buy, { backgroundColor: primary, color: white })
-    await css(toggle, { backgroundColor: gray, color: 'rgb(53, 60, 73)' })
+    // AC-TVBUTTON-003. 크기와 색상, 패딩이 병합 후에도 독립적으로 적용된다.
+    await css(buy, { backgroundColor: primary, color: white, padding: '0px', fontSize: '16px', lineHeight: '16px' })
+    await css(toggle, { backgroundColor: gray, color: muted })
     const heart = button(row, book.title + ' 찜하기')
     await css(heart.locator('path'), { fill: white, fillRule: 'evenodd' })
     await buy.focus()
@@ -193,6 +194,10 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
     const saved = button(row, book.title + ' 찜 해제')
     await css(saved.locator('path'), { fill: 'rgb(232, 65, 24)', strokeWidth: '2px' })
     for (const expanded of [false, true]) {
+      await css(toggle, {
+        padding: expanded ? '13px 0px 0px 20px' : '16px 0px 0px 20px',
+        lineHeight: expanded ? '22px' : '16px', fontSize: '16px', fontWeight: '500', color: muted,
+      })
       const arrow = await size(toggle.locator('svg'), 14, 8)
       const target = await box(toggle)
       assert.deepEqual([arrow.x - target.x, arrow.y - target.y], [84, expanded ? 21 : 22])
@@ -204,6 +209,7 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
         const cover = await coverAndHeart(row, true, i !== 0)
         assert.deepEqual([cover.x - panel.x, cover.y - panel.y], [54, 24])
         await size(buy, 240, 48)
+        await css(buy, { fontSize: '16px', lineHeight: '24px', padding: '13px 20px', color: white })
         await css(text(row, '원가'), { fontSize: '10px', fontWeight: '500', color: 'rgb(141, 148, 160)' })
         await css(text(row, '16,000원'), { textDecorationLine: book.sale_price > 0 ? 'line-through' : 'none' })
         assert.equal(await text(row, '할인가').count(), Number(book.sale_price > 0))

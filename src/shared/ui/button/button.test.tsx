@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { Button } from './button'
+import { Button, type ButtonSize, type ButtonVariant } from './button'
 
 describe('Button', () => {
   it('AC-UI-004: renders four variants, ignores clicks when disabled, and shows loading', async () => {
@@ -55,5 +55,66 @@ describe('Button', () => {
     expect(link.tagName).toBe('A')
     expect(link).toHaveAttribute('href', 'https://example.com/book')
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+})
+
+describe('AC-TVBUTTON-001/002 버튼 선택지와 키보드 동작', () => {
+  it('4개 모양과 3개 크기를 조합하고 기본 속성을 유지한다', () => {
+    const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost']
+    const sizes: ButtonSize[] = ['sm', 'md', 'lg']
+    render(variants.flatMap(variant => sizes.map(size => (
+      <Button variant={variant} size={size} key={variant + size}>{variant} {size}</Button>
+    ))))
+    expect(screen.getAllByRole('button')).toHaveLength(12)
+    expect(screen.getByRole('button', { name: 'primary md' })).toHaveAttribute('type', 'button')
+    // @ts-expect-error 정의에 없는 variant
+    void <Button variant="accent">오류</Button>
+    // @ts-expect-error 정의에 없는 size
+    void <Button size="xl">오류</Button>
+    // @ts-expect-error 일반 버튼은 링크 전용 속성을 받을 수 없다.
+    void <Button target="_blank">오류</Button>
+  })
+
+  it('버튼과 외부 링크를 순서대로 탐색하고 Enter로 한 번씩 실행한다', async () => {
+    const user = userEvent.setup()
+    const click = vi.fn()
+    const follow = vi.fn()
+    render(<>
+      <Button onClick={click}>검색</Button>
+      <Button href="/buy" target="_blank" rel="opener" onClick={event => {
+        event.preventDefault()
+        follow()
+      }}>구매</Button>
+    </>)
+    await user.tab()
+    expect(screen.getByRole('button')).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(click).toHaveBeenCalledOnce()
+    await user.tab()
+    const link = screen.getByRole('link')
+    expect(link).toHaveFocus()
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    await user.keyboard('{Enter}')
+    expect(follow).toHaveBeenCalledOnce()
+  })
+
+  it.each(['disabled', 'loading'])('%s 링크는 클릭과 키보드 사용을 막는다', async state => {
+    const user = userEvent.setup()
+    const follow = vi.fn()
+    render(<>
+      <Button href="/buy" disabled={state === 'disabled'} loading={state === 'loading'} onClick={follow}>
+        구매
+      </Button>
+      <Button>다음</Button>
+    </>)
+    const link = screen.getByText('구매').closest('a')
+    expect(link).toHaveAttribute('aria-disabled', 'true')
+    expect(link).not.toHaveAttribute('href')
+    if (state === 'loading') expect(link).toHaveAttribute('aria-busy', 'true')
+    await user.click(screen.getByText('구매'))
+    await user.tab()
+    expect(screen.getByRole('button')).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(follow).not.toHaveBeenCalled()
   })
 })
