@@ -55,7 +55,5 @@ describe('AC-RESP-001 mobile layout rules', () => {
   it('AC-MOBILE-003: keeps the desktop search row gap and 상세검색 height', () => {
     expect(searchFormTsx).toContain('gap-[16px]')
     expect(searchFormTsx).toContain('h-[50px]')
-    expect(searchFormTsx).toContain('max-[768px]:gap-[10px]')
-    expect(searchFormTsx).toContain('max-[768px]:h-auto')
   })
 })

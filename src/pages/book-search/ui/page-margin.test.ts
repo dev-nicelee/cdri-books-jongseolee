@@ -34,9 +34,9 @@ describe('search and favorites page margins', () => {
     expect(favoritesPageTsx).not.toContain('min-[1920px]:')
   })
 
-  it('AC-MARGIN-003: keeps a 36px gap between the count line and the first list row on both pages', () => {
-    expect(searchPageTsx).toContain('className="mt-[36px]"')
-    expect(favoritesPageTsx).toContain('className="mt-[36px]"')
+  it('AC-MARGIN-003: keeps the 36px desktop gap and a compact mobile gap on both pages', () => {
+    expect(searchPageTsx).toContain('className="mt-[36px] max-[768px]:mt-2"')
+    expect(favoritesPageTsx).toContain('className="mt-[36px] max-[768px]:mt-2"')
     expect(searchPageTsx).toContain('gap-[120px]')
   })
 

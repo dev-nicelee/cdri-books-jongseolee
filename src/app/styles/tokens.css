@@ -74,6 +74,26 @@
   --radius-8: 8px;
 }
 
+/* 모바일에서도 각 화면이 같은 글자 위계와 줄 간격을 공유한다. */
+@media (width < 768px) {
+  :root {
+    --font-title1-size: 20px;
+    --font-title2-size: 18px;
+    --font-title3-size: 15px;
+    --font-title3-line: 21px;
+    --font-body1-size: 15px;
+    --font-body2-size: 13px;
+    --font-body2-line: 18px;
+    --font-caption-size: 14px;
+    --font-caption-line: 20px;
+    --font-body-regular-size: 14px;
+    --font-body-regular-line: 20px;
+    --font-h3-size: 16px;
+    --font-h3-line: 22px;
+    --font-original-size: 15px;
+  }
+}
+
 /* Tailwind v4 theme maps the same Figma tokens so utilities stay in sync
    with the :root variables. */
 @theme {
