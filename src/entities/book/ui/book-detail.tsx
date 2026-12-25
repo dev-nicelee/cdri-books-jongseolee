@@ -25,12 +25,12 @@ export function BookDetail({
   // 이보다 좁으면 가격과 구매 버튼이 소개 아래의 별도 행을 쓴다.
   return (
     <div
-      className="relative box-border h-[344px] w-full border-b border-divider bg-white max-[768px]:flex max-[768px]:h-auto max-[768px]:flex-col max-[768px]:gap-[var(--space-16)] max-[768px]:p-[var(--space-16)]
-        @max-[928px]/detail:grid @max-[928px]/detail:h-auto @max-[928px]/detail:grid-cols-[210px_minmax(0,1fr)_240px] @max-[928px]/detail:gap-x-[var(--space-24)] @max-[928px]/detail:gap-y-[var(--space-16)] @max-[928px]/detail:px-[var(--space-16)] @max-[928px]/detail:py-[var(--space-24)]"
+      className="relative box-border h-[344px] w-full border-b border-divider bg-white max-tablet:flex max-tablet:h-auto max-tablet:flex-col max-tablet:gap-[var(--space-16)] max-tablet:p-[var(--space-16)]
+        @max-detail/detail:grid @max-detail/detail:h-auto @max-detail/detail:grid-cols-[210px_minmax(0,1fr)_240px] @max-detail/detail:gap-x-[var(--space-24)] @max-detail/detail:gap-y-[var(--space-16)] @max-detail/detail:px-[var(--space-16)] @max-detail/detail:py-[var(--space-24)]"
       data-testid="book-detail"
     >
-      <div className="absolute top-[24px] left-[54px] h-[280px] w-[210px] max-[768px]:relative max-[768px]:top-auto max-[768px]:left-auto max-[768px]:mx-auto max-[768px]:self-center
-        @max-[928px]/detail:relative @max-[928px]/detail:inset-auto @max-[928px]/detail:row-span-3">
+      <div className="absolute top-[24px] left-[54px] h-[280px] w-[210px] max-tablet:relative max-tablet:top-auto max-tablet:left-auto max-tablet:mx-auto max-tablet:self-center
+        @max-detail/detail:relative @max-detail/detail:inset-auto @max-detail/detail:row-span-3">
         <BookCover src={book.thumbnail} alt={`${book.title} 큰 표지`} size="lg" />
         {favoriteSlot ? (
           <div className="absolute top-[8px] left-[178px] h-[24px] w-[24px]">
@@ -38,24 +38,24 @@ export function BookDetail({
           </div>
         ) : null}
       </div>
-      <div className="absolute top-[44px] left-[296px] flex max-w-[calc(100%-296px-16px-115px-16px)] min-w-0 items-center gap-[var(--space-16)] max-[768px]:static max-[768px]:max-w-full max-[768px]:flex-wrap
-        @max-[928px]/detail:static @max-[928px]/detail:col-span-2 @max-[928px]/detail:min-h-[48px] @max-[928px]/detail:max-w-none @max-[928px]/detail:flex-wrap @max-[928px]/detail:gap-y-[var(--space-4)] @max-[928px]/detail:pr-[131px]">
-        <h3 className="m-0 min-w-0 overflow-hidden text-[length:var(--font-h3-size)] font-[number:var(--font-weight-bold)] leading-[var(--font-h3-line)] text-ellipsis whitespace-nowrap text-title max-[768px]:overflow-visible max-[768px]:text-clip max-[768px]:whitespace-normal wrap-anywhere
-          @max-[928px]/detail:whitespace-normal">
+      <div className="absolute top-[44px] left-[296px] flex max-w-[calc(100%-296px-16px-115px-16px)] min-w-0 items-center gap-[var(--space-16)] max-tablet:static max-tablet:max-w-full max-tablet:flex-wrap
+        @max-detail/detail:static @max-detail/detail:col-span-2 @max-detail/detail:min-h-[48px] @max-detail/detail:max-w-none @max-detail/detail:flex-wrap @max-detail/detail:gap-y-[var(--space-4)] @max-detail/detail:pr-[131px]">
+        <h3 className="m-0 min-w-0 overflow-hidden text-[length:var(--font-h3-size)] font-[number:var(--font-weight-bold)] leading-[var(--font-h3-line)] text-ellipsis whitespace-nowrap text-title max-tablet:overflow-visible max-tablet:text-clip max-tablet:whitespace-normal wrap-anywhere
+          @max-detail/detail:whitespace-normal">
           {book.title}
         </h3>
-        <p className="m-0 flex-none overflow-hidden text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-ellipsis whitespace-nowrap text-subtitle max-[768px]:overflow-visible max-[768px]:text-clip max-[768px]:whitespace-normal wrap-anywhere max-[768px]:max-w-full
-          @max-[928px]/detail:max-w-full @max-[928px]/detail:whitespace-normal">
+        <p className="m-0 flex-none overflow-hidden text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-ellipsis whitespace-nowrap text-subtitle max-tablet:overflow-visible max-tablet:text-clip max-tablet:whitespace-normal wrap-anywhere max-tablet:max-w-full
+          @max-detail/detail:max-w-full @max-detail/detail:whitespace-normal">
           {book.authors.join(', ')}
         </p>
       </div>
-      <div className="absolute top-[86px] left-[296px] h-[218px] w-[360px] max-[768px]:static max-[768px]:h-auto max-[768px]:w-full
-        @max-[928px]/detail:static @max-[928px]/detail:col-span-2 @max-[928px]/detail:h-auto @max-[928px]/detail:w-full">
+      <div className="absolute top-[86px] left-[296px] h-[218px] w-[360px] max-tablet:static max-tablet:h-auto max-tablet:w-full
+        @max-detail/detail:static @max-detail/detail:col-span-2 @max-detail/detail:h-auto @max-detail/detail:w-full">
         <p className="m-0 text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-bold)] leading-[26px] text-title">
           책 소개
         </p>
-        <p className="mt-[12px] mb-0 h-[180px] overflow-hidden text-[length:var(--font-intro-size)] font-[number:var(--font-small-weight)] leading-[var(--font-intro-line)] text-title max-[768px]:h-auto wrap-anywhere
-          @max-[928px]/detail:h-auto">
+        <p className="mt-[12px] mb-0 h-[180px] overflow-hidden text-[length:var(--font-intro-size)] font-[number:var(--font-small-weight)] leading-[var(--font-intro-line)] text-title max-tablet:h-auto wrap-anywhere
+          @max-detail/detail:h-auto">
           {book.contents}
         </p>
       </div>
@@ -63,7 +63,7 @@ export function BookDetail({
         type="button"
         variant="secondary"
         size="lg"
-        className="absolute top-[26px] right-[16px] !h-[48px] !w-[115px] !items-start !justify-start !gap-0 !pt-[13px] !pr-0 !pb-0 !pl-[20px] !leading-[22px] text-text max-[768px]:relative max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end max-[768px]:w-23! max-[768px]:pl-3!"
+        className="absolute top-[26px] right-[16px] !h-[48px] !w-[115px] !items-start !justify-start !gap-0 !pt-[13px] !pr-0 !pb-0 !pl-[20px] !leading-[22px] text-text max-tablet:relative max-tablet:top-auto max-tablet:right-auto max-tablet:bottom-auto max-tablet:left-auto max-tablet:self-end max-tablet:w-23! max-tablet:pl-3!"
         aria-expanded="true"
         aria-controls={detailId}
         aria-label={`${book.title} 상세보기`}
@@ -72,9 +72,9 @@ export function BookDetail({
         상세보기
         <DetailChevron expanded />
       </Button>
-      <div className="contents @max-[928px]/detail:flex @max-[928px]/detail:flex-col @max-[928px]/detail:justify-center @max-[928px]/detail:gap-[var(--space-8)]">
-        <p className="absolute right-[20px] bottom-[150px] m-0 flex flex-row items-center justify-end gap-[var(--space-8)] max-[768px]:static max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end
-          @max-[928px]/detail:static">
+      <div className="contents @max-detail/detail:flex @max-detail/detail:flex-col @max-detail/detail:justify-center @max-detail/detail:gap-[var(--space-8)]">
+        <p className="absolute right-[20px] bottom-[150px] m-0 flex flex-row items-center justify-end gap-[var(--space-8)] max-tablet:static max-tablet:top-auto max-tablet:right-auto max-tablet:bottom-auto max-tablet:left-auto max-tablet:self-end
+          @max-detail/detail:static">
           <span className="text-right text-[length:var(--font-small-size)] font-[number:var(--font-weight-medium)] leading-[22px] text-subtitle">
             원가
           </span>
@@ -89,8 +89,8 @@ export function BookDetail({
           </span>
         </p>
         {hasDiscount ? (
-          <p className="absolute right-[20px] bottom-[116px] m-0 flex flex-row items-center justify-end gap-[var(--space-8)] max-[768px]:static max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:self-end
-            @max-[928px]/detail:static">
+          <p className="absolute right-[20px] bottom-[116px] m-0 flex flex-row items-center justify-end gap-[var(--space-8)] max-tablet:static max-tablet:top-auto max-tablet:right-auto max-tablet:bottom-auto max-tablet:left-auto max-tablet:self-end
+            @max-detail/detail:static">
             <span className="text-right text-[length:var(--font-small-size)] font-[number:var(--font-weight-medium)] leading-[22px] text-subtitle">
               할인가
             </span>
@@ -105,8 +105,8 @@ export function BookDetail({
         target="_blank"
         variant="primary"
         size="lg"
-        className="absolute right-[16px] bottom-[40px] !h-[48px] !w-[240px] !px-[20px] !py-[13px] !text-[length:var(--font-caption-size)] !font-[number:var(--font-weight-medium)] !leading-[var(--font-body-regular-line)] max-[768px]:static max-[768px]:top-auto max-[768px]:right-auto max-[768px]:bottom-auto max-[768px]:left-auto max-[768px]:!w-full max-[768px]:self-stretch
-          @max-[928px]/detail:static @max-[928px]/detail:self-center"
+        className="absolute right-[16px] bottom-[40px] !h-[48px] !w-[240px] !px-[20px] !py-[13px] !text-[length:var(--font-caption-size)] !font-[number:var(--font-weight-medium)] !leading-[var(--font-body-regular-line)] max-tablet:static max-tablet:top-auto max-tablet:right-auto max-tablet:bottom-auto max-tablet:left-auto max-tablet:!w-full max-tablet:self-stretch
+          @max-detail/detail:static @max-detail/detail:self-center"
       >
         구매하기
       </Button>

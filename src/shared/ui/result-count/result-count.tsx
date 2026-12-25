@@ -6,7 +6,7 @@ type ResultCountProps = {
 export function ResultCount({ label, count }: ResultCountProps) {
   return (
     <p
-      className="m-0 flex items-start gap-[var(--space-16)] text-[length:var(--font-body-regular-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-body-regular-line)] text-title"
+      className="m-0 flex items-start gap-4 text-body-regular text-title"
       aria-live="polite"
     >
       <span>{label}</span>{' '}

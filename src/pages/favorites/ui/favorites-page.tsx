@@ -64,7 +64,7 @@ export function FavoritesPage() {
           <EmptyState message="찜한 책이 없습니다." />
         </div>
       ) : (
-        <div className="mt-[36px] max-[768px]:mt-2">
+        <div className="mt-[36px] max-tablet:mt-2">
           {visibleFavorites.map((book) => (
             <FavoriteBookRow
               key={book.id}

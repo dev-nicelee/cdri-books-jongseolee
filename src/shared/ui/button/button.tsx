@@ -37,9 +37,9 @@ const variantClass: Record<ButtonVariant, string> = {
 }
 
 const sizeClass: Record<ButtonSize, string> = {
-  sm: 'min-h-[32px] px-[var(--space-12)] text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)]',
-  md: 'min-h-[36px] px-[var(--space-16)] text-[length:var(--font-body2-size)] font-[number:var(--font-body2-weight)] leading-[var(--font-body2-line)]',
-  lg: 'max-[768px]:h-10! max-[768px]:min-h-10 max-[768px]:items-center! max-[768px]:py-0! min-h-[48px] px-[var(--space-20)] text-[length:var(--font-caption-size)] font-[number:var(--font-caption-weight)] leading-[var(--font-caption-line)]',
+  sm: 'min-h-control-sm px-3 text-caption',
+  md: 'min-h-control-md px-4 text-body2',
+  lg: 'max-tablet:h-10! max-tablet:min-h-10 max-tablet:items-center! max-tablet:py-0! min-h-control-lg px-5 text-caption',
 }
 
 function cx(...values: Array<string | false | undefined>) {
@@ -58,7 +58,7 @@ export function Button(props: ButtonProps) {
 
   const isDisabled = disabled || loading
   const classes = cx(
-    'inline-flex cursor-pointer items-center justify-center gap-[var(--space-8)] rounded-8 border font-medium leading-[var(--font-caption-line)] disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-8 border disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     variantClass[variant],
     sizeClass[size],
     className,
