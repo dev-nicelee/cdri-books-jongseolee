@@ -21,7 +21,7 @@ function createDocument(index: number) {
   }
 }
 
-function pageResponse(page: number, total: number) {
+function pageResponse(page: number, total: number, prefix = '') {
   const start = (page - 1) * 10
   const remaining = Math.max(total - start, 0)
   const count = Math.min(10, remaining)
@@ -35,9 +35,10 @@ function pageResponse(page: number, total: number) {
         pageable_count: total,
         is_end: lastPage,
       },
-      documents: Array.from({ length: count }, (_, index) =>
-        createDocument(start + index + 1),
-      ),
+      documents: Array.from({ length: count }, (_, index) => {
+        const book = createDocument(start + index + 1)
+        return { ...book, title: prefix + book.title }
+      }),
     }),
   }
 }
@@ -47,6 +48,46 @@ afterEach(() => {
 })
 
 describe('search infinite scroll', () => {
+  it.each([10, 20])(
+    'AC-REFETCH-001 AC-REFETCH-002 AC-REFETCH-003: resumes at the visible list end after refreshing to %i results',
+    async (total) => {
+      const user = userEvent.setup()
+      let finishRefresh: (() => void) | undefined
+      const refresh = new Promise<ReturnType<typeof pageResponse>>((resolve) => {
+        finishRefresh = () => resolve(pageResponse(1, total, '갱신된 '))
+      })
+      const fetchMock = vi
+        .fn<(url: string) => Promise<ReturnType<typeof pageResponse>>>()
+        .mockResolvedValueOnce(pageResponse(1, 20))
+        .mockReturnValueOnce(refresh)
+        .mockResolvedValueOnce(pageResponse(2, total))
+      vi.stubGlobal('fetch', fetchMock)
+
+      const { queryClient } = renderApp('/?query=테스트')
+      expect(await screen.findByText('테스트 책 1')).toBeInTheDocument()
+      await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+      await queryClient.invalidateQueries()
+      await user.click(screen.getByRole('link', { name: '도서 검색' }))
+      expect(screen.getByText('테스트 책 1')).toBeInTheDocument()
+      triggerLoadMore()
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+
+      finishRefresh?.()
+      expect(await screen.findByText('갱신된 테스트 책 1')).toBeInTheDocument()
+      // 다시 관찰할 때도 목록 끝이 화면 안에 있으면 브라우저가 교차를 알린다.
+      triggerLoadMore()
+      triggerLoadMore()
+      if (total === 20) {
+        expect(await screen.findByText('테스트 책 20')).toBeInTheDocument()
+      }
+      expect(screen.getAllByRole('article')).toHaveLength(total)
+      const pages = fetchMock.mock.calls.map(([url]) =>
+        new URL(url, 'http://localhost').searchParams.get('page'),
+      )
+      expect(pages).toEqual(total === 20 ? ['1', '1', '2'] : ['1', '1'])
+    },
+  )
+
   it('AC-PAGE-002: shows the first 10 results and appends the next 10 at the list end', async () => {
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const page = Number(new URL(input, 'http://localhost').searchParams.get('page'))
@@ -160,7 +201,7 @@ describe('search infinite scroll', () => {
     expect(screen.queryByText('테스트 책 1')).not.toBeInTheDocument()
   })
 
-  it('retries the next page after a load-more failure', async () => {
+  it('AC-REFETCH-003: retries the next page after a load-more failure', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const page = Number(new URL(input, 'http://localhost').searchParams.get('page'))
@@ -186,5 +227,7 @@ describe('search infinite scroll', () => {
 
     await user.click(screen.getByRole('button', { name: '다시 시도' }))
     expect(await screen.findByText('테스트 책 11')).toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    expect(fetchMock.mock.calls[2]?.[0]).toContain('page=2')
   })
 })
