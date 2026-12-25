@@ -75,7 +75,7 @@ export function Button(props: ButtonProps) {
     <>
       {loading ? (
         <span
-          className="h-[14px] w-[14px] animate-[button-spin_0.7s_linear_infinite] rounded-full border-2 border-current border-r-transparent"
+          className="size-3.5 animate-button-spin rounded-full border-2 border-current border-r-transparent"
           aria-hidden="true"
           data-testid="button-spinner"
         />

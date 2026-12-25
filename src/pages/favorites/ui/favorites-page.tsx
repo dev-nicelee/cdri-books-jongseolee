@@ -55,16 +55,16 @@ export function FavoritesPage() {
 
   return (
     <section className="flex w-full flex-col">
-      <h1 className="mt-0 mb-[var(--space-16)] text-[length:var(--font-title2-size)] font-[number:var(--font-title2-weight)] leading-[var(--font-title2-line)] text-heading">
+      <h1 className="mt-0 mb-4 text-title2 text-heading">
         내가 찜한 책
       </h1>
       <ResultCount label="찜한 책" count={favorites.favorites.length} />
       {favorites.favorites.length === 0 ? (
-        <div className="mt-[93px] flex justify-center">
+        <div className="mt-23.25 flex justify-center">
           <EmptyState message="찜한 책이 없습니다." />
         </div>
       ) : (
-        <div className="mt-[36px] max-tablet:mt-2">
+        <div className="mt-9 max-tablet:mt-2">
           {visibleFavorites.map((book) => (
             <FavoriteBookRow
               key={book.id}

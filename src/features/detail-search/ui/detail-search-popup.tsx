@@ -150,7 +150,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     <div
       ref={dialogRef}
       id="detail-search-dialog"
-      className="absolute top-full left-1/2 z-[3] box-border h-[160px] w-[360px] -translate-x-1/2 rounded-[8px] bg-white px-[24px] py-[36px] antialiased contain-paint shadow-[0px_4px_14px_6px_rgba(151,151,151,0.15)] mt-[8.11px] ml-[2px]"
+      className="absolute top-full left-1/2 z-3 box-border h-40 w-90 -translate-x-1/2 rounded-8 bg-white px-6 py-9 contain-paint shadow-popup mt-2.25 ml-0.5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="detail-search-title"
@@ -161,7 +161,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
       </h2>
       <button
         type="button"
-        className="absolute top-[8px] right-[8px] inline-flex h-[20px] w-[20px] cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ui-gray focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
+        className="absolute top-2 right-2 inline-flex size-5 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ui-gray focus-visible:rounded-4 focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2"
         aria-label="상세 검색 닫기"
         onClick={onClose}
       >
@@ -173,13 +173,13 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         </svg>
       </button>
       <form
-        className="flex w-[312px] flex-col gap-[16px]"
+        className="flex w-78 flex-col gap-4"
         autoComplete="off"
         onSubmit={handleSubmit}
       >
-        <div className="flex h-[36px] w-[312px] items-stretch gap-[4px]">
+        <div className="flex h-control-md w-78 items-stretch gap-1">
           <div
-            className="relative z-[2] h-[36px] w-[100px] flex-none"
+            className="relative z-2 h-control-md w-25 flex-none"
             onBlur={(event) => {
               const next = event.relatedTarget
               if (next instanceof Node && event.currentTarget.contains(next)) {
@@ -191,7 +191,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
             <button
               ref={selectRef}
               type="button"
-              className="box-border flex h-[36px] w-[100px] cursor-pointer items-center justify-between border-0 border-b border-divider bg-transparent pt-px pr-[4px] pb-0 pl-[8px] text-[14px] leading-[20px] font-bold text-title focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
+              className="box-border flex h-control-md w-25 cursor-pointer items-center justify-between border-0 border-b border-divider bg-transparent pt-px pr-1 pb-0 pl-2 text-body2-bold leading-5 text-title focus-visible:rounded-4 focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2"
               role="combobox"
               aria-label="검색 조건"
               aria-expanded={menu !== null}
@@ -205,7 +205,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
             >
               <span className="relative top-px">{selectedLabel}</span>
               <svg
-                className="inline-flex h-[20px] w-[20px] flex-none text-ui-gray"
+                className="inline-flex size-5 flex-none text-ui-gray"
                 viewBox="0 0 20 20"
                 width="20"
                 height="20"
@@ -220,7 +220,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
             {menu ? (
               <ul
                 id="detail-search-options"
-                className="absolute top-[42px] left-0 z-[4] box-border m-0 h-[60px] w-[100px] list-none overflow-hidden bg-white p-0 shadow-[0px_0px_4px_rgba(0,0,0,0.25)]"
+                className="absolute top-10.5 left-0 z-4 box-border m-0 h-15 w-25 list-none overflow-hidden bg-white p-0 shadow-menu"
                 role="listbox"
                 aria-label="검색 조건"
               >
@@ -229,7 +229,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
                     <button
                       type="button"
                       id={`detail-option-${option.value}`}
-                      className="box-border flex h-[30px] w-[100px] cursor-pointer items-center border-0 bg-transparent px-[8px] text-left text-[14px] leading-[22px] font-medium text-subtitle aria-selected:rounded-[4px] aria-selected:outline-2 aria-selected:outline-primary aria-selected:outline-offset-[-2px]"
+                      className="box-border flex h-7.5 w-25 cursor-pointer items-center border-0 bg-transparent px-2 text-left text-caption-medium text-subtitle aria-selected:rounded-4 aria-selected:outline-2 aria-selected:outline-primary aria-selected:-outline-offset-2"
                       role="option"
                       tabIndex={-1}
                       aria-selected={activeOption === option}
@@ -243,10 +243,11 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
               </ul>
             ) : null}
           </div>
-          <label className="flex h-[36px] w-[208px] flex-none">
+          <label className="flex h-control-md w-52 flex-none">
             <span className="sr-only">상세 검색어</span>
+            {/* Figma 입력 글자의 시작점과 단어 간격. 9.5px로 반올림하면 1배율에서 획이 이동한다. */}
             <input
-              className="box-border h-[36px] w-[208px] border-0 border-b border-primary bg-transparent pt-[2px] pr-0 pb-0 pl-[9.45px] text-[length:var(--font-caption-medium-size)] font-[number:var(--font-weight-medium)] leading-[var(--font-caption-medium-line)] text-title placeholder:text-[14px] placeholder:leading-[22px] placeholder:font-medium placeholder:text-subtitle placeholder:[word-spacing:-0.25px] focus-visible:outline-none"
+              className="box-border h-control-md w-52 border-0 border-b border-primary bg-transparent pt-0.5 pr-0 pb-0 pl-[9.45px] text-caption-medium text-title placeholder:text-subtitle placeholder:[word-spacing:-0.25px] focus-visible:outline-none"
               autoComplete="off"
               value={query}
               placeholder="검색어 입력"

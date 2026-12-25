@@ -138,11 +138,11 @@ export function BookSearchPage() {
 
   return (
     <section
-      className="flex w-full flex-col gap-[var(--space-24)]"
+      className="flex w-full flex-col gap-6"
       data-search-state={searchState}
     >
-      <div className="flex min-h-[102.9px] w-[568px] max-w-full flex-col gap-[28.9px] max-tablet:min-h-0 max-tablet:w-full max-tablet:gap-[var(--space-16)]">
-        <h1 className="m-0 text-left text-[length:var(--font-title2-size)] font-[number:var(--font-title2-weight)] leading-[var(--font-title2-line)] text-heading">
+      <div className="flex w-142 max-w-full flex-col gap-7 pb-px max-tablet:pb-0 max-tablet:w-full max-tablet:gap-4">
+        <h1 className="m-0 text-left text-title2 text-heading">
           도서 검색
         </h1>
         <SearchForm
@@ -192,7 +192,7 @@ export function BookSearchPage() {
         />
       ) : null}
       {showEmpty ? (
-        <div className="flex flex-col items-stretch gap-[120px] [&>:last-child]:self-center max-tablet:gap-20">
+        <div className="flex flex-col items-stretch gap-30 max-tablet:gap-20">
           <ResultCount label="도서 검색 결과" count={condition ? totalCount : 0} />
           <EmptyState message="검색된 결과가 없습니다." />
         </div>
@@ -200,7 +200,7 @@ export function BookSearchPage() {
       {condition && books.length > 0 ? (
         <div className="flex flex-col">
           <ResultCount label="도서 검색 결과" count={totalCount} />
-          <div className="mt-[36px] max-tablet:mt-2">
+          <div className="mt-9 max-tablet:mt-2">
             {books.map((book) => (
               <SearchBookRow
                 key={book.id}

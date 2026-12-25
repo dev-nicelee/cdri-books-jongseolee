@@ -13,6 +13,11 @@
   --radius-4: 4px;
   --radius-8: 8px;
   --radius-search: 100px;
+  --radius-panel: 24px;
+  --spacing-search: 50px;
+  --shadow-popup: 0 4px 14px 6px rgb(151 151 151 / 15%);
+  --shadow-menu: 0 0 4px rgb(0 0 0 / 25%);
+  --animate-button-spin: button-spin 0.7s linear infinite;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
 
@@ -73,18 +78,6 @@
   --font-original-size: 18px;
   --font-original-line: 26px;
 
-  --space-4: calc(var(--spacing) * 1);
-  --space-8: calc(var(--spacing) * 2);
-  --space-12: calc(var(--spacing) * 3);
-  --space-16: calc(var(--spacing) * 4);
-  --space-20: calc(var(--spacing) * 5);
-  --space-24: calc(var(--spacing) * 6);
-  --space-32: calc(var(--spacing) * 8);
-  --space-40: calc(var(--spacing) * 10);
-  --space-48: calc(var(--spacing) * 12);
-  --header-height: var(--spacing-header);
-  --content-max-width: var(--breakpoint-wide);
-
   @variant max-tablet {
     --font-title1-size: 20px;
     --font-title2-size: 18px;
@@ -106,7 +99,7 @@
 /* 크기, 행간, 굵기를 함께 적용하고 모바일 재정의는 사용 위치에서 해석한다. */
 @theme inline {
   --font-sans: var(--font-family-sans);
-  --spacing-content: var(--content-max-width);
+  --spacing-content: var(--breakpoint-wide);
 
   --text-title1: var(--font-title1-size);
   --text-title1--line-height: var(--font-title1-line);
