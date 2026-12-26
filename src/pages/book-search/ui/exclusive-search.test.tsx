@@ -85,7 +85,7 @@ describe('exclusive search', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
-  it('AC-EXCL-001: full search after detail search sends no target', async () => {
+  it('AC-EXCL-001 AC-SM-004 AC-SMFLOW-003: full search after detail search sends no target', async () => {
     const user = userEvent.setup()
     const fetchMock = stubSearch()
     const { router } = renderApp('/')
@@ -100,6 +100,8 @@ describe('exclusive search', () => {
       expect(router.state.location.search).toContain('target=person')
     })
 
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('target=person')
+
     const input = screen.getByPlaceholderText('검색어를 입력하세요')
     await user.clear(input)
     await user.type(input, '하루키{Enter}')
@@ -107,23 +109,31 @@ describe('exclusive search', () => {
     await waitFor(() => {
       expect(router.state.location.search).toBe('?query=%ED%95%98%EB%A3%A8%ED%82%A4')
     })
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
     const lastUrl = String(fetchMock.mock.calls.at(-1)?.[0])
     expect(lastUrl).not.toContain('target=')
   })
 
-  it('AC-EXCL-003: reload and back keep the search mode aligned with the URL', async () => {
+  it('AC-EXCL-003 AC-SMFLOW-004: reload and back keep the search mode aligned with the URL', async () => {
     const user = userEvent.setup()
-    stubSearch()
+    const fetchMock = stubSearch()
     const first = renderApp('/?query=하루키&target=person')
 
     expect(first.router.state.location.search).toContain('target=person')
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('target=person')
     first.unmount()
 
     const reloaded = renderApp('/?query=하루키&target=person')
     expect(reloaded.router.state.location.search).toContain('target=person')
 
-    await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
-    await reloaded.router.navigate(-1)
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+    expect(String(fetchMock.mock.calls[1]?.[0])).toContain('target=person')
+    await user.type(mainInput(), '{Enter}')
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
+    expect(reloaded.router.state.location.search).not.toContain('target=')
+    await act(() => reloaded.router.navigate(-1))
+    expect(mainInput()).toHaveValue('하루키')
     expect(reloaded.router.state.location.search).toContain('target=person')
     expect(reloaded.router.state.location.search).toContain('query=')
   })
