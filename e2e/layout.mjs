@@ -465,3 +465,28 @@ test('AC-RESTORE-004 찜 화면에서 돌아오면 펼친 책과 실제 스크�
   assert.equal(await main.evaluate(el => el.scrollTop), 510)
   assert.deepEqual(await box(toggle), before)
 })
+
+test('AC-SORDER-001~003 응답을 기다리지 않고 연속 검색해도 다음 입력과 기록이 남는다', async (t) => {
+  const words = ['봄', '여름', '가을', '겨울']
+  const page = await openPage(t, desktop, async p => {
+    await mockBooks(p, [documents[0]])
+    // 마지막 검색만 응답한다. 이전 요청은 검색 조건 변경 시 취소된다.
+    await p.route('**/api/books?*', route => {
+      const params = new URL(route.request().url()).searchParams
+      if (params.get('query') === words.at(-1)) return route.fallback()
+    })
+  })
+  const input = page.getByLabel('검색어', { exact: true })
+  for (const word of words) {
+    await input.fill(word)
+    await input.press('Enter')
+    await page.waitForURL(url => url.searchParams.get('query') === word, { timeout: 5000 })
+  }
+  await page.getByRole('article').waitFor()
+  assert.equal(await input.inputValue(), '겨울')
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('cdri-books.search-history')))
+  assert.deepEqual(saved, words.toReversed())
+  await page.reload()
+  await page.getByRole('article').waitFor()
+  assert.equal(await input.inputValue(), '겨울')
+})
