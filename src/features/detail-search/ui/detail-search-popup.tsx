@@ -8,11 +8,8 @@ import {
 import { Button } from '@/shared/ui'
 import { detailSearchMachine } from '../model/machine'
 import { DetailSearchSheet } from './detail-search-sheet'
-import {
-  DETAIL_SEARCH_OPTIONS,
-  toBookSearchTarget,
-  type DetailSearchField,
-} from '../model/target'
+import { DetailSearchFieldSelect } from './detail-search-field-select'
+import { toBookSearchTarget } from '../model/target'
 import type { BookSearchTarget } from '@/entities/book'
 
 type DetailSearchPopupProps = {
@@ -34,40 +31,6 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
   const menu = state.matches({ desktop: 'selectingField' })
   const [query, setQuery] = useState('')
   const selectRef = useRef<HTMLButtonElement>(null)
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const selectedLabel =
-    DETAIL_SEARCH_OPTIONS.find((option) => option.value === field)?.label ?? '제목'
-  const choices = DETAIL_SEARCH_OPTIONS.filter((option) => option.value !== field)
-  const activeOption =
-    activeIndex === null ? undefined : choices[activeIndex]
-
-  const closeMenu = () => {
-    send({ type: 'CLOSE_MENU' })
-    selectRef.current?.focus()
-  }
-
-  const chooseField = (value: DetailSearchField) => {
-    send({ type: 'CHOOSE', field: value })
-    selectRef.current?.focus()
-  }
-
-  const handleSelectKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault()
-      const step = event.key === 'ArrowDown' ? 1 : -1
-      send({ type: 'MOVE', step })
-      return
-    }
-
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      if (activeOption) {
-        chooseField(activeOption.value)
-      } else {
-        send({ type: 'MOVE', step: 1 })
-      }
-    }
-  }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -82,7 +45,8 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     if (event.key === 'Escape') {
       event.preventDefault()
       if (menu) {
-        closeMenu()
+        send({ type: 'CLOSE_MENU' })
+        selectRef.current?.focus()
         return
       }
       onClose()
@@ -93,12 +57,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
       return
     }
 
-    const dialog = dialogRef.current
-    if (!dialog) {
-      return
-    }
-
-    const focusable = getFocusable(dialog)
+    const focusable = getFocusable(event.currentTarget)
     const first = focusable[0]
     const last = focusable[focusable.length - 1]
     const active = document.activeElement
@@ -140,7 +99,6 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
   // SearchBox의 버튼 래퍼는 (496, 52.89), 팝업은 두 상태 모두 (354, 111)에서 시작한다.
   return (
     <div
-      ref={dialogRef}
       id="detail-search-dialog"
       className="absolute top-full left-1/2 z-3 box-border h-40 w-90 -translate-x-1/2 rounded-8 bg-white px-6 py-9 contain-paint shadow-popup mt-2.25 ml-0.5"
       role="dialog"
@@ -170,71 +128,13 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
         onSubmit={handleSubmit}
       >
         <div className="flex h-control-md w-78 items-stretch gap-1">
-          <div
-            className="relative z-2 h-control-md w-25 flex-none"
-            onBlur={(event) => {
-              const next = event.relatedTarget
-              if (next instanceof Node && event.currentTarget.contains(next)) {
-                return
-              }
-              send({ type: 'CLOSE_MENU' })
-            }}
-          >
-            <button
-              ref={selectRef}
-              type="button"
-              className="box-border flex h-control-md w-25 cursor-pointer items-center justify-between border-0 border-b border-divider bg-transparent pt-px pr-1 pb-0 pl-2 text-body2-bold leading-5 text-title focus-visible:rounded-4 focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2"
-              role="combobox"
-              aria-label="검색 조건"
-              aria-expanded={menu}
-              aria-controls={menu ? 'detail-search-options' : undefined}
-              aria-activedescendant={
-                activeOption ? `detail-option-${activeOption.value}` : undefined
-              }
-              aria-haspopup="listbox"
-              onClick={() => send({ type: menu ? 'CLOSE_MENU' : 'OPEN_MENU' })}
-              onKeyDown={handleSelectKeyDown}
-            >
-              <span className="relative top-px">{selectedLabel}</span>
-              <svg
-                className="inline-flex size-5 flex-none text-ui-gray"
-                viewBox="0 0 20 20"
-                width="20"
-                height="20"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5.5 8L9.25 11.75L13 8L14.5 8.75L9.25 14L4 8.75L5.5 8Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </button>
-            {menu ? (
-              <ul
-                id="detail-search-options"
-                className="absolute top-10.5 left-0 z-4 box-border m-0 h-15 w-25 list-none overflow-hidden bg-white p-0 shadow-menu"
-                role="listbox"
-                aria-label="검색 조건"
-              >
-                {choices.map((option) => (
-                  <li key={option.value} role="presentation">
-                    <button
-                      type="button"
-                      id={`detail-option-${option.value}`}
-                      className="box-border flex h-7.5 w-25 cursor-pointer items-center border-0 bg-transparent px-2 text-left text-caption-medium text-subtitle aria-selected:rounded-4 aria-selected:outline-2 aria-selected:outline-primary aria-selected:-outline-offset-2"
-                      role="option"
-                      tabIndex={-1}
-                      aria-selected={activeOption === option}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => chooseField(option.value)}
-                    >
-                      {option.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+          <DetailSearchFieldSelect
+            field={field}
+            menu={menu}
+            activeIndex={activeIndex}
+            selectRef={selectRef}
+            send={send}
+          />
           <label className="flex h-control-md w-52 flex-none">
             <span className="sr-only">상세 검색어</span>
             {/* Figma 입력 글자의 시작점. 9.5px로 반올림하면 1배율에서 획이 이동한다. */}
