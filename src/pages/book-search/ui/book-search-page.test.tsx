@@ -26,7 +26,7 @@ afterEach(() => {
 
 describe('book search page', () => {
   // AC-SEARCH-001
-  it('shows at most 10 books after Enter', async () => {
+  it.each(['Enter', 'click'])('shows at most 10 books after %s', async (action) => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -40,10 +40,12 @@ describe('book search page', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     renderApp('/')
-    await user.type(
-      screen.getByPlaceholderText('검색어를 입력하세요'),
-      '테스트{Enter}',
-    )
+    await user.type(screen.getByPlaceholderText('검색어를 입력하세요'), '테스트')
+    if (action === 'Enter') {
+      await user.keyboard('{Enter}')
+    } else {
+      await user.click(screen.getByRole('button', { name: '검색' }))
+    }
 
     await waitFor(() => {
       expect(screen.getAllByRole('article')).toHaveLength(10)
@@ -70,13 +72,14 @@ describe('book search page', () => {
   })
 
   // AC-SEARCH-003
-  it('does not request when Enter is pressed with only spaces', async () => {
+  it('ignores whitespace on Enter and click', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
 
     renderApp('/')
     await user.type(screen.getByPlaceholderText('검색어를 입력하세요'), '   {Enter}')
+    await user.click(screen.getByRole('button', { name: '검색' }))
 
     expect(fetchMock).not.toHaveBeenCalled()
   })
