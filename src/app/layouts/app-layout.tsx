@@ -65,7 +65,6 @@ export function AppLayout() {
       </header>
       <main
         id="main-content"
-        onScroll={onSearch ? session.noteScroll : undefined}
         className="min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto has-[dialog:modal]:overflow-y-hidden px-0 pt-20 pb-12 scrollbar-gutter-stable max-wide:px-6 max-tablet:px-4 max-tablet:py-6"
         tabIndex={-1}
       >

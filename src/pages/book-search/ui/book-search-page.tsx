@@ -10,7 +10,7 @@ import { useBookSearchResults } from '../model/use-book-search-results'
 import { SearchResults } from './search-results'
 
 type SearchOutlet = BookAccordion & {
-  onSearchContent: (node: HTMLElement | null) => void
+  onSearchContent: (ready: boolean) => void
   onSearchSubmitted: () => void
   resetSearchExpandedBooks: () => void
 }
@@ -31,8 +31,9 @@ export function BookSearchPage() {
   return (
     <section
       className="flex w-full flex-col gap-6"
-      data-search-state={results.status}
-      ref={(node) => outlet.onSearchContent(node)}
+      ref={(node) => {
+        if (node) outlet.onSearchContent(results.status !== 'loading')
+      }}
     >
       <BookSearchPanel
         initialQuery={condition?.query ?? ''}

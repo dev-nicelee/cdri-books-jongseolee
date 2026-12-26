@@ -24,18 +24,11 @@ describe('search states', () => {
     renderApp('/?query=없는책')
     expect(await screen.findByText('검색된 결과가 없습니다.')).toBeInTheDocument()
     expect(screen.getByText((_, node) => node?.textContent === '총 0건')).toBeInTheDocument()
-    expect(document.querySelector('[data-search-state]')).toHaveAttribute(
-      'data-search-state',
-      'empty',
-    )
   })
 
-  it('AC-SCROLL-STATE-001: marks idle and loading on data-search-state', () => {
+  it('검색 전에는 빈 화면을 표시하고 요청 중에는 로딩 문구를 표시한다', () => {
     const idle = renderApp('/')
-    expect(document.querySelector('[data-search-state]')).toHaveAttribute(
-      'data-search-state',
-      'idle',
-    )
+    expect(screen.getByText('검색된 결과가 없습니다.')).toBeInTheDocument()
     idle.unmount()
 
     vi.stubGlobal(
@@ -44,10 +37,6 @@ describe('search states', () => {
     )
     renderApp('/?query=대기')
     expect(screen.getByText('검색 결과를 불러오는 중이에요')).toBeInTheDocument()
-    expect(document.querySelector('[data-search-state]')).toHaveAttribute(
-      'data-search-state',
-      'loading',
-    )
   })
 
   it('AC-STATE-002: retries the search after a failed request', async () => {
@@ -85,16 +74,8 @@ describe('search states', () => {
 
     renderApp('/?query=용기')
     expect(await screen.findByText('검색에 실패했어요')).toBeInTheDocument()
-    expect(document.querySelector('[data-search-state]')).toHaveAttribute(
-      'data-search-state',
-      'error',
-    )
     await user.click(screen.getByRole('button', { name: '다시 시도' }))
     expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
-    expect(document.querySelector('[data-search-state]')).toHaveAttribute(
-      'data-search-state',
-      'results',
-    )
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 

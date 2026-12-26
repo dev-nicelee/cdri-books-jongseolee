@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from '@/test/render-app'
@@ -140,6 +140,24 @@ describe('keep search state across header menus', () => {
     })
   })
 
+  it('맨 위로 스크롤한 직후 찜 목록을 왕복하면 0으로 복원한다', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(pageResponse(1, 10)))
+    renderApp('/?query=미움')
+    await screen.findByText('미움받을 용기')
+
+    const main = screen.getByRole('main')
+    const scroll = vi.fn()
+    main.scrollTo = scroll
+    fireEvent.scroll(main, { target: { scrollTop: 510 } })
+    fireEvent.scroll(main, { target: { scrollTop: 0 } })
+    fireEvent.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+    await screen.findByRole('heading', { name: '내가 찜한 책' })
+    scroll.mockClear()
+    fireEvent.click(screen.getByRole('link', { name: '도서 검색' }))
+    await screen.findByText('미움받을 용기')
+    expect(scroll).toHaveBeenCalledExactlyOnceWith(0, 0)
+  })
+
   it('AC-SCROLL-STATE-002 AC-RESTORE-001 응답이 늦으면 로딩 후 한 번만 복원한다', async () => {
     const user = userEvent.setup()
     let complete = () => {}
@@ -159,7 +177,7 @@ describe('keep search state across header menus', () => {
     queryClient.removeQueries()
     scroll.mockClear()
     await user.click(screen.getByRole('link', { name: '도서 검색' }))
-    expect(main.querySelector('[data-search-state]')).toHaveAttribute('data-search-state', 'loading')
+    expect(screen.getByText('검색 결과를 불러오는 중이에요')).toBeInTheDocument()
     expect(scroll).not.toHaveBeenCalled()
 
     complete()
