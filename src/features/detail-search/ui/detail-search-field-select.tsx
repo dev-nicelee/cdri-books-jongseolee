@@ -1,10 +1,11 @@
 import type { KeyboardEvent, RefObject } from 'react'
 import type { ActorRefFrom } from 'xstate'
+import type { BookSearchTarget } from '@/entities/book'
 import type { detailSearchMachine } from '../model/machine'
-import { DETAIL_SEARCH_OPTIONS, type DetailSearchField } from '../model/target'
+import { DETAIL_SEARCH_OPTIONS } from '../model/target'
 
 type FieldSelectProps = {
-  field: DetailSearchField
+  field: BookSearchTarget
   menu: boolean
   activeIndex: number | null
   selectRef: RefObject<HTMLButtonElement | null>
@@ -24,7 +25,7 @@ export function DetailSearchFieldSelect({
   const activeOption =
     activeIndex === null ? undefined : choices[activeIndex]
 
-  const chooseField = (value: DetailSearchField) => {
+  const chooseField = (value: BookSearchTarget) => {
     send({ type: 'CHOOSE', field: value })
     selectRef.current?.focus()
   }

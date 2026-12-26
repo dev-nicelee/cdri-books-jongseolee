@@ -1,14 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { searchBooks } from '../api/search-books'
 import {
   BOOK_SEARCH_MAX_PAGE,
-  BOOK_SEARCH_PAGE_SIZE,
-  BOOK_SEARCH_STALE_TIME_MS,
-  bookQueryKeys,
   bookSearchInfiniteQueryOptions,
-  bookSearchQueryOptions,
   getNextBookSearchPage,
 } from './queries'
 import type { BookSearchResult } from './types'
+
+vi.mock('../api/search-books', () => ({ searchBooks: vi.fn() }))
 
 function pageResult(
   overrides: Partial<BookSearchResult> = {},
@@ -38,51 +37,28 @@ function pageResult(
   }
 }
 
-describe('bookSearchQueryOptions', () => {
-  it('AC-CACHE-001: keys a search by query, page, size, and target', () => {
-    expect(
-      bookQueryKeys.search({
-        query: '용기',
-        page: 1,
-        size: 10,
-        target: 'person',
-      }),
-    ).toEqual([
-      'books',
-      'search',
-      { query: '용기', page: 1, size: 10, target: 'person' },
-    ])
-  })
-
-  it('AC-CACHE-002: keeps a fresh search result for one minute and does not refetch on focus', () => {
-    const options = bookSearchQueryOptions({ query: '용기', page: 1, size: 10 })
-
-    expect(options.staleTime).toBe(BOOK_SEARCH_STALE_TIME_MS)
-    expect(options.staleTime).toBe(60_000)
-    expect(options.refetchOnWindowFocus).toBe(false)
-  })
-})
-
 describe('bookSearchInfiniteQueryOptions', () => {
-  it('AC-PAGE-003: stops the next page when is_end is true', () => {
-    expect(getNextBookSearchPage(pageResult({ isEnd: true }), 1)).toBeUndefined()
+  // AC-PAGE-003
+  it('마지막 페이지에서는 다음 페이지를 요청하지 않는다', () => {
+    const lastPage = pageResult({ isEnd: true })
     expect(
       bookSearchInfiniteQueryOptions({ query: '용기' }).getNextPageParam(
-        pageResult({ isEnd: true }),
-        [pageResult({ isEnd: true })],
+        lastPage,
+        [lastPage],
         1,
       ),
     ).toBeUndefined()
   })
 
-  it('stops at Kakao max page 50 even if is_end is false', () => {
+  it('마지막 페이지 표시가 없어도 카카오 검색 한도인 50페이지에서 멈춘다', () => {
     expect(
       getNextBookSearchPage(pageResult({ isEnd: false }), BOOK_SEARCH_MAX_PAGE),
     ).toBeUndefined()
     expect(getNextBookSearchPage(pageResult({ isEnd: false }), 1)).toBe(2)
   })
 
-  it('keys infinite search by query and target, and requests size 10', () => {
+  // AC-CACHE-001
+  it('검색어와 검색 대상별로 캐시를 구분한다', () => {
     const options = bookSearchInfiniteQueryOptions({
       query: '용기',
       target: 'person',
@@ -93,9 +69,23 @@ describe('bookSearchInfiniteQueryOptions', () => {
       'search-infinite',
       { query: '용기', target: 'person' },
     ])
-    expect(options.initialPageParam).toBe(1)
-    expect(BOOK_SEARCH_PAGE_SIZE).toBe(10)
-    expect(options.staleTime).toBe(BOOK_SEARCH_STALE_TIME_MS)
+  })
+
+  it('첫 페이지부터 10권씩 요청하고 취소 신호를 전달한다', async () => {
+    const options = bookSearchInfiniteQueryOptions({ query: '용기', target: 'person' })
+    const { signal } = new AbortController()
+    await options.queryFn({ pageParam: options.initialPageParam, signal })
+
+    expect(searchBooks).toHaveBeenCalledWith(
+      { query: '용기', target: 'person', page: 1, size: 10 },
+      signal,
+    )
+  })
+
+  // AC-CACHE-002
+  it('결과를 1분간 최신 상태로 유지하고 창에 포커스가 돌아와도 다시 요청하지 않는다', () => {
+    const options = bookSearchInfiniteQueryOptions({ query: '용기' })
+    expect(options.staleTime).toBe(60_000)
     expect(options.refetchOnWindowFocus).toBe(false)
   })
 })

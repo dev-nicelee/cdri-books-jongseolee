@@ -1,5 +1,5 @@
 import { searchBooks } from '../api/search-books'
-import type { BookSearchParams, BookSearchResult, BookSearchTarget } from './types'
+import type { BookSearchResult, BookSearchTarget } from './types'
 
 export const BOOK_SEARCH_STALE_TIME_MS = 60_000
 export const BOOK_SEARCH_PAGE_SIZE = 10
@@ -12,19 +12,8 @@ export type BookSearchCondition = {
 
 export const bookQueryKeys = {
   all: ['books'] as const,
-  search: (params: BookSearchParams) =>
-    [...bookQueryKeys.all, 'search', params] as const,
   searchInfinite: (params: BookSearchCondition) =>
     [...bookQueryKeys.all, 'search-infinite', params] as const,
-}
-
-export function bookSearchQueryOptions(params: BookSearchParams) {
-  return {
-    queryKey: bookQueryKeys.search(params),
-    queryFn: ({ signal }: { signal: AbortSignal }) => searchBooks(params, signal),
-    staleTime: BOOK_SEARCH_STALE_TIME_MS,
-    refetchOnWindowFocus: false,
-  }
 }
 
 export function getNextBookSearchPage(
