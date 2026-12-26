@@ -93,7 +93,8 @@ async function empty(page, title) {
   assert.equal(bounds.y - counter.y - counter.height, favorites ? 93 : 120)
 }
 
-test('AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003 검색, 기록, 찜과 포커스', async t => {
+// AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003
+test('검색창과 최근 검색어, 찜 화면의 배치와 포커스를 확인한다', async t => {
   const page = await openPage(t, desktop, mockBooks)
   await empty(page, '도서 검색')
   const skip = page.getByRole('link', { name: '본문으로 건너뛰기' })
@@ -147,7 +148,8 @@ test('AC-RENDER-003 AC-SBOX-001~006 AC-HISTUI-001~003 검색, 기록, 찜과 포
   await empty(page, '내가 찜한 책')
 })
 
-test('AC-FIG-001 공백이 있는 한글 제목과 책 소개가 시안의 폭에 들어간다', async t => {
+// AC-FIG-001
+test('공백이 있는 한글 제목과 책 소개가 시안의 폭에 들어간다', async t => {
   // 한글 36자와 공백 11개는 Noto Sans KR 10px에서 약 356px이다.
   // 한국어용 넓은 공백을 쓰면 362px로 늘어나 마지막 단어가 꺾인다.
   const book = { ...documents[0], title: '고양이를 버리다', contents: '도서관 '.repeat(12).trim() }
@@ -180,7 +182,8 @@ test('AC-FIG-001 공백이 있는 한글 제목과 책 소개가 시안의 폭�
   assert.equal(lines, 1)
 })
 
-test('AC-WIDGET-001/002 찜 해제 후 상세검색 조건과 검색 목록의 펼침 상태가 유지된다', async t => {
+// AC-WIDGET-001/002
+test('찜 해제 후 상세검색 조건과 검색 목록의 펼침 상태가 유지된다', async t => {
   const page = await openPage(t, desktop, mockBooks)
   const title = documents[0].title
   const expand = button(page, title + ' 상세보기')
@@ -233,7 +236,8 @@ async function coverAndHeart(row, expanded, fallback) {
   return bounds
 }
 
-test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, 찜 목록', async t => {
+// AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005
+test('표지를 불러오지 못해도 상세보기와 찜 목록을 사용할 수 있다', async t => {
   const page = await openPage(t, desktop, mockBooks)
   await search(page)
   const rows = page.getByRole('article')
@@ -390,7 +394,8 @@ test('본문과 컨트롤이 기본 및 확대 글꼴에서 같은 분기점을 
   }
 })
 
-test('AC-TWAUDIT-004 긴 제목과 저자명이 액션을 가리거나 제목을 밀어내지 않는다', async t => {
+// AC-TWAUDIT-004
+test('긴 제목과 저자명이 액션을 가리거나 제목을 밀어내지 않는다', async t => {
   const book = {
     ...documents[0],
     title: '아주긴책이름'.repeat(10),
@@ -443,7 +448,8 @@ test('AC-TWAUDIT-004 긴 제목과 저자명이 액션을 가리거나 제목을
   }
 })
 
-test('AC-RESTORE-004 찜 화면에서 돌아오면 펼친 책과 실제 스크롤 위치가 복원된다', async (t) => {
+// AC-RESTORE-004
+test('찜 화면에서 돌아오면 펼친 책과 실제 스크롤 위치가 복원된다', async (t) => {
   const books = Array.from({ length: 10 }, (_, index) => ({
     ...documents[0], title: '도서 ' + index, isbn: String(9780000000000 + index),
   }))
@@ -466,7 +472,8 @@ test('AC-RESTORE-004 찜 화면에서 돌아오면 펼친 책과 실제 스크�
   assert.deepEqual(await box(toggle), before)
 })
 
-test('AC-SORDER-001~003 응답을 기다리지 않고 연속 검색해도 다음 입력과 기록이 남는다', async (t) => {
+// AC-SORDER-001~003
+test('응답을 기다리지 않고 연속 검색해도 다음 입력과 기록이 남는다', async (t) => {
   const words = ['봄', '여름', '가을', '겨울']
   const page = await openPage(t, desktop, async p => {
     await mockBooks(p, [documents[0]])
