@@ -38,7 +38,8 @@ function lintFile(path: string) {
 }
 
 describe('no useEffect in product code', () => {
-  it('AC-EFF-001: product slices do not contain useEffect', () => {
+  // AC-EFF-001
+  it('product slices do not contain useEffect', () => {
     const files = productLayers.flatMap((layer) =>
       collectProductFiles(join(srcRoot, layer)),
     )
@@ -52,7 +53,8 @@ describe('no useEffect in product code', () => {
     expect(offenders.map((file) => relative(repoRoot, file))).toEqual([])
   })
 
-  it('AC-EFF-002: lint blocks useEffect import in a product slice', ({ onTestFinished }) => {
+  // AC-EFF-002
+  it('lint blocks useEffect import in a product slice', ({ onTestFinished }) => {
     const directory = mkdtempSync(join(tmpdir(), 'cdri-lint-'))
     const probePath = join(directory, 'probe.tsx')
     onTestFinished(() => rmSync(directory, { recursive: true, force: true }))

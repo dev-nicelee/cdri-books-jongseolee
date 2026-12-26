@@ -115,7 +115,7 @@ export function SearchForm({
             className="inline-flex size-7.5 flex-none text-title max-tablet:size-6 max-tablet:*:size-6"
             aria-hidden="true"
           >
-            {/* Figma Icon 30×30. 원본 path는 없어 픽셀에 맞추고, ink 세로 중심을 입력 글자에 맞춤. */}
+            {/* 검색 아이콘의 시각적 중심을 입력 글자에 맞춘다. */}
             <svg viewBox="0 0 30 30" width="30" height="30">
               <circle
                 cx="13.9"

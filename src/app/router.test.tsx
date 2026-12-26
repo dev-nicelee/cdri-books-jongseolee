@@ -8,7 +8,8 @@ afterEach(() => {
 })
 
 describe('lazy route pages', () => {
-  it('AC-PERF-SPLIT-001: loads search and favorites pages through React.lazy', async () => {
+  // AC-PERF-SPLIT-001
+  it('loads search and favorites pages through React.lazy', async () => {
     const user = userEvent.setup()
     window.history.pushState({}, '', '/')
     render(<App />)

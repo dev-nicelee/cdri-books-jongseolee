@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { accordionReducer, initialAccordionState } from './book-accordion-reducer'
 
 describe('목록별 펼침 상태', () => {
-  it('AC-ACCR-001/004 같은 책을 독립적으로 토글하고 기존 집합은 그대로 둔다', () => {
+  // AC-ACCR-001/004
+  it('같은 책을 독립적으로 토글하고 기존 집합은 그대로 둔다', () => {
     const initial = initialAccordionState('?query=봄')
     const search = accordionReducer(initial, { type: 'TOGGLE', list: 'search', id: '1' })
     const both = accordionReducer(search, { type: 'TOGGLE', list: 'favorites', id: '1' })
@@ -17,7 +18,8 @@ describe('목록별 펼침 상태', () => {
     expect(closed.favorites.has('1')).toBe(true)
   })
 
-  it('AC-ACCR-002/003 같은 주소로 돌아오면 유지하고 검색 조건을 바꾸면 검색 목록만 접는다', () => {
+  // AC-ACCR-002/003
+  it('같은 주소로 돌아오면 유지하고 검색 조건을 바꾸면 검색 목록만 접는다', () => {
     const initial = initialAccordionState('?query=봄')
     const search = accordionReducer(initial, { type: 'TOGGLE', list: 'search', id: '1' })
     const both = accordionReducer(search, { type: 'TOGGLE', list: 'favorites', id: '2' })

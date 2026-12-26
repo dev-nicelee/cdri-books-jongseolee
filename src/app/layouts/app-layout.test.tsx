@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { renderApp } from '@/test/render-app'
 
 describe('header navigation', () => {
-  it('AC-A11Y-004: exposes a skip link to the main content', () => {
+  // AC-A11Y-004
+  it('exposes a skip link to the main content', () => {
     renderApp('/')
     expect(screen.getByRole('link', { name: '본문으로 건너뛰기' })).toHaveAttribute(
       'href',
@@ -13,7 +14,8 @@ describe('header navigation', () => {
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content')
   })
 
-  it('AC-UI-002: underlines 도서 검색 on / and 내가 찜한 책 on /favorites', () => {
+  // AC-UI-002
+  it('underlines 도서 검색 on / and 내가 찜한 책 on /favorites', () => {
     const { unmount } = renderApp('/')
     expect(screen.getByRole('link', { name: '도서 검색' })).toHaveAttribute(
       'aria-current',
@@ -39,7 +41,8 @@ describe('header navigation', () => {
     favorites.unmount()
   })
 
-  it('AC-UI-003: moves between the two screens from the header and supports back', async () => {
+  // AC-UI-003
+  it('moves between the two screens from the header and supports back', async () => {
     const user = userEvent.setup()
     const { router } = renderApp('/')
 

@@ -47,7 +47,8 @@ afterEach(() => {
 })
 
 describe('keep search state across header menus', () => {
-  it('AC-SEARCH-KEEP-001: header 도서 검색 restores the last full search after favorites', async () => {
+  // AC-SEARCH-KEEP-001
+  it('header 도서 검색 restores the last full search after favorites', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -72,7 +73,8 @@ describe('keep search state across header menus', () => {
     expect(await screen.findByText('미움받을 용기')).toBeInTheDocument()
   })
 
-  it('AC-SEARCH-KEEP-002: header 도서 검색 restores the last detail search condition', async () => {
+  // AC-SEARCH-KEEP-002
+  it('header 도서 검색 restores the last detail search condition', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue(pageResponse(1, 1))
     vi.stubGlobal('fetch', fetchMock)
@@ -87,7 +89,8 @@ describe('keep search state across header menus', () => {
     expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('target=person')
   })
 
-  it('AC-SEARCH-KEEP-003: the logo still opens the initial search screen', async () => {
+  // AC-SEARCH-KEEP-003
+  it('the logo still opens the initial search screen', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -106,7 +109,8 @@ describe('keep search state across header menus', () => {
     expect(screen.getByText('검색된 결과가 없습니다.')).toBeInTheDocument()
   })
 
-  it('AC-SEARCH-KEEP-004: restores the previous search scroll after returning from favorites', async () => {
+  // AC-SEARCH-KEEP-004
+  it('restores the previous search scroll after returning from favorites', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -158,7 +162,8 @@ describe('keep search state across header menus', () => {
     expect(scroll).toHaveBeenCalledExactlyOnceWith(0, 0)
   })
 
-  it('AC-SCROLL-STATE-002 AC-RESTORE-001 응답이 늦으면 로딩 후 한 번만 복원한다', async () => {
+  // AC-SCROLL-STATE-002 AC-RESTORE-001
+  it('응답이 늦으면 로딩 후 한 번만 복원한다', async () => {
     const user = userEvent.setup()
     let complete = () => {}
     const delayed = new Promise((resolve) => {
@@ -186,7 +191,8 @@ describe('keep search state across header menus', () => {
     expect(scroll).toHaveBeenCalledExactlyOnceWith(0, 480)
   })
 
-  it('AC-SEARCH-KEEP-005: a reload keeps the URL search and drops the in-memory menu restore', async () => {
+  // AC-SEARCH-KEEP-005
+  it('a reload keeps the URL search and drops the in-memory menu restore', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',

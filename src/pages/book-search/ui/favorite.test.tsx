@@ -10,7 +10,8 @@ afterEach(() => {
 })
 
 describe('favorite toggle', () => {
-  it('AC-WISH-001: toggles a red heart on and off', async () => {
+  // AC-WISH-001
+  it('toggles a red heart on and off', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -60,7 +61,8 @@ describe('favorite toggle', () => {
     ).toHaveAttribute('aria-pressed', 'false')
   })
 
-  it('AC-WISH-003: keeps favorites after the page is opened again', async () => {
+  // AC-WISH-003
+  it('keeps favorites after the page is opened again', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',

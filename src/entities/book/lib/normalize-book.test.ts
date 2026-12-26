@@ -23,14 +23,16 @@ const document: KakaoBookDocument = {
 }
 
 describe('book normalization', () => {
-  it('AC-API-002: treats sale_price -1 as no discount price', () => {
+  // AC-API-002
+  it('treats sale_price -1 as no discount price', () => {
     expect(normalizeSalePrice(-1)).toBeNull()
     expect(normalizeSalePrice(0)).toBeNull()
     expect(normalizeSalePrice(13410)).toBe(13410)
     expect(normalizeBook({ ...document, sale_price: -1 }).salePrice).toBeNull()
   })
 
-  it('AC-API-003: normalizes a 10-digit and 13-digit isbn into one identifier', () => {
+  // AC-API-003
+  it('normalizes a 10-digit and 13-digit isbn into one identifier', () => {
     expect(normalizeIsbn('8936433598 9788936433598')).toBe('9788936433598')
     expect(normalizeBook(document).id).toBe('9788996991342')
   })

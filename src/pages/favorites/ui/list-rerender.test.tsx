@@ -42,7 +42,8 @@ afterEach(() => {
 })
 
 describe('favorites list row rerenders', () => {
-  it('AC-PERF-RENDER-003: accordion toggle does not rerender unchanged sibling rows', async () => {
+  // AC-PERF-RENDER-003
+  it('accordion toggle does not rerender unchanged sibling rows', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       FAVORITES_STORAGE_KEY,
@@ -64,7 +65,8 @@ describe('favorites list row rerenders', () => {
     expect(bookListRenderCounts.get(siblingId)).toBe(siblingBefore)
   })
 
-  it('AC-PERF-RENDER-004: favorite toggle does not rerender remaining sibling rows', async () => {
+  // AC-PERF-RENDER-004
+  it('favorite toggle does not rerender remaining sibling rows', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       FAVORITES_STORAGE_KEY,

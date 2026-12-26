@@ -70,7 +70,7 @@
   --font-small-line: 10px;
   --font-small-weight: var(--font-weight-medium);
 
-  /* Screen styles named in Figma layer CSS but not on the Style board list. */
+  /* 스타일 가이드에 없는 글자 스타일은 화면별 시안을 따른다. */
   --font-body-regular-size: 16px;
   --font-body-regular-line: 24px;
   --font-caption-medium-size: 14px;

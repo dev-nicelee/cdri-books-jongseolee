@@ -96,7 +96,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     )
   }
 
-  // SearchBox의 버튼 래퍼는 (496, 52.89), 팝업은 두 상태 모두 (354, 111)에서 시작한다.
+  // 검색 상태가 바뀌어도 팝업은 상세검색 버튼 아래에 가운데 정렬한다.
   return (
     <div
       id="detail-search-dialog"
@@ -137,7 +137,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
           />
           <label className="flex h-control-md w-52 flex-none">
             <span className="sr-only">상세 검색어</span>
-            {/* Figma 입력 글자의 시작점. 9.5px로 반올림하면 1배율에서 획이 이동한다. */}
+            {/* 입력란의 여백을 9.5px로 반올림하면 기본 배율에서 글자 위치가 달라진다. */}
             <input
               className="box-border h-control-md w-52 border-0 border-b border-primary bg-transparent pt-0.5 pr-0 pb-0 pl-[9.45px] text-caption-medium text-title placeholder:text-subtitle tablet:no-locl focus-visible:outline-none"
               autoComplete="off"

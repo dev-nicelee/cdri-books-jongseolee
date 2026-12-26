@@ -16,7 +16,8 @@ const LIKE_FILL_PATH =
   'M7.5 4C4.46244 4 2 6.46245 2 9.5C2 15 8.5 20 12 21.1631C15.5 20 22 15 22 9.5'
 
 describe('favorite heart layout', () => {
-  it('AC-HEART-001: uses 24×24 like/line and like/fill SVG icons', () => {
+  // AC-HEART-001
+  it('uses 24×24 like/line and like/fill SVG icons', () => {
     expect(likeLine).toContain('width="24"')
     expect(likeLine).toContain('height="24"')
     expect(likeLine).toContain('viewBox="0 0 24 24"')

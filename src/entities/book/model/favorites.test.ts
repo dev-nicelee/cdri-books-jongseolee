@@ -26,7 +26,8 @@ const book: Book = {
 }
 
 describe('favorites', () => {
-  it('AC-WISH-004: treats a 10-digit and 13-digit isbn as one favorite', () => {
+  // AC-WISH-004
+  it('treats a 10-digit and 13-digit isbn as one favorite', () => {
     const once = toggleFavorite([], book)
     const twice = toggleFavorite(once, { ...book, id: '9788936433598' })
 
@@ -36,7 +37,8 @@ describe('favorites', () => {
     expect(isFavorite(once, book)).toBe(true)
   })
 
-  it('AC-BOUND-003: keeps only favorites that contain every book field', () => {
+  // AC-BOUND-003
+  it('keeps only favorites that contain every book field', () => {
     const storage = {
       getItem: (key: string) =>
         key === FAVORITES_STORAGE_KEY
@@ -51,7 +53,8 @@ describe('favorites', () => {
     expect(readFavorites(storage)).toEqual([book])
   })
 
-  it('AC-STORE-001: writeFavorites returns false when storage throws QuotaExceededError', () => {
+  // AC-STORE-001
+  it('writeFavorites returns false when storage throws QuotaExceededError', () => {
     const storage = {
       setItem: () => {
         throw new DOMException(

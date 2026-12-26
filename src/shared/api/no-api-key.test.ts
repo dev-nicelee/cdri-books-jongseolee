@@ -21,7 +21,8 @@ function collectFiles(dir: string): string[] {
   })
 }
 
-describe('AC-API-004 repository secrets', () => {
+// AC-API-004
+describe('repository secrets', () => {
   it('does not store an API key in repository files', () => {
     const files = collectFiles('.')
 

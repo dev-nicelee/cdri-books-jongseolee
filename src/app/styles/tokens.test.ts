@@ -24,7 +24,8 @@ function collectFiles(dir: string): string[] {
   })
 }
 
-describe('AC-UI-001 design tokens', () => {
+// AC-UI-001
+describe('design tokens', () => {
   it('keeps Style board color codes in CSS variables', () => {
     expect(tokens).toContain('--color-primary: #4880ee;')
     expect(tokens).toContain('--color-red: #e84118;')
@@ -42,7 +43,8 @@ describe('AC-UI-001 design tokens', () => {
   })
 })
 
-describe('AC-TYPO-001 Noto Sans KR', () => {
+// AC-TYPO-001
+describe('Noto Sans KR', () => {
   it('sets the body font to Noto Sans KR and loads that family', () => {
     expect(tokens).toContain("--font-family-sans: 'Noto Sans KR', sans-serif;")
     expect(globalCss).toContain('font-family: var(--font-family-sans);')
@@ -61,7 +63,8 @@ describe('AC-TYPO-001 Noto Sans KR', () => {
   })
 })
 
-describe('AC-TYPO-002 Style board text styles', () => {
+// AC-TYPO-002
+describe('Style board text styles', () => {
   it('keeps Title, Body, Caption, and Small tokens', () => {
     expect(tokens).toContain('--font-title1-size: 24px;')
     expect(tokens).toContain('--font-title1-line: 24px;')

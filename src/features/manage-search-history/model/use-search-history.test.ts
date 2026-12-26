@@ -8,7 +8,8 @@ afterEach(() => {
   localStorage.clear()
 })
 
-it('AC-HRED-001/002 한 번의 렌더 전에 여러 작업이 이어져도 저장 목록은 화면과 같다', () => {
+// AC-HRED-001/002
+it('한 번의 렌더 전에 여러 작업이 이어져도 저장 목록은 화면과 같다', () => {
   const write = vi.spyOn(Storage.prototype, 'setItem')
   const { result } = renderHook(useSearchHistory, { reactStrictMode: true })
 

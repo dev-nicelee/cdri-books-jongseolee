@@ -6,7 +6,8 @@ import {
 } from './search-params'
 
 describe('search params', () => {
-  it('AC-SEARCH-003: treats whitespace-only queries as blank', () => {
+  // AC-SEARCH-003
+  it('treats whitespace-only queries as blank', () => {
     expect(isBlankQuery('')).toBe(true)
     expect(isBlankQuery('   ')).toBe(true)
     expect(isBlankQuery('책')).toBe(false)
@@ -39,7 +40,8 @@ describe('search params', () => {
     )
   })
 
-  it('AC-BOUND-005: keeps full and detail search as separate conditions', () => {
+  // AC-BOUND-005
+  it('keeps full and detail search as separate conditions', () => {
     expect(toSearchParams({ kind: 'detail', query: '용기', target: 'title' }).toString()).toBe(
       'query=%EC%9A%A9%EA%B8%B0&target=title',
     )

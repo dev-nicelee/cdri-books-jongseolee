@@ -9,7 +9,8 @@ afterEach(() => {
 })
 
 describe('detail search', () => {
-  it('AC-DSEARCH-001: opens the popup under the detail search button', async () => {
+  // AC-DSEARCH-001
+  it('opens the popup under the detail search button', async () => {
     const user = userEvent.setup()
     renderApp('/')
 
@@ -18,7 +19,8 @@ describe('detail search', () => {
     expect(screen.getByRole('dialog', { name: '상세 검색' })).toBeInTheDocument()
   })
 
-  it('AC-DSEARCH-002: lets the user choose title, author, or publisher', async () => {
+  // AC-DSEARCH-002
+  it('lets the user choose title, author, or publisher', async () => {
     const user = userEvent.setup()
     renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))
@@ -36,7 +38,8 @@ describe('detail search', () => {
     expect(screen.getByRole('option', { name: '출판사' })).toBeInTheDocument()
   })
 
-  it('AC-DSEARCH-003: sends target=person when searching by author', async () => {
+  // AC-DSEARCH-003
+  it('sends target=person when searching by author', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -62,7 +65,8 @@ describe('detail search', () => {
     expect(router.state.location.search).toContain('query=')
   })
 
-  it('AC-DSEARCH-004: closes the popup after 검색하기', async () => {
+  // AC-DSEARCH-004
+  it('closes the popup after 검색하기', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -87,7 +91,8 @@ describe('detail search', () => {
     })
   })
 
-  it('AC-AUTO-002: keeps autocomplete="off" on the detail search input', async () => {
+  // AC-AUTO-002
+  it('keeps autocomplete="off" on the detail search input', async () => {
     const user = userEvent.setup()
     renderApp('/')
     await user.click(screen.getByRole('button', { name: '상세검색' }))

@@ -9,7 +9,8 @@ afterEach(() => {
 })
 
 describe('favorite list sync', () => {
-  it('AC-WISH-002: a book favorited in search appears on the favorites page', async () => {
+  // AC-WISH-002
+  it('a book favorited in search appears on the favorites page', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',

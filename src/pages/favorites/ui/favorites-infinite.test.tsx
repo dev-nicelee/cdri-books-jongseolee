@@ -27,7 +27,8 @@ afterEach(() => {
 })
 
 describe('favorites infinite scroll', () => {
-  it('AC-PAGE-005: shows 10 favorites first and reveals the next 10 at the list end', async () => {
+  // AC-PAGE-005
+  it('shows 10 favorites first and reveals the next 10 at the list end', async () => {
     localStorage.setItem(
       FAVORITES_STORAGE_KEY,
       JSON.stringify(Array.from({ length: 25 }, (_, index) => favorite(index + 1))),
@@ -45,7 +46,8 @@ describe('favorites infinite scroll', () => {
     expect(screen.queryByText('찜한 책 21')).not.toBeInTheDocument()
   })
 
-  it('AC-PAGE-006: does not render pagination dots, a more button, or page numbers on favorites', async () => {
+  // AC-PAGE-006
+  it('does not render pagination dots, a more button, or page numbers on favorites', async () => {
     localStorage.setItem(
       FAVORITES_STORAGE_KEY,
       JSON.stringify(Array.from({ length: 12 }, (_, index) => favorite(index + 1))),

@@ -20,7 +20,8 @@ const book: Book = {
 }
 
 describe('BookListItem', () => {
-  it('AC-SEARCH-005: opens the buy link in a new tab with noopener', () => {
+  // AC-SEARCH-005
+  it('opens the buy link in a new tab with noopener', () => {
     render(<BookListItem book={book} />)
 
     const buyLink = screen.getByRole('link', { name: '구매하기' })
@@ -29,7 +30,8 @@ describe('BookListItem', () => {
     expect(buyLink.getAttribute('rel')).toContain('noopener')
   })
 
-  it('AC-ROW-001: renders the title and authors together in the row', () => {
+  // AC-ROW-001
+  it('renders the title and authors together in the row', () => {
     render(<BookListItem book={book} />)
 
     expect(screen.getByRole('heading', { name: '미움받을 용기' })).toBeInTheDocument()
@@ -40,7 +42,8 @@ describe('BookListItem', () => {
     ).toBeInTheDocument()
   })
 
-  it('AC-PERF-IMG-001: decodes the cover image asynchronously', () => {
+  // AC-PERF-IMG-001
+  it('decodes the cover image asynchronously', () => {
     render(<BookListItem book={book} />)
 
     expect(screen.getByRole('img', { name: '미움받을 용기 표지' })).toHaveAttribute(

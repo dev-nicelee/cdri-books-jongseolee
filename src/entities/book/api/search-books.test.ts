@@ -6,7 +6,8 @@ afterEach(() => {
 })
 
 describe('searchBooks', () => {
-  it('AC-API-001: sends query, page, size, and target in the request URL', async () => {
+  // AC-API-001
+  it('sends query, page, size, and target in the request URL', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -61,7 +62,8 @@ describe('searchBooks', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('AC-CACHE-003: passes the abort signal to fetch', async () => {
+  // AC-CACHE-003
+  it('passes the abort signal to fetch', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -85,7 +87,8 @@ describe('searchBooks', () => {
     )
   })
 
-  it('AC-BOUND-001: converts a validated Kakao response into books', async () => {
+  // AC-BOUND-001
+  it('converts a validated Kakao response into books', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
@@ -121,7 +124,8 @@ describe('searchBooks', () => {
     })
   })
 
-  it('AC-BOUND-002: rejects a Kakao response that is missing required fields', async () => {
+  // AC-BOUND-002
+  it('rejects a Kakao response that is missing required fields', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
