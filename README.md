@@ -4,16 +4,16 @@
 
 ## 프로젝트 개요
 
-카카오의 Daum 책 검색 API로 책을 찾고 관심 있는 책을 찜해 두는 웹 앱입니다.
+카카오의 [Daum 책 검색 API](https://developers.kakao.com/docs/latest/ko/daum-search/dev-guide#search-book)로 책을 찾고, 관심 있는 책을 찜 목록에 저장하는 웹 앱입니다.
 
 - **도서 검색**에서 검색어를 입력하고 Enter를 누릅니다.
 - **상세검색**에서는 제목, 저자명, 출판사 중 하나로 검색 범위를 좁힙니다.
 - **상세보기**에서 책 소개와 가격을 확인하고 구매 페이지를 새 탭에서 엽니다.
-- 표지의 하트를 누르면 **내가 찜한 책**에 저장됩니다.
+- 표지의 하트를 누르면 **내가 찜한 책**에 추가되고, 다시 누르면 목록에서 빠집니다.
 
 ## 실행 방법 및 환경 설정
 
-npm과 Node.js를 사용합니다. Node.js 22는 22.22.2 이상, 24는 24.15.0 이상이 필요합니다.
+Node.js와 npm이 필요합니다. Node.js 22를 사용한다면 22.22.2 이상, 24를 사용한다면 24.15.0 이상을 설치하세요.
 
 1. 저장소 루트에서 `npm ci`를 실행합니다.
 2. 루트에 `.env`를 준비합니다.
@@ -22,9 +22,9 @@ npm과 Node.js를 사용합니다. Node.js 22는 22.22.2 이상, 24는 24.15.0 �
 3. `npm run dev`를 실행합니다.
 4. 터미널에 표시된 주소를 엽니다. 기본 주소는 [http://localhost:5173](http://localhost:5173)입니다.
 
-> **API 키가 없어도** 첫 화면을 열고 자동 테스트를 실행할 수 있습니다.
+> **로컬에서 실제 도서를 검색하려면 카카오 REST API 키가 필요합니다.** 키 없이도 첫 화면을 열고 자동 테스트를 실행할 수 있습니다.
 >
-> 브라우저는 `/api/books`로 요청하고 [서버](server/book-search-proxy.ts)에서만 키를 사용합니다.
+> 브라우저는 `/api/books`로 검색 조건만 보냅니다. 개발 서버와 운영 Worker는 [같은 프록시](server/book-search-proxy.ts)를 거쳐 카카오에 요청할 때만 키를 사용합니다.
 > 키 이름에 `VITE_`를 붙이거나 `.env`를 커밋하지 마세요.
 
 <details>
@@ -90,27 +90,29 @@ FSD v2.1에 따라 페이지 구성과 공통 UI, 도서 데이터를 분리했�
 | [server](server) · [worker](worker) | 카카오 API 프록시와 Cloudflare Worker 진입점 |
 | [e2e](e2e) | 브라우저에서 화면 배치와 키보드·터치 동작 확인 |
 
-### 검색부터 목록 표시까지
+### 검색 조건이 결과 목록에 반영되는 과정
 
 1. [BookSearchPanel](src/widgets/book-search-panel/ui/book-search-panel.tsx)이 검색어와 검색 대상을 전달합니다.
 2. [BookSearchPage](src/pages/book-search/ui/book-search-page.tsx)가 펼친 책을 접고 URL을 갱신합니다.
 3. [useBookSearchResults](src/pages/book-search/model/use-book-search-results.ts)가 조건에 맞는 책을 10권씩 요청합니다.
 4. [BookList](src/widgets/book-list/ui/book-list.tsx)가 도서 행에 찜 버튼을 넣습니다. [찜 화면](src/pages/favorites/ui/favorites-page.tsx)도 이 목록을 씁니다.
 
-목록 끝에 닿으면 각 페이지가 **다음 10권**을 준비합니다.
+예를 들어 저자명으로 ‘한강’을 검색하면 주소에 `target=person`이 붙습니다. 이때 기본 검색창에서 다시 검색하거나 최근 검색어를 선택하면 `target`이 빠지고 일반 검색으로 돌아갑니다.
 
-- 검색 화면은 서버에 다음 페이지를 요청합니다. 검색 한 건당 최대 50페이지(500권)입니다.
-- 찜 화면은 `localStorage`에 저장한 책을 더 보여 줍니다.
+목록 끝에 닿으면 **10권씩** 더 보여 줍니다.
+
+- 검색 화면에서는 서버에 다음 페이지를 요청합니다. 카카오가 반환한 전체 검색 건수가 500건을 넘어도 [최대 50페이지(500권)](src/entities/book/model/queries.ts)까지만 불러옵니다.
+- 찜 화면에서는 서버에 요청하지 않고 `localStorage`에 저장한 목록을 사용합니다.
 
 ## 라이브러리 선택 이유
 
 | 기술 | 선택한 이유 |
 | --- | --- |
-| React 19 · TypeScript | 두 화면에서 도서 행을 재사용하고 `Book` 타입으로 잘못된 데이터 전달을 줄입니다. |
+| React 19 · TypeScript | 검색 결과와 찜 목록에서 도서 행을 재사용하고, 두 화면이 같은 `Book` 타입을 따르는지 컴파일할 때 확인합니다. |
 | Vite | 개발 서버와 빌드 미리보기에서 같은 검색 프록시를 쓸 수 있습니다. |
 | React Router v7 | 검색어와 검색 대상을 URL에 담아 새로고침 후에도 검색 조건을 유지합니다. |
-| TanStack Query v5 (React Query) | 조건별 캐시와 다음 페이지 요청을 `useInfiniteQuery` 하나로 관리합니다. |
-| XState v5 | 최근 검색어와 상세검색이 동시에 열리지 않도록 [화면 전환 규칙](src/features/search-flow/model/machine.ts)을 한곳에 둡니다. |
+| TanStack Query v5 (React Query) | 검색어와 검색 대상을 캐시 키에 넣어 일반 검색과 저자명 검색 결과를 구분합니다. `useInfiniteQuery`로 다음 페이지를 불러옵니다. |
+| XState v5 | 검색창의 상태를 [하나의 상태 머신](src/features/search-flow/model/machine.ts)으로 관리해 최근 검색어 목록과 상세검색 팝업이 동시에 열리지 않도록 합니다. |
 | Tailwind CSS v4 | Figma의 색상·글자 크기·간격을 [디자인 토큰](src/app/styles/tokens.css)으로 공유합니다. |
 | Tailwind Variants · tailwind-merge | 버튼 스타일을 [공통 규칙](src/shared/lib/tv.ts)으로 조합해 글자 크기와 색상이 서로 덮어쓰지 않습니다. |
 | Oxlint · Steiger | 제품 코드의 `useEffect` 사용과 FSD 의존 규칙 위반을 PR에서 잡아냅니다. |
@@ -122,20 +124,20 @@ FSD v2.1에 따라 페이지 구성과 공통 UI, 도서 데이터를 분리했�
 
 같은 탭에서 **내가 찜한 책**을 열었다가 상단의 **도서 검색**을 누르면 이전 검색 조건과 펼쳐 둔 책을 유지합니다.
 [검색 세션](src/app/layouts/search-session.ts)은 찜 목록으로 이동할 때 스크롤 위치를 저장하고, [검색 화면이 준비되면 한 번만 복원합니다](src/features/restore-search-scroll/model/machine.ts).
-검색 화면을 새로고침하면 URL에 담긴 검색 조건은 남고, 앱이 기억한 스크롤 위치와 펼침 상태는 초기화됩니다.
+새로고침하면 URL에 담긴 검색 조건은 남지만 앱에서 스크롤 위치와 책의 펼침 상태를 복원하지 않습니다.
 
 ### 검색 기록과 찜 목록
 
 - 최근 검색어는 최대 **8개**까지 저장하고 같은 단어를 다시 검색하면 맨 앞으로 옮깁니다.
-- 찜할 때 책 정보도 저장하므로 목록을 다시 열어도 API를 호출할 필요가 없습니다.
-- 저장에 실패하면 찜 상태는 그대로 유지합니다. [최근 검색어](src/features/manage-search-history/model/use-search-history.ts)는 현재 화면에 반영되지만 저장에 성공하기 전에 화면을 떠나면 변경분이 사라질 수 있습니다.
+- 찜할 때 책 정보도 함께 저장합니다. 저장에 실패하면 기존 찜 목록을 유지합니다.
+- [최근 검색어](src/features/manage-search-history/model/use-search-history.ts)는 저장에 실패해도 현재 화면에 표시합니다. 검색 화면을 다시 열면 마지막으로 저장에 성공한 목록을 불러옵니다.
 
 ### 모바일과 키보드
 
 - 화면 너비가 **768px 미만**이면 상세검색이 바텀시트로 열립니다.
 - 시트 손잡이를 아래로 64px 이상 당기면 닫히고 짧게 당기면 제자리로 돌아갑니다.
-- 화면을 넓혀 팝업으로 전환해도 입력하던 검색어와 조건이 남습니다.
-- 기본 검색창에서 한글을 조합하는 중에 Enter를 눌러도 검색이 두 번 실행되지 않습니다.
+- 화면을 넓혀 팝업으로 전환해도 입력하던 검색어와 선택한 조건은 그대로 유지됩니다.
+- 기본 검색창에서 한글을 조합하는 동안에는 Enter를 눌러도 검색을 실행하지 않습니다.
 - 검색창에서 아래쪽 방향키를 누르면 가장 최근에 검색한 단어로 이동합니다.
 - 데스크톱 상세검색에서 방향키로 조건을 고르고 Enter로 확정합니다. 조건 목록이 열려 있으면 Escape로 목록을 닫고, 한 번 더 누르면 팝업이 닫히면서 상세검색 버튼으로 포커스가 돌아갑니다.
 
