@@ -15,7 +15,14 @@
 
 Node.js와 npm이 필요합니다. Node.js 22를 사용한다면 22.22.2 이상, 24를 사용한다면 24.15.0 이상을 설치하세요.
 
-1. 저장소 루트에서 `npm ci`를 실행합니다.
+1. 저장소를 복제하고 의존성을 설치합니다.
+
+   ```bash
+   git clone https://github.com/dev-nicelee/cdri-books-jongseolee.git
+   cd cdri-books-jongseolee
+   npm ci
+   ```
+
 2. 루트에 `.env`를 준비합니다.
    - 전달받은 `.env`가 있으면 그대로 사용합니다.
    - 없으면 `cp -n .env.example .env`를 실행하고 `KAKAO_REST_API_KEY`에 카카오 REST API 키를 입력합니다.
