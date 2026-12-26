@@ -67,7 +67,8 @@ afterEach(() => {
 })
 
 describe('keep accordion state across header menus', () => {
-  it('AC-ACC-KEEP-001: search accordion stays open after visiting favorites', async () => {
+  // AC-ACC-KEEP-001
+  it('search accordion stays open after visiting favorites', async () => {
     const user = userEvent.setup()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(pageResponse(1, 1)))
     renderApp('/')
@@ -86,7 +87,8 @@ describe('keep accordion state across header menus', () => {
     ).toHaveAttribute('aria-expanded', 'true')
   })
 
-  it('AC-ACC-KEEP-002: favorites accordion stays open after visiting search', async () => {
+  // AC-ACC-KEEP-002
+  it('favorites accordion stays open after visiting search', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       FAVORITES_STORAGE_KEY,
@@ -106,7 +108,8 @@ describe('keep accordion state across header menus', () => {
     ).toHaveAttribute('aria-expanded', 'true')
   })
 
-  it('AC-ACC-KEEP-003: search and favorites accordion states stay independent', async () => {
+  // AC-ACC-KEEP-003
+  it('search and favorites accordion states stay independent', async () => {
     const user = userEvent.setup()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(pageResponse(1, 1)))
     renderApp('/')
@@ -135,7 +138,8 @@ describe('keep accordion state across header menus', () => {
     ).toHaveAttribute('aria-expanded', 'true')
   })
 
-  it('AC-ACCR-002 같은 검색어를 다시 제출하면 주소가 그대로여도 검색 목록을 접는다', async () => {
+  // AC-ACCR-002
+  it('같은 검색어를 다시 제출하면 주소가 그대로여도 검색 목록을 접는다', async () => {
     const user = userEvent.setup()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(pageResponse(1, 1)))
     const { router } = renderApp('/')
@@ -151,7 +155,8 @@ describe('keep accordion state across header menus', () => {
     expect(await toggle()).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('AC-ACC-KEEP-004: a new search or the logo resets the search accordion', async () => {
+  // AC-ACC-KEEP-004
+  it('a new search or the logo resets the search accordion', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -205,7 +210,8 @@ describe('keep accordion state across header menus', () => {
     ).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('AC-ACC-KEEP-005: a reload drops the in-memory accordion state', async () => {
+  // AC-ACC-KEEP-005
+  it('a reload drops the in-memory accordion state', async () => {
     const user = userEvent.setup()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(pageResponse(1, 1)))
     const first = renderApp('/')
@@ -224,7 +230,8 @@ describe('keep accordion state across header menus', () => {
     ).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('AC-ACC-KEEP-SCROLL: restores search scroll while an accordion stays open', async () => {
+  // AC-ACC-KEEP-SCROLL
+  it('restores search scroll while an accordion stays open', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',

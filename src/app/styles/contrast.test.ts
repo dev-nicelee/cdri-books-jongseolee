@@ -39,7 +39,8 @@ function contrast(foreground: string, background: string) {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
-describe('AC-A11Y-004 body text contrast', () => {
+// AC-A11Y-004
+describe('body text contrast', () => {
   it('keeps body text and count colors at WCAG AA', () => {
     const white = token('--color-white')
     const light = token('--color-light-gray')

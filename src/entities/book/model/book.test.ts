@@ -18,7 +18,8 @@ const book = {
 }
 
 describe('book guards', () => {
-  it('AC-BOUND-003: accepts a book only when every field matches', () => {
+  // AC-BOUND-003
+  it('accepts a book only when every field matches', () => {
     expect(isBook(book)).toBe(true)
     expect(isBook({ ...book, salePrice: 9000 })).toBe(true)
     expect(isBook({ id: book.id, title: book.title })).toBe(false)

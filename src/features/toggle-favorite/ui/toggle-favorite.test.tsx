@@ -4,7 +4,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { ToggleFavorite } from './toggle-favorite'
 
 describe('ToggleFavorite heart icon', () => {
-  it('AC-HEART-001: renders the like/line icon when the book is not favorited', () => {
+  // AC-HEART-001
+  it('renders the like/line icon when the book is not favorited', () => {
     render(
       <ToggleFavorite pressed={false} title="미움받을 용기" onToggle={() => {}} />,
     )
@@ -21,7 +22,8 @@ describe('ToggleFavorite heart icon', () => {
     expect(button).not.toHaveTextContent('♡')
   })
 
-  it('AC-HEART-001: renders the like/fill icon when the book is favorited', () => {
+  // AC-HEART-001
+  it('renders the like/fill icon when the book is favorited', () => {
     render(
       <ToggleFavorite pressed title="미움받을 용기" onToggle={() => {}} />,
     )
@@ -38,7 +40,8 @@ describe('ToggleFavorite heart icon', () => {
     expect(button).not.toHaveTextContent('♥')
   })
 
-  it('AC-HEART-002: keeps aria-pressed in sync when the heart is clicked', async () => {
+  // AC-HEART-002
+  it('keeps aria-pressed in sync when the heart is clicked', async () => {
     const user = userEvent.setup()
     const onToggle = vi.fn()
     render(
@@ -49,7 +52,8 @@ describe('ToggleFavorite heart icon', () => {
     expect(onToggle).toHaveBeenCalledTimes(1)
   })
 
-  it('AC-HEART-005: can receive keyboard focus on the heart button', async () => {
+  // AC-HEART-005
+  it('can receive keyboard focus on the heart button', async () => {
     const user = userEvent.setup()
     render(
       <ToggleFavorite pressed={false} title="미움받을 용기" onToggle={() => {}} />,

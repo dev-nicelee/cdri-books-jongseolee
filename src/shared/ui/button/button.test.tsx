@@ -4,7 +4,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { Button, type ButtonSize, type ButtonVariant } from './button'
 
 describe('Button', () => {
-  it('AC-UI-004: renders four variants, ignores clicks when disabled, and shows loading', async () => {
+  // AC-UI-004
+  it('renders four variants, ignores clicks when disabled, and shows loading', async () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
 
@@ -44,7 +45,8 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled()
   })
 
-  it('AC-UI-005: renders a link button as an anchor with href', () => {
+  // AC-UI-005
+  it('renders a link button as an anchor with href', () => {
     render(
       <Button href="https://example.com/book" target="_blank">
         구매하기
@@ -58,7 +60,8 @@ describe('Button', () => {
   })
 })
 
-describe('AC-TVBUTTON-001/002 버튼 선택지와 키보드 동작', () => {
+// AC-TVBUTTON-001/002
+describe('버튼 선택지와 키보드 동작', () => {
   it('4개 모양과 3개 크기를 조합하고 기본 속성을 유지한다', () => {
     const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost']
     const sizes: ButtonSize[] = ['sm', 'md', 'lg']

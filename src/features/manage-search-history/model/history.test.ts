@@ -7,7 +7,8 @@ import {
 } from './history'
 
 describe('search history', () => {
-  it('AC-HIST-001 AC-HRED-001: drops the oldest query when an 8-item history gets a new one', () => {
+  // AC-HIST-001 AC-HRED-001
+  it('drops the oldest query when an 8-item history gets a new one', () => {
     const history = ['1', '2', '3', '4', '5', '6', '7', '8']
     expect(searchHistoryReducer(history, { type: 'RECORD', query: '9' })).toEqual([
       '9',
@@ -25,11 +26,13 @@ describe('search history', () => {
     expect(searchHistoryReducer(['가', '나', '다'], { type: 'RECORD', query: '나' })).toEqual(['나', '가', '다'])
   })
 
-  it('AC-HIST-003: removes only the selected query', () => {
+  // AC-HIST-003
+  it('removes only the selected query', () => {
     expect(searchHistoryReducer(['가', '나', '다'], { type: 'REMOVE', query: '나' })).toEqual(['가', '다'])
   })
 
-  it('AC-HRED-004 추가와 삭제를 이어서 처리해도 원래 목록을 변경하지 않는다', () => {
+  // AC-HRED-004
+  it('추가와 삭제를 이어서 처리해도 원래 목록을 변경하지 않는다', () => {
     const initial = ['봄', '여름']
     const recorded = searchHistoryReducer(initial, { type: 'RECORD', query: ' 여름 ' })
     const next = searchHistoryReducer(recorded, { type: 'REMOVE', query: '봄' })
@@ -39,7 +42,8 @@ describe('search history', () => {
     expect(searchHistoryReducer(next, { type: 'RECORD', query: ' ' })).toBe(next)
   })
 
-  it('AC-HIST-002: restores history from localStorage', () => {
+  // AC-HIST-002
+  it('restores history from localStorage', () => {
     const storage = new Map<string, string>()
     const memoryStorage = {
       getItem: (key: string) => storage.get(key) ?? null,
@@ -58,7 +62,8 @@ describe('search history', () => {
     ])
   })
 
-  it('AC-STORE-003: writeSearchHistory returns false when storage throws QuotaExceededError', () => {
+  // AC-STORE-003
+  it('writeSearchHistory returns false when storage throws QuotaExceededError', () => {
     const storage = {
       setItem: () => {
         throw new DOMException(

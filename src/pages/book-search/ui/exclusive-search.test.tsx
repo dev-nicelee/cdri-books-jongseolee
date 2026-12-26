@@ -24,10 +24,10 @@ describe('exclusive search', () => {
   const mainInput = () => screen.getByLabelText('검색어')
 
   it.each([
-    ['AC-QUERYINPUT-001', '', '제목', 'title'],
-    ['AC-QUERYINPUT-002', '&target=title', '제목', 'title'],
-    ['AC-QUERYINPUT-002', '&target=title', '저자명', 'person'],
-  ])('%s: submitting 봄%s as %s replaces the main draft', async (_, initial, field, target) => {
+    ['', '제목', 'title'], // AC-QUERYINPUT-001
+    ['&target=title', '제목', 'title'], // AC-QUERYINPUT-002
+    ['&target=title', '저자명', 'person'], // AC-QUERYINPUT-002
+  ])('기존 주소가 ?query=봄%s일 때 %s 검색을 확정하면 입력 중인 검색어를 교체한다', async (initial, field, target) => {
     const user = userEvent.setup()
     stubSearch()
     const { router } = renderApp('/?query=봄' + initial)
@@ -47,7 +47,8 @@ describe('exclusive search', () => {
     expect(params.get('target')).toBe(target)
   })
 
-  it('AC-QUERYINPUT-003: history and browser navigation restore the committed query', async () => {
+  // AC-QUERYINPUT-003
+  it('최근 검색어를 선택하거나 브라우저로 이동하면 확정한 검색어를 복원한다', async () => {
     const user = userEvent.setup()
     stubSearch()
     const { router } = renderApp('/')
@@ -69,7 +70,8 @@ describe('exclusive search', () => {
     expect(mainInput()).toHaveValue('봄')
   })
 
-  it('AC-QUERYINPUT-004: cancelling detail search keeps the draft and results', async () => {
+  // AC-QUERYINPUT-004
+  it('상세검색을 취소하면 입력 중인 검색어와 기존 결과를 유지한다', async () => {
     const user = userEvent.setup()
     const fetchMock = stubSearch()
     const { router } = renderApp('/?query=봄')
@@ -85,7 +87,8 @@ describe('exclusive search', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
-  it('AC-EXCL-001 AC-SM-004 AC-SMFLOW-003: full search after detail search sends no target', async () => {
+  // AC-EXCL-001 AC-SM-004 AC-SMFLOW-003
+  it('상세검색 후 일반 검색을 하면 검색 대상 조건을 제외한다', async () => {
     const user = userEvent.setup()
     const fetchMock = stubSearch()
     const { router } = renderApp('/')
@@ -114,7 +117,8 @@ describe('exclusive search', () => {
     expect(lastUrl).not.toContain('target=')
   })
 
-  it('AC-EXCL-003 AC-SMFLOW-004: reload and back keep the search mode aligned with the URL', async () => {
+  // AC-EXCL-003 AC-SMFLOW-004
+  it('새로고침과 뒤로 가기 후 URL에 맞는 검색 방식을 유지한다', async () => {
     const user = userEvent.setup()
     const fetchMock = stubSearch()
     const first = renderApp('/?query=하루키&target=person')

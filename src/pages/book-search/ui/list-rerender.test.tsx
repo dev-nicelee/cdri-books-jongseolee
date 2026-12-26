@@ -41,7 +41,8 @@ afterEach(() => {
 })
 
 describe('search list row rerenders', () => {
-  it('AC-PERF-RENDER-001: accordion toggle does not rerender unchanged sibling rows', async () => {
+  // AC-PERF-RENDER-001
+  it('accordion toggle does not rerender unchanged sibling rows', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -72,7 +73,8 @@ describe('search list row rerenders', () => {
     )
   })
 
-  it('AC-PERF-RENDER-002: favorite toggle does not rerender unchanged sibling rows', async () => {
+  // AC-PERF-RENDER-002
+  it('favorite toggle does not rerender unchanged sibling rows', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',

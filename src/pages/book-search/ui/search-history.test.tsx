@@ -11,7 +11,8 @@ afterEach(() => {
 })
 
 describe('search history', () => {
-  it('AC-HIST-002: shows saved history after the page is opened again', async () => {
+  // AC-HIST-002
+  it('shows saved history after the page is opened again', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       SEARCH_HISTORY_STORAGE_KEY,
@@ -28,7 +29,8 @@ describe('search history', () => {
     expect(screen.getByRole('button', { name: '무라카미 하루키' })).toBeInTheDocument()
   })
 
-  it('AC-HIST-003 AC-HRED-002: removes only the clicked history item', async () => {
+  // AC-HIST-003 AC-HRED-002
+  it('removes only the clicked history item', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       SEARCH_HISTORY_STORAGE_KEY,
@@ -44,7 +46,8 @@ describe('search history', () => {
     expect(screen.getByRole('button', { name: '무라카미 하루키' })).toBeInTheDocument()
   })
 
-  it('AC-FOCUS-004: marks pointer focus when the closed search box is clicked', async () => {
+  // AC-FOCUS-004
+  it('marks pointer focus when the closed search box is clicked', async () => {
     const user = userEvent.setup()
     renderApp('/')
     const input = screen.getByPlaceholderText('검색어를 입력하세요')
@@ -57,7 +60,8 @@ describe('search history', () => {
     expect(input).toHaveFocus()
   })
 
-  it('AC-FOCUS-001: marks pointer focus when history is opened with the mouse', async () => {
+  // AC-FOCUS-001
+  it('marks pointer focus when history is opened with the mouse', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       SEARCH_HISTORY_STORAGE_KEY,
@@ -75,7 +79,8 @@ describe('search history', () => {
     expect(screen.getByRole('button', { name: '노르웨이 숲' })).toHaveFocus()
   })
 
-  it('AC-AUTO-001: keeps autocomplete="off" on the main search input so native suggestions stay hidden', async () => {
+  // AC-AUTO-001
+  it('keeps autocomplete="off" on the main search input so native suggestions stay hidden', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       SEARCH_HISTORY_STORAGE_KEY,
@@ -114,7 +119,8 @@ describe('search history', () => {
     expect(fetchMock).toHaveBeenCalled()
   })
 
-  it('AC-STORE-004 AC-HRED-003: still searches when saving history throws QuotaExceededError', async () => {
+  // AC-STORE-004 AC-HRED-003
+  it('still searches when saving history throws QuotaExceededError', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,

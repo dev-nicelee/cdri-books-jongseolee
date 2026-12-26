@@ -25,21 +25,24 @@ afterEach(() => {
 })
 
 describe('favorites page', () => {
-  it('AC-FAV-001: shows the empty favorites message and zero count', () => {
+  // AC-FAV-001
+  it('shows the empty favorites message and zero count', () => {
     renderApp('/favorites')
     expect(screen.getByText('찜한 책이 없습니다.')).toBeInTheDocument()
     expect(screen.getByText((_, node) => node?.textContent === '총 0건')).toBeInTheDocument()
     expect(document.querySelector('img[alt=""]')).toBeInTheDocument()
   })
 
-  it('AC-FAV-002: count matches the favorite list length', () => {
+  // AC-FAV-002
+  it('count matches the favorite list length', () => {
     localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([favorite]))
     renderApp('/favorites')
     expect(screen.getByText((_, node) => node?.textContent === '총 1건')).toBeInTheDocument()
     expect(screen.getByText('미움받을 용기')).toBeInTheDocument()
   })
 
-  it('AC-FAV-004: removing a favorite updates the list and count', async () => {
+  // AC-FAV-004
+  it('removing a favorite updates the list and count', async () => {
     const user = userEvent.setup()
     localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([favorite]))
     renderApp('/favorites')

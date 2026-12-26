@@ -3,7 +3,8 @@ import { toDetailSearch, toFullSearch } from './exclusive-search'
 import { toSearchParams } from './search-params'
 
 describe('exclusive search', () => {
-  it('AC-EXCL-001: full search drops the previous detail target', () => {
+  // AC-EXCL-001
+  it('full search drops the previous detail target', () => {
     const detail = toDetailSearch('하루키', 'person')
     const full = toFullSearch('하루키')
 
@@ -13,7 +14,8 @@ describe('exclusive search', () => {
     expect(toSearchParams(full).has('target')).toBe(false)
   })
 
-  it('AC-EXCL-002: a condition cannot keep both a target and a full-search mode', () => {
+  // AC-EXCL-002
+  it('a condition cannot keep both a target and a full-search mode', () => {
     const full = toFullSearch('책')
     const detail = toDetailSearch('책', 'title')
 

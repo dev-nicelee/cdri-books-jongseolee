@@ -8,7 +8,8 @@ afterEach(() => {
 })
 
 describe('search empty state', () => {
-  it('AC-EMPTY-004: shows zero count and the empty illustration before any search', () => {
+  // AC-EMPTY-004
+  it('shows zero count and the empty illustration before any search', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
 
@@ -25,7 +26,8 @@ describe('search empty state', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('AC-EMPTY-003: shows the same empty illustration after a search with no books', async () => {
+  // AC-EMPTY-003
+  it('shows the same empty illustration after a search with no books', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({

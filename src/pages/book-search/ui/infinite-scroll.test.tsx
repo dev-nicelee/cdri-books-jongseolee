@@ -49,11 +49,11 @@ afterEach(() => {
 
 describe('search infinite scroll', () => {
   it.each([
-    { ac: 'AC-REOBSERVE-001', refreshFails: false, nextFails: false },
-    { ac: 'AC-REOBSERVE-002', refreshFails: true, nextFails: false },
-    { ac: 'AC-REOBSERVE-003', refreshFails: true, nextFails: true },
+    { refreshFails: false, nextFails: false }, // AC-REOBSERVE-001
+    { refreshFails: true, nextFails: false }, // AC-REOBSERVE-002
+    { refreshFails: true, nextFails: true }, // AC-REOBSERVE-003
   ])(
-    '$ac: observes the list end again when a refresh settles before React renders',
+    '렌더링 전에 갱신이 끝나도 목록 끝을 다시 관찰한다 (갱신 실패 $refreshFails, 추가 요청 실패 $nextFails)',
     async ({ refreshFails, nextFails }) => {
       const first = pageResponse(1, 20)
       const second = pageResponse(2, 20)
@@ -100,7 +100,8 @@ describe('search infinite scroll', () => {
   )
 
   it.each([10, 20])(
-    'AC-REFETCH-001 AC-REFETCH-002 AC-REFETCH-003: resumes at the visible list end after refreshing to %i results',
+    // AC-REFETCH-001 AC-REFETCH-002 AC-REFETCH-003
+    '결과가 %i건으로 갱신된 뒤에도 목록 끝이 보이면 다음 페이지를 요청한다',
     async (total) => {
       const user = userEvent.setup()
       let finishRefresh: (() => void) | undefined
@@ -139,7 +140,8 @@ describe('search infinite scroll', () => {
     },
   )
 
-  it('AC-PAGE-002: shows the first 10 results and appends the next 10 at the list end', async () => {
+  // AC-PAGE-002
+  it('shows the first 10 results and appends the next 10 at the list end', async () => {
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const page = Number(new URL(input, 'http://localhost').searchParams.get('page'))
       return Promise.resolve(pageResponse(page, 25))
@@ -159,7 +161,8 @@ describe('search infinite scroll', () => {
     expect(String(fetchMock.mock.calls[1]?.[0])).toContain('size=10')
   })
 
-  it('AC-PAGE-003: does not request another page after is_end', async () => {
+  // AC-PAGE-003
+  it('does not request another page after is_end', async () => {
     const fetchMock = vi.fn().mockResolvedValue(pageResponse(1, 10))
     vi.stubGlobal('fetch', fetchMock)
 
@@ -171,7 +174,8 @@ describe('search infinite scroll', () => {
     })
   })
 
-  it('AC-PAGE-004: does not request the same next page twice while it is loading', async () => {
+  // AC-PAGE-004
+  it('does not request the same next page twice while it is loading', async () => {
     let resolveSecond: ((value: unknown) => void) | undefined
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const page = Number(new URL(input, 'http://localhost').searchParams.get('page'))
@@ -200,7 +204,8 @@ describe('search infinite scroll', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('AC-PAGE-006: does not render pagination dots, a more button, or page numbers', async () => {
+  // AC-PAGE-006
+  it('does not render pagination dots, a more button, or page numbers', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(pageResponse(1, 25)),
@@ -214,7 +219,8 @@ describe('search infinite scroll', () => {
     expect(document.body.textContent).not.toContain('페이지 당 10개')
   })
 
-  it('AC-PAGE-007: starts again from the first 10 results when the search condition changes', async () => {
+  // AC-PAGE-007
+  it('starts again from the first 10 results when the search condition changes', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const url = new URL(input, 'http://localhost')
@@ -252,7 +258,8 @@ describe('search infinite scroll', () => {
     expect(screen.queryByText('테스트 책 1')).not.toBeInTheDocument()
   })
 
-  it('AC-REFETCH-003: retries the next page after a load-more failure', async () => {
+  // AC-REFETCH-003
+  it('retries the next page after a load-more failure', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const page = Number(new URL(input, 'http://localhost').searchParams.get('page'))

@@ -9,7 +9,8 @@ afterEach(() => {
 })
 
 describe('search states', () => {
-  it('AC-STATE-001: shows the empty result message when there are no books', async () => {
+  // AC-STATE-001
+  it('shows the empty result message when there are no books', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
@@ -39,7 +40,8 @@ describe('search states', () => {
     expect(screen.getByText('검색 결과를 불러오는 중이에요')).toBeInTheDocument()
   })
 
-  it('AC-STATE-002: retries the search after a failed request', async () => {
+  // AC-STATE-002
+  it('retries the search after a failed request', async () => {
     const user = userEvent.setup()
     const fetchMock = vi
       .fn()
@@ -79,7 +81,8 @@ describe('search states', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('AC-BOUND-002: shows the existing error screen when the search response is invalid', async () => {
+  // AC-BOUND-002
+  it('shows the existing error screen when the search response is invalid', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
@@ -96,7 +99,8 @@ describe('search states', () => {
     expect(screen.getByRole('button', { name: '다시 시도' })).toBeInTheDocument()
   })
 
-  it('AC-STATE-003: shows a fallback image when the cover fails to load', async () => {
+  // AC-STATE-003
+  it('shows a fallback image when the cover fails to load', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({

@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { BookCover } from './book-cover'
 
-it.each(['sm', 'lg'] as const)('AC-TVSTYLE-001/002 %s 표지 실패 후 URL이 바뀌면 다시 시도한다', size => {
+// AC-TVSTYLE-001/002
+it.each(['sm', 'lg'] as const)('%s 표지 실패 후 URL이 바뀌면 다시 시도한다', size => {
   const props = { size, alt: '책 표지' }
   const { rerender } = render(<BookCover {...props} src="/broken.png" />)
   fireEvent.error(screen.getByRole('img', { name: props.alt }))

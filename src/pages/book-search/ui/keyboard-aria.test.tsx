@@ -19,7 +19,8 @@ describe('keyboard and aria', () => {
     return { user, open, select, input: screen.getByLabelText('상세 검색어') }
   }
 
-  it('AC-DETAILFOCUS-001: arrows preview options and Enter commits without losing focus', async () => {
+  // AC-DETAILFOCUS-001
+  it('arrows preview options and Enter commits without losing focus', async () => {
     const { user, select } = await openDetailSearch()
     await user.tab({ shift: true })
     await user.keyboard('{ArrowDown}')
@@ -38,7 +39,8 @@ describe('keyboard and aria', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
-  it('AC-DETAILFOCUS-002: clicking an option leaves the input one Tab away', async () => {
+  // AC-DETAILFOCUS-002
+  it('clicking an option leaves the input one Tab away', async () => {
     const { user, select, input } = await openDetailSearch()
     await user.click(select)
     await user.click(screen.getByRole('option', { name: '출판사' }))
@@ -48,7 +50,8 @@ describe('keyboard and aria', () => {
     expect(input).toHaveFocus()
   })
 
-  it('AC-DETAILFOCUS-003: Escape cancels the menu before closing the dialog', async () => {
+  // AC-DETAILFOCUS-003
+  it('Escape cancels the menu before closing the dialog', async () => {
     const { user, select, open } = await openDetailSearch()
     await user.tab({ shift: true })
     await user.keyboard('{ArrowUp}')
@@ -62,7 +65,8 @@ describe('keyboard and aria', () => {
     expect(open).toHaveFocus()
   })
 
-  it('AC-DETAILFOCUS-004: Tab skips options and wraps both ways in the dialog', async () => {
+  // AC-DETAILFOCUS-004
+  it('Tab skips options and wraps both ways in the dialog', async () => {
     const { user, select, input } = await openDetailSearch()
     await user.click(select)
     await user.tab()
@@ -77,7 +81,8 @@ describe('keyboard and aria', () => {
     expect(submit).toHaveFocus()
   })
 
-  it('AC-A11Y-001 AC-EFF-003: opens the popup, closes it with Escape, and restores focus', async () => {
+  // AC-A11Y-001 AC-EFF-003
+  it('opens the popup, closes it with Escape, and restores focus', async () => {
     const user = userEvent.setup()
     renderApp('/')
 
@@ -100,7 +105,8 @@ describe('keyboard and aria', () => {
     expect(screen.getByRole('button', { name: '상세검색' })).toHaveFocus()
   })
 
-  it('AC-A11Y-002: keeps search history open while focus moves into the list', async () => {
+  // AC-A11Y-002
+  it('keeps search history open while focus moves into the list', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       SEARCH_HISTORY_STORAGE_KEY,
@@ -125,7 +131,8 @@ describe('keyboard and aria', () => {
     expect(input).toHaveFocus()
   })
 
-  it('AC-A11Y-003: names each accordion toggle with the book title', async () => {
+  // AC-A11Y-003
+  it('names each accordion toggle with the book title', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({

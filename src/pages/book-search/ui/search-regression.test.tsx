@@ -42,7 +42,8 @@ function jsonResponse(title: string) {
 }
 
 describe('search regressions', () => {
-  it('AC-CACHE-004: reuses a fresh search result when the same query is opened again', async () => {
+  // AC-CACHE-004
+  it('reuses a fresh search result when the same query is opened again', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse('미움받을 용기'))
     vi.stubGlobal('fetch', fetchMock)
@@ -58,7 +59,8 @@ describe('search regressions', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
-  it('AC-RACE-001: ignores a slower previous search after the query changes', async () => {
+  // AC-RACE-001
+  it('ignores a slower previous search after the query changes', async () => {
     let resolvePrevious: ((value: ReturnType<typeof jsonResponse>) => void) | undefined
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const query = new URL(input, 'http://localhost').searchParams.get('query')
@@ -86,7 +88,8 @@ describe('search regressions', () => {
     expect(screen.queryByText('이전 책')).not.toBeInTheDocument()
   })
 
-  it('AC-ACC-004: keeps more than one accordion open', async () => {
+  // AC-ACC-004
+  it('keeps more than one accordion open', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(
       'fetch',
@@ -107,7 +110,8 @@ describe('search regressions', () => {
     expect(screen.getByText('둘째 책 소개')).toBeInTheDocument()
   })
 
-  it('AC-HIST-004: moves a repeated search to the front of the history list', async () => {
+  // AC-HIST-004
+  it('moves a repeated search to the front of the history list', async () => {
     const user = userEvent.setup()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse('검색 결과')))
     localStorage.setItem(
@@ -136,7 +140,8 @@ describe('search regressions', () => {
     ])
   })
 
-  it('AC-CACHE-005: loads result covers lazily', async () => {
+  // AC-CACHE-005
+  it('loads result covers lazily', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse('미움받을 용기')))
 
     renderApp('/?query=용기')

@@ -26,7 +26,8 @@ afterEach(() => {
 })
 
 describe('useFavorites', () => {
-  it('AC-STORE-002: keeps the previous favorite state when localStorage.setItem throws QuotaExceededError', () => {
+  // AC-STORE-002
+  it('keeps the previous favorite state when localStorage.setItem throws QuotaExceededError', () => {
     const { result } = renderHook(() => useFavorites())
     expect(result.current.favorites).toEqual([])
     expect(result.current.isFavorite(book)).toBe(false)

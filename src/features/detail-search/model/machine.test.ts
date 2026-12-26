@@ -3,7 +3,8 @@ import { createActor } from 'xstate'
 import { detailSearchMachine } from './machine'
 
 describe('상세검색의 화면 전환', () => {
-  it('AC-DFLOW-001/002 탐색 중인 메뉴는 닫고 모바일에서 선택한 조건은 유지한다', () => {
+  // AC-DFLOW-001/002
+  it('탐색 중인 메뉴는 닫고 모바일에서 선택한 조건은 유지한다', () => {
     const actor = createActor(detailSearchMachine).start()
     actor.send({ type: 'MOVE', step: 1 })
     actor.send({ type: 'MOVE', step: 1 })
@@ -16,7 +17,8 @@ describe('상세검색의 화면 전환', () => {
     actor.stop()
   })
 
-  it('AC-DFLOW-003 드래그 취소와 경계값을 구분하고 닫는 중에는 새 입력을 무시한다', () => {
+  // AC-DFLOW-003
+  it('드래그 취소와 경계값을 구분하고 닫는 중에는 새 입력을 무시한다', () => {
     const actor = createActor(detailSearchMachine).start()
     actor.send({ type: 'MOBILE' })
     actor.send({ type: 'DRAG_START' })

@@ -22,7 +22,8 @@ const discounted: Book = {
 
 describe('book accordion', () => {
   it.each([discounted.salePrice, null])(
-    'AC-DETAILWIDTH-001: shows introduction and applicable price labels (sale %s)',
+    // AC-DETAILWIDTH-001
+    'shows introduction and applicable price labels (sale %s)',
     (salePrice) => {
       render(<BookListItem book={{ ...discounted, salePrice }} expanded />)
       expect(screen.getByText(discounted.contents)).toBeVisible()
@@ -30,7 +31,8 @@ describe('book accordion', () => {
     },
   )
 
-  it('AC-DETAILWIDTH-002: long text keeps both actions available after expansion', async () => {
+  // AC-DETAILWIDTH-002
+  it('long text keeps both actions available after expansion', async () => {
     const user = userEvent.setup()
     const title = '긴 제목 '.repeat(12).trim()
     const contents = '책을 소개하는 문장입니다. '.repeat(30).trim()
@@ -48,7 +50,8 @@ describe('book accordion', () => {
     expect(screen.queryByTestId('book-detail')).not.toBeInTheDocument()
   })
 
-  it('AC-ACC-001: expands and collapses the selected book', async () => {
+  // AC-ACC-001
+  it('expands and collapses the selected book', async () => {
     const user = userEvent.setup()
     render(<BookListItem book={discounted} />)
 
@@ -68,7 +71,8 @@ describe('book accordion', () => {
     expect(screen.queryByText('책 소개 문장')).not.toBeInTheDocument()
   })
 
-  it('AC-ACC-002: hides the sale price when the book has no discount', async () => {
+  // AC-ACC-002
+  it('hides the sale price when the book has no discount', async () => {
     const user = userEvent.setup()
     render(<BookListItem book={{ ...discounted, salePrice: null }} />)
 
@@ -78,7 +82,8 @@ describe('book accordion', () => {
     expect(detail).not.toHaveTextContent('13,410원')
   })
 
-  it('AC-ACC-003: shows the original price and the sale price', async () => {
+  // AC-ACC-003
+  it('shows the original price and the sale price', async () => {
     const user = userEvent.setup()
     render(<BookListItem book={discounted} />)
 
@@ -91,7 +96,8 @@ describe('book accordion', () => {
     expect(detail).toHaveTextContent('13,410원')
   })
 
-  it('AC-ACCUI-001: shows 원가 and 할인가 labels beside each amount', async () => {
+  // AC-ACCUI-001
+  it('shows 원가 and 할인가 labels beside each amount', async () => {
     const user = userEvent.setup()
     render(<BookListItem book={discounted} />)
 
@@ -103,7 +109,8 @@ describe('book accordion', () => {
     expect(detail).toHaveTextContent('13,410원')
   })
 
-  it('AC-ACCUI-002: hides the 할인가 label and amount when there is no sale price', async () => {
+  // AC-ACCUI-002
+  it('hides the 할인가 label and amount when there is no sale price', async () => {
     const user = userEvent.setup()
     render(<BookListItem book={{ ...discounted, salePrice: null }} />)
 
@@ -114,7 +121,8 @@ describe('book accordion', () => {
     expect(detail).not.toHaveTextContent('13,410원')
   })
 
-  it('AC-ACC-KEEP-CTRL: restores a controlled expanded accordion', async () => {
+  // AC-ACC-KEEP-CTRL
+  it('restores a controlled expanded accordion', async () => {
     const user = userEvent.setup()
     const onToggle = vi.fn()
     const { rerender } = render(
@@ -135,7 +143,8 @@ describe('book accordion', () => {
     )
   })
 
-  it('AC-ACCUI-004: replaces the collapsed row with the expanded detail', async () => {
+  // AC-ACCUI-004
+  it('replaces the collapsed row with the expanded detail', async () => {
     const user = userEvent.setup()
     render(<BookListItem book={discounted} />)
 

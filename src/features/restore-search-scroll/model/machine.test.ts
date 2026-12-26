@@ -15,7 +15,8 @@ function waitingSession() {
   return { actor, restore }
 }
 
-it('AC-RESTORE-001 같은 주소에서 준비된 첫 화면에만 좌표를 적용한다', () => {
+// AC-RESTORE-001
+it('같은 주소에서 준비된 첫 화면에만 좌표를 적용한다', () => {
   const { actor, restore } = waitingSession()
   actor.send({ ...ready, ready: false })
   expect(restore).not.toHaveBeenCalled()
@@ -25,7 +26,8 @@ it('AC-RESTORE-001 같은 주소에서 준비된 첫 화면에만 좌표를 적�
   actor.stop()
 })
 
-it('AC-RESTORE-002 다른 주소로 이동하면 이전 화면의 완료 이벤트를 무시한다', () => {
+// AC-RESTORE-002
+it('다른 주소로 이동하면 이전 화면의 완료 이벤트를 무시한다', () => {
   const { actor, restore } = waitingSession()
   actor.send({ ...ready, href: '/?query=봄&target=title', ready: false })
   actor.send(ready)
@@ -33,7 +35,8 @@ it('AC-RESTORE-002 다른 주소로 이동하면 이전 화면의 완료 이벤�
   actor.stop()
 })
 
-it('AC-RESTORE-002/003 초기화하면 같은 주소를 다시 열어도 복원하지 않는다', () => {
+// AC-RESTORE-002/003
+it('초기화하면 같은 주소를 다시 열어도 복원하지 않는다', () => {
   const { actor, restore } = waitingSession()
   actor.send({ type: 'RESET' })
   actor.send({ type: 'RETURN' })

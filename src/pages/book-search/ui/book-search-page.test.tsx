@@ -25,7 +25,8 @@ afterEach(() => {
 })
 
 describe('book search page', () => {
-  it('AC-SEARCH-001: shows at most 10 books after Enter', async () => {
+  // AC-SEARCH-001
+  it('shows at most 10 books after Enter', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -52,7 +53,8 @@ describe('book search page', () => {
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain('size=10')
   })
 
-  it('AC-SEARCH-002: shows the total count from response meta', async () => {
+  // AC-SEARCH-002
+  it('shows the total count from response meta', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -67,7 +69,8 @@ describe('book search page', () => {
     expect(await screen.findByText((_, node) => node?.textContent === '총 241건')).toBeInTheDocument()
   })
 
-  it('AC-SEARCH-003: does not request when Enter is pressed with only spaces', async () => {
+  // AC-SEARCH-003
+  it('does not request when Enter is pressed with only spaces', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
@@ -78,7 +81,8 @@ describe('book search page', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('AC-SEARCH-004: does not search on Enter while composing', async () => {
+  // AC-SEARCH-004
+  it('does not search on Enter while composing', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
