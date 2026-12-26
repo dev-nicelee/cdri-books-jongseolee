@@ -1,21 +1,18 @@
 export const SEARCH_HISTORY_LIMIT = 8
 export const SEARCH_HISTORY_STORAGE_KEY = 'cdri-books.search-history'
 
-export function addSearchHistory(history: string[], query: string) {
-  const nextQuery = query.trim()
+export type HistoryEvent =
+  | { type: 'RECORD'; query: string }
+  | { type: 'REMOVE'; query: string }
 
-  if (!nextQuery) {
-    return history
-  }
+export function searchHistoryReducer(history: string[], event: HistoryEvent) {
+  const query = event.query.trim()
+  if (!query) return history
 
-  return [nextQuery, ...history.filter((item) => item !== nextQuery)].slice(
-    0,
-    SEARCH_HISTORY_LIMIT,
-  )
-}
-
-export function removeSearchHistory(history: string[], query: string) {
-  return history.filter((item) => item !== query)
+  const others = history.filter((item) => item !== query)
+  return event.type === 'REMOVE'
+    ? others
+    : [query, ...others].slice(0, SEARCH_HISTORY_LIMIT)
 }
 
 export function readSearchHistory(storage?: Pick<Storage, 'getItem'>) {
