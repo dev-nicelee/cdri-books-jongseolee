@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import {
-  BOOK_SEARCH_PROXY_PATH,
   handleBookSearchRequest,
+  isBookSearchProxyPath,
 } from './book-search-proxy.ts'
 
 export function createBookSearchProxyMiddleware(
@@ -13,14 +13,14 @@ export function createBookSearchProxyMiddleware(
     res: ServerResponse,
     next: () => void,
   ) => {
-    const requestUrl = req.url ?? ''
+    const url = URL.parse(req.url ?? '/', 'http://localhost')
 
-    if (!requestUrl.startsWith(BOOK_SEARCH_PROXY_PATH)) {
+    if (!url || !isBookSearchProxyPath(url.pathname)) {
       next()
       return
     }
 
-    const request = new Request(new URL(requestUrl, 'http://localhost'), {
+    const request = new Request(url, {
       method: req.method ?? 'GET',
     })
     const response = await handleBookSearchRequest(

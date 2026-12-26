@@ -59,7 +59,7 @@ describe('book search proxy', () => {
     expect(JSON.parse(result.body).meta.total_count).toBe(1)
   })
 
-  it('로컬 미들웨어가 /api/books 요청을 처리한다', async () => {
+  it('로컬 미들웨어는 /api/books와 그 하위 경로만 처리한다', async ({ onTestFinished }) => {
     const fetchMock = vi.fn().mockResolvedValue({
       status: 200,
       headers: new Headers({ 'content-type': 'application/json' }),
@@ -80,18 +80,24 @@ describe('book search proxy', () => {
       server.listen(0, '127.0.0.1', resolve)
     })
 
+    onTestFinished(() => server[Symbol.asyncDispose]())
+
     const address = server.address()
     if (!address || typeof address === 'string') {
       throw new Error('server address missing')
     }
 
-    const response = await fetch(
-      `http://127.0.0.1:${address.port}/api/books?query=책&hack=1`,
-    )
-    const body = await response.json()
-
+    const origin = `http://127.0.0.1:${address.port}`
+    const response = await fetch(origin + '/api/books?query=책&hack=1')
     expect(response.status).toBe(200)
-    expect(body).toEqual({ ok: true })
+    expect(await response.json()).toEqual({ ok: true })
+
+    const nested = await fetch(origin + '/api/books/next?query=책')
+    expect(nested.status).toBe(200)
+    const unrelated = await fetch(origin + '/api/bookshelf?query=책')
+    expect(unrelated.status).toBe(404)
+    expect(await unrelated.text()).toBe('missing')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(fetchMock).toHaveBeenCalledWith(
       'https://dapi.kakao.com/v3/search/book?query=%EC%B1%85',
       {
@@ -100,16 +106,6 @@ describe('book search proxy', () => {
         },
       },
     )
-
-    await new Promise<void>((resolve, reject) => {
-      server.close((error) => {
-        if (error) {
-          reject(error)
-          return
-        }
-        resolve()
-      })
-    })
   })
 
   // AC-CF-002

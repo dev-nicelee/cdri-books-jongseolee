@@ -29,9 +29,10 @@ Node.js와 npm이 필요합니다. Node.js 22를 사용한다면 22.22.2 이상,
 3. `npm run dev`를 실행합니다.
 4. 터미널에 표시된 주소를 엽니다. 기본 주소는 [http://localhost:5173](http://localhost:5173)입니다.
 
+`npm run dev`를 실행하면 Vite 개발 서버에서 검색 API 프록시도 함께 동작합니다. 로컬에서는 별도의 백엔드 서버를 실행하거나 Cloudflare 계정을 만들 필요가 없습니다.
+
 > **로컬에서 실제 도서를 검색하려면 카카오 REST API 키가 필요합니다.** 키 없이도 첫 화면을 열고 자동 테스트를 실행할 수 있습니다.
 >
-> 브라우저는 `/api/books`로 검색 조건만 보냅니다. 개발 서버와 운영 Worker는 [같은 프록시](server/book-search-proxy.ts)를 거쳐 카카오에 요청할 때만 키를 사용합니다.
 > 키 이름에 `VITE_`를 붙이거나 `.env`를 커밋하지 마세요.
 
 <details>
@@ -47,38 +48,9 @@ Node.js와 npm이 필요합니다. Node.js 22를 사용한다면 22.22.2 이상,
 | 브라우저 테스트(Playwright) | `npm run test:browser` |
 | 상세검색 팝업 또는 모바일만 검사 | `npm run test:popup` · `npm run test:mobile` |
 | Vite 빌드 미리보기 | `npm run preview` |
-| 로컬 Worker에서 빌드와 미리보기 | `npm run preview:cf` |
 
 [GitHub Actions](.github/workflows/ci.yml)는 PR과 `main` 푸시마다 Node.js 22에서 타입 검사, 린트, Vitest 테스트와 프로덕션 빌드를 실행합니다.
 빌드한 앱은 Playwright로 Chromium에서 열어 [화면 배치와 스크롤 복원](e2e/layout.mjs), [상세검색 팝업](e2e/detail-search-popup.mjs), [모바일 터치 동작](e2e/mobile-search.mjs)을 확인합니다.
-
-</details>
-
-<details>
-<summary>Cloudflare 배포와 직전 버전의 정적 파일 보관</summary>
-
-[Worker 설정](wrangler.jsonc)에서 배포 대상(`cdri-books`)과 정적 파일 경로(`dist`)를 확인합니다.
-제출용 주소의 `jongseolee` Worker는 서비스 바인딩으로 `cdri-books`에 요청을 전달합니다. 앱을 업데이트할 때는 `cdri-books`만 배포하면 됩니다.
-
-제출용 주소와 기존 주소는 도메인이 달라 브라우저가 검색 기록과 찜 목록을 각각 따로 저장합니다.
-
-1. `npx wrangler login`으로 로그인합니다.
-2. 키를 처음 등록하거나 바꿀 때는 `npx wrangler secret put KAKAO_REST_API_KEY`를 실행합니다.
-3. 새 빌드만 배포할 때는 `npm run deploy`를 실행합니다.
-
-**기존 탭도 지원하려면** 직전 배포본의 `dist`를 `../previous-dist`에 보관합니다.
-3단계에서 아래 명령으로 이전 버전의 모듈을 함께 올립니다.
-
-```bash
-npm run build &&
-  rsync -a --ignore-existing ../previous-dist/static/ dist/static/ &&
-  npx wrangler deploy
-```
-
-- 이전 배포본에서는 `static/`만 복사하고 새 `index.html`을 유지합니다.
-- 파일을 합친 뒤 `npm run deploy`를 실행하면 재빌드 과정에서 복사한 파일이 사라집니다.
-- 배포 후 기존 탭에서 찜 화면을 열고 새 탭에서 `/`와 `/favorites`를 새로고침합니다.
-- 흰 화면이 뜨면 `/static/`의 JavaScript 응답에 올바른 `Content-Type`이 있는지 확인합니다.
 
 </details>
 
@@ -94,8 +66,12 @@ FSD v2.1에 따라 페이지 구성과 공통 UI, 도서 데이터를 분리했�
 | [src/features](src/features) | 상세검색, 최근 검색어 관리, 찜 전환, 목록 끝 감지 |
 | [src/entities/book](src/entities/book) | API 응답 검증, 도서 정보 변환, 찜 저장, 도서 행 |
 | [src/shared](src/shared) | HTTP 요청, 가격 표시, Button, ResultCount, 빈 화면과 오류 안내 |
-| [server](server) · [worker](worker) | 카카오 API 프록시와 Cloudflare Worker 진입점 |
+| [server](server) | 도서 검색 프록시, Vite 미들웨어, Cloudflare Worker 진입점 |
 | [e2e](e2e) | 브라우저에서 화면 배치와 키보드·터치 동작 확인 |
+
+### API 키 관리
+
+브라우저는 `/api/books`로 검색 조건만 보냅니다. [Vite 미들웨어](server/book-search-middleware.ts)와 [Cloudflare Worker](server/worker.ts)는 [같은 프록시](server/book-search-proxy.ts)를 사용합니다. 프록시는 카카오에 요청할 때만 인증 키를 추가합니다. 로컬에서는 `.env`에서, 운영 환경에서는 Worker의 Secret에서 키를 읽습니다.
 
 ### 검색 조건이 결과 목록에 반영되는 과정
 

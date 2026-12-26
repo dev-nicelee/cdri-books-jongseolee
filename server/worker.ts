@@ -1,7 +1,7 @@
 import {
   handleBookSearchRequest,
   isBookSearchProxyPath,
-} from '../server/book-search-proxy.ts'
+} from './book-search-proxy.ts'
 
 // KAKAO_REST_API_KEY는 wrangler secret으로만 읽고, 브라우저 번들에 넣지 않는다.
 export default {

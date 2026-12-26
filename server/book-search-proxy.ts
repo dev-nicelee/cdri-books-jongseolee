@@ -1,5 +1,5 @@
 export const KAKAO_BOOK_SEARCH_URL = 'https://dapi.kakao.com/v3/search/book'
-export const BOOK_SEARCH_PROXY_PATH = '/api/books'
+const BOOK_SEARCH_PROXY_PATH = '/api/books'
 export const ALLOWED_BOOK_SEARCH_PARAMS = [
   'query',
   'sort',
