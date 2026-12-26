@@ -25,7 +25,7 @@
   },
   "include": [
     "worker-configuration.d.ts",
-    "worker/index.ts",
+    "server/worker.ts",
     "server/book-search-proxy.ts"
   ]
 }
