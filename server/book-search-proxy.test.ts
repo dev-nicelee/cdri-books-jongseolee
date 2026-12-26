@@ -11,7 +11,8 @@ import {
 } from './book-search-proxy'
 
 describe('book search proxy', () => {
-  it('AC-PROXY-003: forwards only allowed search params', () => {
+  // AC-PROXY-003
+  it('허용한 검색 조건만 카카오에 전달한다', () => {
     const params = pickAllowedBookSearchParams(
       new URLSearchParams(
         'query=용기&page=2&size=10&target=person&sort=accuracy&foo=bar&apiKey=secret',
@@ -28,7 +29,8 @@ describe('book search proxy', () => {
     ).toBe('https://dapi.kakao.com/v3/search/book?query=%EC%B1%85')
   })
 
-  it('AC-PROXY-002: proxies a search request to Kakao with the server key', async () => {
+  // AC-PROXY-002
+  it('서버의 REST API 키로 카카오에 도서 검색을 요청한다', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       status: 200,
       headers: new Headers({ 'content-type': 'application/json' }),
@@ -57,7 +59,7 @@ describe('book search proxy', () => {
     expect(JSON.parse(result.body).meta.total_count).toBe(1)
   })
 
-  it('serves /api/books through the local middleware', async () => {
+  it('로컬 미들웨어가 /api/books 요청을 처리한다', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       status: 200,
       headers: new Headers({ 'content-type': 'application/json' }),
@@ -110,7 +112,8 @@ describe('book search proxy', () => {
     })
   })
 
-  it('AC-CF-002: Worker request handler reuses the same Kakao proxy', async () => {
+  // AC-CF-002
+  it('검색 요청에서 허용하지 않은 조건을 제외하고 카카오 응답을 반환한다', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       status: 200,
       headers: new Headers({ 'content-type': 'application/json' }),
@@ -137,7 +140,7 @@ describe('book search proxy', () => {
     )
   })
 
-  it('rejects non-GET /api/books requests', async () => {
+  it('GET 이외의 검색 요청은 405로 거절한다', async () => {
     const response = await handleBookSearchRequest(
       new Request('https://cdri-books.example/api/books?query=책', {
         method: 'POST',
