@@ -137,6 +137,22 @@ describe('keep accordion state across header menus', () => {
     ).toHaveAttribute('aria-expanded', 'true')
   })
 
+  it('AC-ACCR-002 같은 검색어를 다시 제출하면 주소가 그대로여도 검색 목록을 접는다', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(pageResponse(1, 1)))
+    const { router } = renderApp('/')
+    const input = screen.getByPlaceholderText('검색어를 입력하세요')
+    await user.type(input, '미움{Enter}')
+    const location = router.state.location
+    const toggle = () => screen.findByRole('button', { name: '미움받을 용기 상세보기' })
+    await user.click(await toggle())
+    expect(await toggle()).toHaveAttribute('aria-expanded', 'true')
+    await user.type(screen.getByLabelText('검색어'), '{Enter}')
+    await waitFor(() => expect(router.state.location.key).not.toBe(location.key))
+    expect(router.state.location.search).toBe(location.search)
+    expect(await toggle()).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it('AC-ACC-KEEP-004: a new search or the logo resets the search accordion', async () => {
     const user = userEvent.setup()
     vi.stubGlobal(

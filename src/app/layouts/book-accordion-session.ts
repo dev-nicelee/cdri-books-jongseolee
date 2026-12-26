@@ -1,61 +1,35 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useReducer } from 'react'
 import type { BookAccordion } from '@/widgets/book-list'
+import { accordionReducer, initialAccordionState } from './book-accordion-reducer'
 
 export type BookAccordionOutletContext = BookAccordion & {
   resetSearchExpandedBooks: () => void
 }
 
-function toggleId(prev: Set<string>, bookId: string) {
-  const next = new Set(prev)
-  if (next.has(bookId)) {
-    next.delete(bookId)
-  } else {
-    next.add(bookId)
-  }
-  return next
-}
-
-// 페이지가 메뉴 전환으로 언마운트돼도 같은 탭에서는 화면별 열림 목록을 유지한다.
+// 메뉴를 오가도 레이아웃이 마운트된 동안에는 두 목록의 펼침 상태를 유지한다.
 export function useBookAccordionSession(
   onSearch: boolean,
   search: string,
 ): BookAccordionOutletContext {
-  const [searchExpandedIds, setSearchExpandedIds] = useState(
-    () => new Set<string>(),
-  )
-  const [favoritesExpandedIds, setFavoritesExpandedIds] = useState(
-    () => new Set<string>(),
-  )
-  const [trackedSearch, setTrackedSearch] = useState(search)
+  const [state, dispatch] = useReducer(accordionReducer, search, initialAccordionState)
+  const list = onSearch ? 'search' : 'favorites'
 
-  const searchConditionChanged = onSearch && trackedSearch !== search
-  if (searchConditionChanged) {
-    setTrackedSearch(search)
-    setSearchExpandedIds(new Set())
+  // 뒤로가기 등으로 주소가 바뀌면 자식 목록을 그리기 전에 이전 펼침을 정리한다.
+  if (onSearch && state.searchKey !== search) {
+    dispatch({ type: 'SEARCH_CHANGED', searchKey: search })
   }
 
-  const expandedIds = onSearch
-    ? searchConditionChanged
-      ? new Set<string>()
-      : searchExpandedIds
-    : favoritesExpandedIds
-
   const toggleBookExpanded = useCallback(
-    (bookId: string) => {
-      if (onSearch) {
-        setSearchExpandedIds((prev) => toggleId(prev, bookId))
-      } else {
-        setFavoritesExpandedIds((prev) => toggleId(prev, bookId))
-      }
-    },
-    [onSearch],
+    (id: string) => dispatch({ type: 'TOGGLE', list, id }),
+    [list],
   )
-  const resetSearchExpandedBooks = useCallback(() => {
-    setSearchExpandedIds(new Set())
-  }, [])
+  const resetSearchExpandedBooks = useCallback(
+    () => dispatch({ type: 'RESET_SEARCH' }),
+    [],
+  )
 
   return {
-    isBookExpanded: (bookId) => expandedIds.has(bookId),
+    isBookExpanded: (id) => state[list].has(id),
     toggleBookExpanded,
     resetSearchExpandedBooks,
   }
