@@ -13,7 +13,7 @@ const raw = { width, height, channels: 3 }
 // Figma 3004:808, 744:156. 좌상단 그림자 여백은 두 원본 모두 (20, 16).
 // 화면에서 유사한 위치를 찾아 이동시키면 팝업 자체의 이동을 검출할 수 없다.
 async function compare(page, origin, state, output) {
-  const design = sharp(`docs/pr-screenshots/pr79/figma-${state}.png`)
+  const design = sharp(`e2e/fixtures/detail-search-popup/figma-${state}.png`)
   const reference = await design
     .extract({ left: 20, top: 16, width, height })
     .flatten({ background: 'white' })
