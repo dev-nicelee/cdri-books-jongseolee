@@ -24,3 +24,17 @@ it('AC-HRED-001/002 한 번의 렌더 전에 여러 작업이 이어져도 저�
   expect(readSearchHistory()).toEqual(result.current.items)
   expect(write).toHaveBeenCalledTimes(5)
 })
+
+it('저장에 실패해도 다음 변경에 화면의 최신 기록을 반영한다', () => {
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+    throw new DOMException('저장 실패', 'QuotaExceededError')
+  })
+  const { result } = renderHook(useSearchHistory)
+
+  act(() => result.current.record('봄'))
+  expect(result.current.items).toEqual(['봄'])
+  expect(readSearchHistory()).toEqual([])
+
+  act(() => result.current.record('여름'))
+  expect(readSearchHistory()).toEqual(['여름', '봄'])
+})

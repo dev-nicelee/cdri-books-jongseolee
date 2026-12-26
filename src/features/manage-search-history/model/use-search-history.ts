@@ -1,4 +1,4 @@
-import { useReducer, useRef } from 'react'
+import { useRef, useState } from 'react'
 import {
   readSearchHistory,
   searchHistoryReducer,
@@ -7,17 +7,15 @@ import {
 } from './history'
 
 export function useSearchHistory() {
-  const [items, dispatch] = useReducer(searchHistoryReducer, undefined, () =>
-    readSearchHistory(),
-  )
-  const pending = useRef(items)
+  const [items, setItems] = useState(() => readSearchHistory())
+  const latest = useRef(items)
 
-  // React가 여러 이벤트를 모아 렌더링해도 저장소에는 직전 이벤트까지 반영한다.
-  // 리듀서가 재실행될 수 있으므로 쓰기는 이벤트를 받은 시점에 한 번만 한다.
+  // 다음 렌더 전에 이어지는 입력도 직전 변경분을 기준으로 처리한다.
   const update = (event: HistoryEvent) => {
-    pending.current = searchHistoryReducer(pending.current, event)
-    dispatch(event)
-    writeSearchHistory(pending.current)
+    const next = searchHistoryReducer(latest.current, event)
+    latest.current = next
+    setItems(next)
+    writeSearchHistory(next)
   }
 
   return {
