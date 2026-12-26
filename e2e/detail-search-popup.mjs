@@ -80,7 +80,8 @@ async function checkBox(locator, origin, expected) {
   )
 }
 
-test('AC-POPPIXEL-001/002/003 상세검색 원본 좌표, 1배율 비교, 좁은 화면', async (t) => {
+// AC-POPPIXEL-001/002/003
+test('상세검색 원본 좌표, 1배율 비교, 좁은 화면', async (t) => {
   const page = await openPage(t, { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 })
   const button = (name) => page.getByRole('button', { name, exact: true })
   await button('상세검색').click()

@@ -13,7 +13,8 @@ function openMobileSearch(t) {
   )
 }
 
-test('AC-SHEETCSS-001/002 앱이 먼저 시작하고 CSS가 뒤늦게 적용돼도 모바일 시트를 연다', async (t) => {
+// AC-SHEETCSS-001/002
+test('앱이 먼저 시작하고 CSS가 뒤늦게 적용돼도 모바일 시트를 연다', async (t) => {
   // WebKit의 로드 순서를 Chromium에서도 재현할 수 있게 실제 빌드 CSS 적용만 늦춘다.
   let css
   const page = await openPage(t, {
@@ -37,7 +38,8 @@ test('AC-SHEETCSS-001/002 앱이 먼저 시작하고 CSS가 뒤늦게 적용돼�
   assert.equal(await dialog.getByRole('textbox').inputValue(), '한강')
 })
 
-test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면', async (t) => {
+// AC-MOBUI-001/002/003
+test('모바일 한 줄 검색, 검색 기록과 찜 화면', async (t) => {
   const page = await openMobileSearch(t)
   const search = page.getByPlaceholder('검색어를 입력하세요')
   const detail = button(page, '상세검색')
@@ -87,7 +89,8 @@ test('AC-MOBUI-001/002/003 모바일 한 줄 검색, 검색 기록과 찜 화면
   assert.equal(await fontSize(title), '18px')
 })
 
-test('AC-MOBSHEET-001/002 하단 시트만 조작하고 취소하면 조건과 포커스 복원', async (t) => {
+// AC-MOBSHEET-001/002
+test('하단 시트만 조작하고 취소하면 조건과 포커스 복원', async (t) => {
   const page = await openMobileSearch(t)
   await page.setViewportSize({ width: 390, height: 844 })
   const open = button(page, '상세검색')
@@ -122,7 +125,8 @@ test('AC-MOBSHEET-001/002 하단 시트만 조작하고 취소하면 조건과 �
   }
 })
 
-test('AC-MOBSHEET-002/003 조건과 입력 보존, 낮은 화면 제출, 데스크톱 전환', async (t) => {
+// AC-MOBSHEET-002/003
+test('조건과 입력 보존, 낮은 화면 제출, 데스크톱 전환', async (t) => {
   const page = await openMobileSearch(t)
   const resize = (width, height) => page.setViewportSize({ width, height })
   await resize(320, 640)
@@ -154,7 +158,8 @@ test('AC-MOBSHEET-002/003 조건과 입력 보존, 낮은 화면 제출, 데스�
   }
 })
 
-test('AC-MOBSHEET-004 손잡이 터치 이동, 취소와 닫기 경계', async (t) => {
+// AC-MOBSHEET-004
+test('손잡이 터치 이동, 취소와 닫기 경계', async (t) => {
   const page = await openMobileSearch(t)
   await page.setViewportSize({ width: 390, height: 844 })
   const open = button(page, '상세검색')
@@ -205,7 +210,8 @@ test('AC-MOBSHEET-004 손잡이 터치 이동, 취소와 닫기 경계', async (
   assert.equal(await page.evaluate(() => localStorage.getItem('cdri-books.search-history')), null)
 })
 
-test('AC-DFLOW-001/002/004 데스크톱에서 열어 둔 조건 메뉴가 모바일 왕복 후 다시 열리지 않는다', async (t) => {
+// AC-DFLOW-001/002/004
+test('데스크톱에서 열어 둔 조건 메뉴가 모바일 왕복 후 다시 열리지 않는다', async (t) => {
   const page = await openMobileSearch(t)
   const resize = width => page.setViewportSize({ width, height: 844 })
   await resize(1100)
