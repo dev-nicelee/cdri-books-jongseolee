@@ -28,7 +28,7 @@ describe('search history', () => {
     expect(screen.getByRole('button', { name: '무라카미 하루키' })).toBeInTheDocument()
   })
 
-  it('AC-HIST-003: removes only the clicked history item', async () => {
+  it('AC-HIST-003 AC-HRED-002: removes only the clicked history item', async () => {
     const user = userEvent.setup()
     localStorage.setItem(
       SEARCH_HISTORY_STORAGE_KEY,
@@ -39,6 +39,7 @@ describe('search history', () => {
     await user.click(screen.getByPlaceholderText('검색어를 입력하세요'))
     await user.click(screen.getByRole('button', { name: '노르웨이 숲 검색 기록 삭제' }))
 
+    expect(localStorage.getItem(SEARCH_HISTORY_STORAGE_KEY)).toBe(JSON.stringify(['무라카미 하루키']))
     expect(screen.queryByRole('button', { name: '노르웨이 숲' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: '무라카미 하루키' })).toBeInTheDocument()
   })
@@ -113,7 +114,7 @@ describe('search history', () => {
     expect(fetchMock).toHaveBeenCalled()
   })
 
-  it('AC-STORE-004: still searches when saving history throws QuotaExceededError', async () => {
+  it('AC-STORE-004 AC-HRED-003: still searches when saving history throws QuotaExceededError', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -136,5 +137,9 @@ describe('search history', () => {
 
     expect(router.state.location.search).toContain('query=')
     expect(fetchMock).toHaveBeenCalled()
+    await user.click(screen.getByLabelText('검색어'))
+    await user.click(screen.getByRole('button', { name: '노르웨이 숲 검색 기록 삭제' }))
+    expect(screen.queryByRole('list', { name: '검색 기록' })).not.toBeInTheDocument()
+    expect(localStorage.getItem(SEARCH_HISTORY_STORAGE_KEY)).toBeNull()
   })
 })

@@ -1,13 +1,9 @@
 import { useMachine } from '@xstate/react'
-import { useState } from 'react'
 import type { BookSearchTarget } from '@/entities/book'
 import { DetailSearchPopup } from '@/features/detail-search'
 import {
-  addSearchHistory,
-  readSearchHistory,
-  removeSearchHistory,
   SearchHistoryDropdown,
-  writeSearchHistory,
+  useSearchHistory,
 } from '@/features/manage-search-history'
 import {
   SearchForm,
@@ -27,23 +23,15 @@ export function BookSearchPanel({
   onSearch,
 }: BookSearchPanelProps) {
   const [flow, send] = useMachine(searchFlowMachine)
-  const [history, setHistory] = useState(() => readSearchHistory())
-
-  const updateHistory = (items: string[]) => {
-    setHistory(items)
-    writeSearchHistory(items)
-  }
+  const history = useSearchHistory()
 
   const submit = (query: string, target?: BookSearchTarget) => {
-    updateHistory(addSearchHistory(history, query))
+    history.record(query)
     send({ type: 'SEARCH' })
     onSearch(target ? toDetailSearch(query, target) : toFullSearch(query))
   }
 
   const closeHistory = () => send({ type: 'BLUR' })
-  const removeHistory = (query: string) => {
-    updateHistory(removeSearchHistory(history, query))
-  }
 
   const closePopup = () => {
     send({ type: 'CLOSE_POPUP' })
@@ -77,10 +65,10 @@ export function BookSearchPanel({
         historySlot={
           flow.matches('history') && (
             <SearchHistoryDropdown
-              items={history}
+              items={history.items}
               onSelect={submit}
               onEscape={closeHistory}
-              onRemove={removeHistory}
+              onRemove={history.remove}
             />
           )
         }
