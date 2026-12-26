@@ -5,7 +5,6 @@ type LoadMoreSentinelProps = {
   onLoadMore: () => void
 }
 
-// IntersectionObserver는 콜백 ref에서 붙이고, 반환한 정리 함수로 끊는다.
 export function LoadMoreSentinel({
   enabled,
   onLoadMore,

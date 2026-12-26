@@ -9,9 +9,6 @@ const chevron = tv({
 
 type DetailChevronProps = Required<VariantProps<typeof chevron>>
 
-// Figma 상세보기 Vector: 14×8 아래 방향 화살표. 펼치면 중심 기준 180deg.
-// Figma 접힌 Vector ink: 버튼 바깥 기준 x=84..97, y=22..29.
-// Figma 펼친 Vector: 같은 14×8을 중심에서 180deg 뒤집어 가로·세로가 밀리지 않게 한다.
 export function DetailChevron({ expanded }: DetailChevronProps) {
   return (
     <svg

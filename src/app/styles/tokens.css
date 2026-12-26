@@ -102,7 +102,7 @@
   }
 }
 
-/* 크기, 행간, 굵기를 함께 적용하고 모바일 재정의는 사용 위치에서 해석한다. */
+/* 모바일에서 재정의한 글꼴 변수를 사용 위치에서 읽도록 inline을 쓴다. */
 @theme inline {
   --font-sans: var(--font-family-sans);
   --spacing-content: var(--breakpoint-wide);
