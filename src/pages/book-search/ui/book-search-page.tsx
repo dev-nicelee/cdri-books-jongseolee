@@ -24,7 +24,8 @@ export function BookSearchPage() {
   const handleSearch = (next: SearchCondition) => {
     outlet.onSearchSubmitted()
     outlet.resetSearchExpandedBooks()
-    setParams(toSearchParams(next))
+    // 새 URL에서 이전 방문의 입력란이 다음 검색어를 받은 뒤 교체되지 않도록 한다.
+    setParams(toSearchParams(next), { flushSync: true })
   }
 
   return (
