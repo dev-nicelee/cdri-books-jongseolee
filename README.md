@@ -1,6 +1,6 @@
 # CDRI Books
 
-[도서 검색](https://cdri-books.cdri-books.workers.dev/) · [저자명으로 한강 검색](https://cdri-books.cdri-books.workers.dev/?query=한강&target=person) · [내가 찜한 책](https://cdri-books.cdri-books.workers.dev/favorites)
+[도서 검색](https://jongseolee.cdri-books.workers.dev/) · [저자명으로 한강 검색](https://jongseolee.cdri-books.workers.dev/?query=한강&target=person) · [내가 찜한 책](https://jongseolee.cdri-books.workers.dev/favorites)
 
 ## 프로젝트 개요
 
@@ -50,6 +50,7 @@ npm과 Node.js를 사용합니다. Node.js 22는 22.22.2 이상, 24는 24.15.0 �
 <summary>Cloudflare 배포와 직전 버전의 정적 파일 보관</summary>
 
 [Worker 설정](wrangler.jsonc)에서 배포 대상(`cdri-books`)과 정적 파일 경로(`dist`)를 확인합니다.
+제출용 주소의 `jongseolee` Worker는 서비스 바인딩으로 `cdri-books`에 요청을 전달합니다. 앱을 업데이트할 때는 `cdri-books`만 배포하면 됩니다.
 
 1. `npx wrangler login`으로 로그인합니다.
 2. 키를 처음 등록하거나 바꿀 때는 `npx wrangler secret put KAKAO_REST_API_KEY`를 실행합니다.
