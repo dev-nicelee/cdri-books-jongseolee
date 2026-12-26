@@ -54,6 +54,17 @@ Node.js와 npm이 필요합니다. Node.js 22를 사용한다면 22.22.2 이상,
 
 </details>
 
+<details>
+<summary>커밋 메시지 검사</summary>
+
+저장소를 복제한 뒤 `git config --local core.hooksPath .githooks`를 한 번 실행하면 커밋할 때 제목을 검사합니다.
+이미 다른 훅을 사용한다면 기존 설정을 덮어쓰지 않도록 먼저 `git config --get core.hooksPath`로 경로를 확인하세요.
+
+타입은 영문 소문자로, 설명은 한국어로 씁니다. 범위는 생략할 수 있습니다.
+예를 들어 `docs: 실행 방법 보완`과 `fix(search): 스크롤 위치 복원`은 모두 유효합니다.
+
+</details>
+
 ## 폴더 구조 및 주요 코드 설명
 
 FSD v2.1에 따라 페이지 구성과 공통 UI, 도서 데이터를 분리했습니다. `@/`는 `src/`를 가리킵니다.
