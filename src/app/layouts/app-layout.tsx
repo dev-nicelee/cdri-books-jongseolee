@@ -1,14 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useBookAccordionSession } from './book-accordion-session'
-import { SearchScrollRestorer } from './search-scroll-restorer'
-import {
-  beginSearchScrollRestore,
-  readScrollYToRemember,
-  readSearchSessionHref,
-  rememberSearchSession,
-  resetSearchSession,
-  scrollPageTo,
-} from './search-session'
+import { useSearchSession } from './search-session'
 
 const navLinkClass =
   'relative w-max text-body1 text-title max-tablet:before:absolute max-tablet:before:-inset-y-3 max-tablet:before:inset-x-0 after:absolute after:inset-x-0 after:-bottom-2 after:h-0.5 aria-[current=page]:after:bg-primary max-tablet:after:-bottom-1.5'
@@ -16,9 +8,9 @@ const navLinkClass =
 export function AppLayout() {
   const location = useLocation()
   const onSearch = location.pathname === '/'
-  const searchHref = onSearch
-    ? `${location.pathname}${location.search}`
-    : readSearchSessionHref()
+  const href = `${location.pathname}${location.search}`
+  const session = useSearchSession(href)
+  const searchHref = onSearch ? href : session.savedHref
   const accordion = useBookAccordionSession(onSearch, location.search)
 
   return (
@@ -35,9 +27,9 @@ export function AppLayout() {
             to="/"
             className="absolute top-1/2 left-[max(24px,min(8.33%,calc(50%-348px)))] -translate-y-1/2 text-title1 text-title max-tablet:static max-tablet:translate-none"
             onClick={() => {
-              resetSearchSession()
+              session.reset()
               accordion.resetSearchExpandedBooks()
-              scrollPageTo(0)
+              session.scrollToTop()
             }}
           >
             CERTICOS BOOKS
@@ -52,7 +44,7 @@ export function AppLayout() {
               className={navLinkClass}
               onClick={() => {
                 if (!onSearch) {
-                  beginSearchScrollRestore()
+                  session.returnToSearch()
                 }
               }}
             >
@@ -62,13 +54,8 @@ export function AppLayout() {
               to="/favorites"
               className={navLinkClass}
               onClick={() => {
-                if (onSearch) {
-                  rememberSearchSession(
-                    `${location.pathname}${location.search}`,
-                    readScrollYToRemember(),
-                  )
-                }
-                scrollPageTo(0)
+                if (onSearch) session.leaveSearch()
+                else session.scrollToTop()
               }}
             >
               내가 찜한 책
@@ -78,12 +65,16 @@ export function AppLayout() {
       </header>
       <main
         id="main-content"
+        onScroll={onSearch ? session.noteScroll : undefined}
         className="min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto has-[dialog:modal]:overflow-y-hidden px-0 pt-20 pb-12 scrollbar-gutter-stable max-wide:px-6 max-tablet:px-4 max-tablet:py-6"
         tabIndex={-1}
       >
-        {onSearch ? <SearchScrollRestorer /> : null}
         <div className="mx-auto box-border w-full max-w-content">
-          <Outlet context={accordion} />
+          <Outlet context={{
+            ...accordion,
+            onSearchContent: session.onSearchContent,
+            onSearchSubmitted: session.reset,
+          }} />
         </div>
       </main>
     </div>

@@ -9,18 +9,21 @@ import { BookSearchPanel } from '@/widgets/book-search-panel'
 import { useBookSearchResults } from '../model/use-book-search-results'
 import { SearchResults } from './search-results'
 
-type SearchAccordion = BookAccordion & {
+type SearchOutlet = BookAccordion & {
+  onSearchContent: (node: HTMLElement | null) => void
+  onSearchSubmitted: () => void
   resetSearchExpandedBooks: () => void
 }
 
 export function BookSearchPage() {
   const [params, setParams] = useSearchParams()
-  const accordion = useOutletContext<SearchAccordion>()
+  const outlet = useOutletContext<SearchOutlet>()
   const condition = readSearchCondition(params)
   const results = useBookSearchResults(condition)
 
   const handleSearch = (next: SearchCondition) => {
-    accordion.resetSearchExpandedBooks()
+    outlet.onSearchSubmitted()
+    outlet.resetSearchExpandedBooks()
     setParams(toSearchParams(next))
   }
 
@@ -28,12 +31,13 @@ export function BookSearchPage() {
     <section
       className="flex w-full flex-col gap-6"
       data-search-state={results.status}
+      ref={(node) => outlet.onSearchContent(node)}
     >
       <BookSearchPanel
         initialQuery={condition?.query ?? ''}
         onSearch={handleSearch}
       />
-      <SearchResults results={results} accordion={accordion} />
+      <SearchResults results={results} accordion={outlet} />
     </section>
   )
 }

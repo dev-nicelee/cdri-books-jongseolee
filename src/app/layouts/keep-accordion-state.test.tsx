@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FAVORITES_STORAGE_KEY } from '@/entities/book'
 import { renderApp } from '@/test/render-app'
 import { triggerLoadMore } from '@/test/setup'
-import { resetSearchSession } from './search-session'
 
 function createDocument(index: number) {
   return {
@@ -62,7 +61,6 @@ function favoriteSnapshot(index: number) {
 }
 
 afterEach(() => {
-  resetSearchSession()
   localStorage.clear()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()

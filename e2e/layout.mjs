@@ -442,3 +442,26 @@ test('AC-TWAUDIT-004 긴 제목과 저자명이 액션을 가리거나 제목을
     }
   }
 })
+
+test('AC-RESTORE-004 찜 화면에서 돌아오면 펼친 책과 실제 스크롤 위치가 복원된다', async (t) => {
+  const books = Array.from({ length: 10 }, (_, index) => ({
+    ...documents[0], title: '도서 ' + index, isbn: String(9780000000000 + index),
+  }))
+  const page = await openPage(t, { viewport: { width: 1280, height: 720 } }, p => mockBooks(p, books))
+  await search(page)
+  const toggle = button(page, '도서 3 상세보기')
+  await toggle.click()
+  const main = page.getByRole('main')
+  await main.evaluate(el => { el.scrollTop = 510 })
+  const before = await box(toggle)
+  assert.equal(await main.evaluate(el => el.scrollTop), 510)
+  await page.getByRole('link', { name: '내가 찜한 책' }).click()
+  await page.getByRole('heading', { name: '내가 찜한 책' }).waitFor()
+  assert.equal(await main.evaluate(el => el.scrollTop), 0)
+  await page.getByRole('link', { name: '도서 검색' }).click()
+  await toggle.waitFor()
+  await fontsReady(page)
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true')
+  assert.equal(await main.evaluate(el => el.scrollTop), 510)
+  assert.deepEqual(await box(toggle), before)
+})

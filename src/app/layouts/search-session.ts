@@ -1,101 +1,62 @@
-type SearchSession = {
-  href: string
-  scrollY: number
-}
+import { useActorRef, useSelector } from '@xstate/react'
+import { useRef, type UIEvent } from 'react'
+import { createSearchScrollMachine } from '@/features/restore-search-scroll'
 
-const INITIAL_SESSION: SearchSession = { href: '/', scrollY: 0 }
-
-let session: SearchSession = INITIAL_SESSION
-let pendingScrollY: number | null = null
-let lastScrollY = 0
-let lastScrollAt = 0
-let scrollBeforeJump = 0
-
-function toSearchHref(href: string) {
-  if (!href.startsWith('/') || href.startsWith('/favorites')) {
-    return '/'
-  }
-
-  return href
-}
-
-export function rememberSearchSession(href: string, scrollY: number) {
-  session = {
-    href: toSearchHref(href),
-    scrollY: Number.isFinite(scrollY) ? Math.max(0, scrollY) : 0,
-  }
-}
-
-export function readSearchSessionHref() {
-  return session.href
-}
-
-export function beginSearchScrollRestore() {
-  pendingScrollY = session.scrollY
-}
-
-export function peekPendingSearchScroll() {
-  return pendingScrollY
-}
-
-export function clearPendingSearchScroll() {
-  pendingScrollY = null
-}
-
-export function noteSearchScroll(scrollY: number) {
-  const now = performance.now()
-  if (scrollY < 2 && lastScrollY > 8 && now - lastScrollAt < 250) {
-    scrollBeforeJump = lastScrollY
-  } else if (scrollY > 0) {
-    scrollBeforeJump = scrollY
-  } else {
-    scrollBeforeJump = 0
-  }
-
-  lastScrollY = scrollY
-  lastScrollAt = now
-}
-
-export function getScrollContainer() {
+function getScrollContainer() {
   return document.getElementById('main-content')
 }
 
-export function readPageScrollY() {
-  const main = getScrollContainer()
-  if (main) {
-    return main.scrollTop
-  }
-
-  return window.scrollY
+function scrollPageTo(scrollY: number) {
+  const scroller = getScrollContainer() ?? window
+  scroller.scrollTo(0, scrollY)
 }
 
-export function readScrollYToRemember() {
-  const scrollY = readPageScrollY()
-  if (scrollY > 0) {
-    return scrollY
+const scrollMachine = createSearchScrollMachine(scrollPageTo)
+
+export function useSearchSession(href: string) {
+  const session = useActorRef(scrollMachine)
+  const savedHref = useSelector(session, (state) => state.context.href)
+  const recent = useRef({ y: 0, at: 0, beforeJump: 0 })
+
+  // 메뉴에 포커스가 옮겨가며 스크롤이 순간적으로 0이 될 때만 직전 좌표를 쓴다.
+  // 스크롤마다 머신을 갱신하거나 목록을 다시 렌더링하지 않는다.
+  function noteScroll(event: UIEvent<HTMLElement>) {
+    const prev = recent.current
+    const y = event.currentTarget.scrollTop
+    const at = performance.now()
+    const jumped = y < 2 && prev.y > 8 && at - prev.at < 250
+    recent.current = { y, at, beforeJump: jumped ? prev.y : y }
   }
 
-  if (scrollBeforeJump > 0 && performance.now() - lastScrollAt < 300) {
-    return scrollBeforeJump
+  function leaveSearch() {
+    const y = getScrollContainer()?.scrollTop ?? window.scrollY
+    const { at, beforeJump } = recent.current
+    const scrollY = y === 0 && performance.now() - at < 300 ? beforeJump : y
+    session.send({ type: 'SAVE', href, scrollY })
+    recent.current = { y: 0, at: 0, beforeJump: 0 }
+    scrollPageTo(0)
   }
 
-  return 0
-}
-
-export function resetSearchSession() {
-  session = INITIAL_SESSION
-  pendingScrollY = null
-  lastScrollY = 0
-  lastScrollAt = 0
-  scrollBeforeJump = 0
-}
-
-export function scrollPageTo(scrollY: number) {
-  const main = getScrollContainer()
-  if (main) {
-    main.scrollTo(0, scrollY)
-    return
+  function reset() {
+    session.send({ type: 'RESET' })
+    recent.current = { y: 0, at: 0, beforeJump: 0 }
   }
 
-  window.scrollTo(0, scrollY)
+  // React가 현재 검색 결과를 DOM에 반영한 시점에만 복원을 시도한다.
+  function onSearchContent(node: HTMLElement | null) {
+    if (!node || !session.getSnapshot().matches('waiting')) return
+    const state = node.dataset.searchState
+    const ready = state === 'idle' || state === 'empty' || state === 'error' || state === 'results'
+    session.send({ type: 'CONTENT', href, ready })
+  }
+
+  return {
+    savedHref,
+    noteScroll,
+    leaveSearch,
+    onSearchContent,
+    reset,
+    returnToSearch: () => session.send({ type: 'RETURN' }),
+    scrollToTop: () => scrollPageTo(0),
+  }
 }
