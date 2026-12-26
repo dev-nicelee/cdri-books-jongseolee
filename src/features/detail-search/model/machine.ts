@@ -18,7 +18,7 @@ type DetailContext = {
   activeIndex: number | null
 }
 
-// 검색 확정과 팝업 닫기는 상위 검색 패널이 담당한다. 여기서는 열린 동안의 전이만 다룬다.
+// 검색 확정과 팝업 닫기는 상위 검색 패널이 맡는다.
 export const detailSearchMachine = setup({
   types: { context: {} as DetailContext, events: {} as DetailEvent },
   actors: { watchViewport },

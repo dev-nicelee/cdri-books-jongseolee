@@ -306,7 +306,7 @@ test('AC-RENDER-001/002 AC-ROW-001~004 AC-HEART-001~005 표지 실패, 펼침, �
   await size(first.getByRole('link'), 115, 48)
   await first.getByRole('button', { name: / 상세보기$/ }).click()
   await size(first, 960, 344)
-  // AC-TVSTYLE-002/003. 찜에서도 할인과 일반 가격, 실패한 표지를 함께 검사한다.
+  // AC-TVSTYLE-002/003
   await coverAndHeart(first, true, false)
   await css(text(first, '16,000원'), { textDecorationLine: 'line-through', fontWeight: '350' })
   await first.getByRole('button', { name: / 상세보기$/ }).click()
@@ -355,7 +355,7 @@ test('검색 결과와 상세 행의 경계 너비에서 본문, 가격, 액션�
     }
   }
 })
-// AC-TWTOKEN-001~004. CSS 빌드 결과와 글꼴 확대 시 실제 글자 영역을 함께 확인한다.
+// AC-TWTOKEN-001~004
 test('본문과 컨트롤이 기본 및 확대 글꼴에서 같은 분기점을 사용한다', async t => {
   const page = await openPage(t, desktop, mockBooks)
   await search(page)
@@ -470,7 +470,7 @@ test('AC-SORDER-001~003 응답을 기다리지 않고 연속 검색해도 다음
   const words = ['봄', '여름', '가을', '겨울']
   const page = await openPage(t, desktop, async p => {
     await mockBooks(p, [documents[0]])
-    // 마지막 검색만 응답한다. 이전 요청은 검색 조건 변경 시 취소된다.
+    // 연속 제출을 재현하려고 앞선 요청에는 응답하지 않는다.
     await p.route('**/api/books?*', route => {
       const params = new URL(route.request().url()).searchParams
       if (params.get('query') === words.at(-1)) return route.fallback()

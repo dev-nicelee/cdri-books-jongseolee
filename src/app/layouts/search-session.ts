@@ -18,8 +18,7 @@ export function useSearchSession(href: string) {
   const savedHref = useSelector(session, (state) => state.context.href)
   const recent = useRef({ y: 0, at: 0, beforeJump: 0 })
 
-  // 메뉴에 포커스가 옮겨가며 스크롤이 순간적으로 0이 될 때만 직전 좌표를 쓴다.
-  // 스크롤마다 머신을 갱신하거나 목록을 다시 렌더링하지 않는다.
+  // 메뉴에 포커스가 옮겨갈 때 스크롤이 갑자기 0으로 돌아갈 수 있어 직전 좌표를 기억한다.
   function noteScroll(event: UIEvent<HTMLElement>) {
     const prev = recent.current
     const y = event.currentTarget.scrollTop
