@@ -1,70 +1,28 @@
-import { assign, setup } from 'xstate'
-
-export type SearchMode = 'none' | 'full' | 'detail'
-
-type SearchFlowContext = {
-  searchMode: SearchMode
-}
+import { setup } from 'xstate'
 
 type SearchFlowEvent =
   | { type: 'FOCUS' }
   | { type: 'BLUR' }
   | { type: 'OPEN_POPUP' }
   | { type: 'CLOSE_POPUP' }
-  | { type: 'DETAIL_SEARCH' }
-  | { type: 'FULL_SEARCH' }
+  | { type: 'SEARCH' }
 
+// 검색 조건은 URL에서 읽는다. 검색을 확정하면 입력 경로와 관계없이 열린 UI를 닫는다.
 export const searchFlowMachine = setup({
-  types: {
-    context: {} as SearchFlowContext,
-    events: {} as SearchFlowEvent,
-  },
+  types: { events: {} as SearchFlowEvent },
 }).createMachine({
   id: 'searchFlow',
   initial: 'idle',
-  context: {
-    searchMode: 'none',
-  },
+  on: { SEARCH: '.idle' },
   states: {
     idle: {
-      on: {
-        FOCUS: 'history',
-        OPEN_POPUP: 'popup',
-        FULL_SEARCH: {
-          actions: assign({ searchMode: 'full' }),
-        },
-        DETAIL_SEARCH: {
-          actions: assign({ searchMode: 'detail' }),
-        },
-      },
+      on: { FOCUS: 'history', OPEN_POPUP: 'popup' },
     },
     history: {
-      on: {
-        BLUR: 'idle',
-        OPEN_POPUP: 'popup',
-        FULL_SEARCH: {
-          target: 'idle',
-          actions: assign({ searchMode: 'full' }),
-        },
-        DETAIL_SEARCH: {
-          target: 'idle',
-          actions: assign({ searchMode: 'detail' }),
-        },
-      },
+      on: { BLUR: 'idle', OPEN_POPUP: 'popup' },
     },
     popup: {
-      on: {
-        CLOSE_POPUP: 'idle',
-        DETAIL_SEARCH: {
-          target: 'idle',
-          actions: assign({ searchMode: 'detail' }),
-        },
-        FULL_SEARCH: {
-          target: 'idle',
-          actions: assign({ searchMode: 'full' }),
-        },
-        FOCUS: 'history',
-      },
+      on: { CLOSE_POPUP: 'idle', FOCUS: 'history' },
     },
   },
 })

@@ -36,7 +36,7 @@ export function BookSearchPanel({
 
   const submit = (query: string, target?: BookSearchTarget) => {
     updateHistory(addSearchHistory(history, query))
-    send({ type: target ? 'DETAIL_SEARCH' : 'FULL_SEARCH' })
+    send({ type: 'SEARCH' })
     onSearch(target ? toDetailSearch(query, target) : toFullSearch(query))
   }
 
