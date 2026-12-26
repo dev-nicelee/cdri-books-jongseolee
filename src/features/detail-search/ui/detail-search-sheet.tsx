@@ -9,6 +9,8 @@ type DetailSearchSheetProps = {
   onQueryChange: (query: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onClose: () => void
+  onDragStart: () => void
+  onDragEnd: (distance: number | null) => boolean
 }
 
 function showSheet(dialog: HTMLDialogElement) {
@@ -33,9 +35,11 @@ function showSheet(dialog: HTMLDialogElement) {
   }
 }
 
-const DISMISS_DISTANCE = 64
-
-function SheetHandle({ onClose }: Pick<DetailSearchSheetProps, 'onClose'>) {
+function SheetHandle({
+  onClose,
+  onDragStart,
+  onDragEnd,
+}: Pick<DetailSearchSheetProps, 'onClose' | 'onDragStart' | 'onDragEnd'>) {
   const drag = useRef<{
     pointerId: number
     startX: number
@@ -53,7 +57,7 @@ function SheetHandle({ onClose }: Pick<DetailSearchSheetProps, 'onClose'>) {
   function finish(event: PointerEvent<HTMLDivElement>) {
     if (drag.current?.pointerId !== event.pointerId) return
     const { sheet } = drag.current
-    const dismiss = event.type === 'pointerup' && distance(event) >= DISMISS_DISTANCE
+    const dismiss = onDragEnd(event.type === 'pointerup' ? distance(event) : null)
     drag.current = null
     if (!dismiss) {
       sheet.style.transitionProperty = ''
@@ -80,11 +84,12 @@ function SheetHandle({ onClose }: Pick<DetailSearchSheetProps, 'onClose'>) {
       className="absolute top-0 left-1/2 flex h-11 w-24 -translate-x-1/2 cursor-grab touch-none justify-center pt-3 select-none active:cursor-grabbing"
       onPointerDown={(event) => {
         const sheet = event.currentTarget.closest('dialog')
-        if (!sheet || drag.current || !event.isPrimary || event.button !== 0) return
+        if (!sheet || sheet.inert || drag.current || !event.isPrimary || event.button !== 0) return
         event.preventDefault()
         event.currentTarget.setPointerCapture(event.pointerId)
         drag.current = { sheet, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY }
         sheet.style.transitionProperty = 'none'
+        onDragStart()
       }}
       onPointerMove={(event) => {
         if (drag.current?.pointerId !== event.pointerId) return
@@ -106,6 +111,8 @@ export function DetailSearchSheet({
   onQueryChange,
   onSubmit,
   onClose,
+  onDragStart,
+  onDragEnd,
 }: DetailSearchSheetProps) {
   return (
     <dialog
@@ -122,7 +129,7 @@ export function DetailSearchSheet({
       }}
     >
       <div className="relative mx-auto max-w-lg px-5 pt-5 pb-[calc(--spacing(6)+env(safe-area-inset-bottom))]">
-        <SheetHandle onClose={onClose} />
+        <SheetHandle onClose={onClose} onDragStart={onDragStart} onDragEnd={onDragEnd} />
         <div className="mb-3 flex items-center justify-between">
           <h2 id="detail-search-title" className="text-lg font-bold text-heading">
             상세 검색
