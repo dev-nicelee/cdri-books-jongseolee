@@ -464,6 +464,13 @@ test('AC-RESTORE-004 찜 화면에서 돌아오면 펼친 책과 실제 스크�
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true')
   assert.equal(await main.evaluate(el => el.scrollTop), 510)
   assert.deepEqual(await box(toggle), before)
+
+  await main.evaluate(el => { el.scrollTop = 0 })
+  await page.getByRole('link', { name: '내가 찜한 책' }).click()
+  await page.getByRole('heading', { name: '내가 찜한 책' }).waitFor()
+  await page.getByRole('link', { name: '도서 검색' }).click()
+  await toggle.waitFor()
+  assert.equal(await main.evaluate(el => el.scrollTop), 0)
 })
 
 test('AC-SORDER-001~003 응답을 기다리지 않고 연속 검색해도 다음 입력과 기록이 남는다', async (t) => {
