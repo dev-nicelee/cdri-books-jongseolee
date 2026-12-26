@@ -16,7 +16,8 @@
     "cf:types": "wrangler types",
     "preview:cf": "npm run build && wrangler dev --local",
     "deploy": "npm run build && wrangler deploy",
-    "test:browser": "vite build && node --test e2e/layout.mjs e2e/detail-search-popup.mjs e2e/mobile-search.mjs"
+    "test:browser": "vite build && node --test e2e/layout.mjs e2e/detail-search-popup.mjs e2e/mobile-search.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
@@ -29,6 +30,8 @@
     "xstate": "^5.33.5"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@feature-sliced/steiger-plugin": "0.8.2",
     "@fontsource-variable/noto-sans-kr": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
@@ -39,6 +42,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "oxlint": "^1.98.0",
     "playwright": "^1.64.1",
@@ -49,5 +53,10 @@
     "vite": "^8.4.5",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
   }
 }

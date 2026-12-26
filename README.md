@@ -54,6 +54,14 @@ Node.js와 npm이 필요합니다. Node.js 22를 사용한다면 22.22.2 이상,
 
 </details>
 
+<details>
+<summary>커밋 메시지 검사</summary>
+
+`npm ci`를 실행하면 Husky가 `commit-msg` 훅을 설정합니다.
+커밋할 때 Commitlint가 [Conventional Commits](https://www.conventionalcommits.org/ko/v1.0.0/) 형식에 맞는지 검사합니다.
+
+</details>
+
 ## 폴더 구조 및 주요 코드 설명
 
 FSD v2.1에 따라 페이지 구성과 공통 UI, 도서 데이터를 분리했습니다. `@/`는 `src/`를 가리킵니다.
