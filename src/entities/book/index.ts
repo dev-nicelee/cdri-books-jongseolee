@@ -15,7 +15,6 @@ export {
   BOOK_SEARCH_PAGE_SIZE,
   bookQueryKeys,
   bookSearchInfiniteQueryOptions,
-  bookSearchQueryOptions,
   getNextBookSearchPage,
 } from './model/queries'
 export type { BookSearchCondition } from './model/queries'

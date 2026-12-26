@@ -66,6 +66,7 @@ export function Button(props: ButtonProps) {
     loading = false,
     children,
     className,
+    ...elementProps
   } = props
 
   const isDisabled = disabled || loading
@@ -84,26 +85,8 @@ export function Button(props: ButtonProps) {
     </>
   )
 
-  if ('href' in props && props.href !== undefined) {
-    const {
-      href,
-      target,
-      rel,
-      onClick,
-      variant: _variant,
-      size: _size,
-      disabled: _disabled,
-      loading: _loading,
-      children: _children,
-      className: _className,
-      ...anchorProps
-    } = props
-    void _variant
-    void _size
-    void _disabled
-    void _loading
-    void _children
-    void _className
+  if (elementProps.href !== undefined) {
+    const { href, target, rel, onClick, ...anchorProps } = elementProps
     const safeRel = target === '_blank' ? 'noopener noreferrer' : rel
 
     const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -130,25 +113,7 @@ export function Button(props: ButtonProps) {
     )
   }
 
-  const {
-    type = 'button',
-    onClick,
-    variant: _variant,
-    size: _size,
-    disabled: _disabled,
-    loading: _loading,
-    children: _children,
-    className: _className,
-    href: _href,
-    ...buttonProps
-  } = props
-  void _variant
-  void _size
-  void _disabled
-  void _loading
-  void _children
-  void _className
-  void _href
+  const { type = 'button', ...buttonProps } = elementProps
 
   return (
     <button
@@ -157,7 +122,6 @@ export function Button(props: ButtonProps) {
       className={classes}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      onClick={onClick}
     >
       {content}
     </button>

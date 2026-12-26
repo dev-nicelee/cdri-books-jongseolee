@@ -1,11 +1,12 @@
 import { useRef, type FormEvent, type PointerEvent } from 'react'
+import type { BookSearchTarget } from '@/entities/book'
 import { Button } from '@/shared/ui'
-import { DETAIL_SEARCH_OPTIONS, type DetailSearchField } from '../model/target'
+import { DETAIL_SEARCH_OPTIONS } from '../model/target'
 
 type DetailSearchSheetProps = {
-  field: DetailSearchField
+  field: BookSearchTarget
   query: string
-  onFieldChange: (field: DetailSearchField) => void
+  onFieldChange: (field: BookSearchTarget) => void
   onQueryChange: (query: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onClose: () => void

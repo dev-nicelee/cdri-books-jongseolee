@@ -1,5 +1,6 @@
 import { assign, setup } from 'xstate'
-import { DETAIL_SEARCH_OPTIONS, type DetailSearchField } from './target'
+import type { BookSearchTarget } from '@/entities/book'
+import { DETAIL_SEARCH_OPTIONS } from './target'
 import { isMobile, watchViewport } from './viewport'
 
 type DetailEvent =
@@ -8,13 +9,13 @@ type DetailEvent =
   | { type: 'OPEN_MENU' }
   | { type: 'CLOSE_MENU' }
   | { type: 'MOVE'; step: 1 | -1 }
-  | { type: 'CHOOSE'; field: DetailSearchField }
+  | { type: 'CHOOSE'; field: BookSearchTarget }
   | { type: 'DRAG_START' }
   | { type: 'DRAG_CANCEL' }
   | { type: 'DRAG_END'; distance: number }
 
 type DetailContext = {
-  field: DetailSearchField
+  field: BookSearchTarget
   activeIndex: number | null
 }
 

@@ -9,7 +9,6 @@ import { Button } from '@/shared/ui'
 import { detailSearchMachine } from '../model/machine'
 import { DetailSearchSheet } from './detail-search-sheet'
 import { DetailSearchFieldSelect } from './detail-search-field-select'
-import { toBookSearchTarget } from '../model/target'
 import type { BookSearchTarget } from '@/entities/book'
 
 type DetailSearchPopupProps = {
@@ -38,7 +37,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     if (!nextQuery) {
       return
     }
-    onSearch(nextQuery, toBookSearchTarget(field))
+    onSearch(nextQuery, field)
   }
 
   const handleDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
