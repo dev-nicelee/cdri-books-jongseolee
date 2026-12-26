@@ -1,11 +1,12 @@
+import { useMachine } from '@xstate/react'
 import {
   useRef,
   useState,
-  useSyncExternalStore,
   type FormEvent,
   type KeyboardEvent,
 } from 'react'
 import { Button } from '@/shared/ui'
+import { detailSearchMachine } from '../model/machine'
 import { DetailSearchSheet } from './detail-search-sheet'
 import {
   DETAIL_SEARCH_OPTIONS,
@@ -19,36 +20,6 @@ type DetailSearchPopupProps = {
   onSearch: (query: string, target: BookSearchTarget) => void
 }
 
-// WebKit에서는 CSS보다 모듈이 먼저 실행될 수 있어 토큰을 읽은 뒤에만 구독 대상을 저장한다.
-let mobile: MediaQueryList | undefined
-
-function mobileQuery() {
-  if (!mobile) {
-    const tablet = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-tablet').trim()
-    if (tablet) mobile = window.matchMedia?.(`(width < ${tablet})`)
-  }
-  return mobile
-}
-
-function subscribeToWidth(notify: () => void) {
-  const subscribe = () => {
-    mobileQuery()?.addEventListener('change', notify)
-    notify()
-  }
-  const query = mobileQuery()
-  if (query) query.addEventListener('change', notify)
-  else window.addEventListener('load', subscribe, { once: true })
-
-  return () => {
-    window.removeEventListener('load', subscribe)
-    mobile?.removeEventListener('change', notify)
-  }
-}
-
-function isMobile() {
-  return mobileQuery()?.matches ?? false
-}
-
 function getFocusable(dialog: HTMLElement) {
   return [
     ...dialog.querySelectorAll<HTMLElement>(
@@ -58,35 +29,33 @@ function getFocusable(dialog: HTMLElement) {
 }
 
 export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps) {
-  const showSheet = useSyncExternalStore(subscribeToWidth, isMobile)
-  const [field, setField] = useState<DetailSearchField>('title')
+  const [state, send, actor] = useMachine(detailSearchMachine)
+  const { field, activeIndex } = state.context
+  const menu = state.matches({ desktop: 'selectingField' })
   const [query, setQuery] = useState('')
-  const [menu, setMenu] = useState<{ activeIndex?: number } | null>(null)
   const selectRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const selectedLabel =
     DETAIL_SEARCH_OPTIONS.find((option) => option.value === field)?.label ?? '제목'
   const choices = DETAIL_SEARCH_OPTIONS.filter((option) => option.value !== field)
   const activeOption =
-    menu?.activeIndex === undefined ? undefined : choices[menu.activeIndex]
+    activeIndex === null ? undefined : choices[activeIndex]
 
   const closeMenu = () => {
-    setMenu(null)
+    send({ type: 'CLOSE_MENU' })
     selectRef.current?.focus()
   }
 
   const chooseField = (value: DetailSearchField) => {
-    setField(value)
-    closeMenu()
+    send({ type: 'CHOOSE', field: value })
+    selectRef.current?.focus()
   }
 
   const handleSelectKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       const step = event.key === 'ArrowDown' ? 1 : -1
-      const start = menu?.activeIndex ?? (step === 1 ? -1 : choices.length)
-      const activeIndex = Math.max(0, Math.min(start + step, choices.length - 1))
-      setMenu({ activeIndex })
+      send({ type: 'MOVE', step })
       return
     }
 
@@ -95,7 +64,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
       if (activeOption) {
         chooseField(activeOption.value)
       } else {
-        setMenu({ activeIndex: 0 })
+        send({ type: 'MOVE', step: 1 })
       }
     }
   }
@@ -150,12 +119,17 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
     }
   }
 
-  if (showSheet) {
+  if (state.matches('mobile')) {
     return (
       <DetailSearchSheet
         field={field}
         query={query}
-        onFieldChange={setField}
+        onFieldChange={(value) => send({ type: 'CHOOSE', field: value })}
+        onDragStart={() => send({ type: 'DRAG_START' })}
+        onDragEnd={(distance) => {
+          send(distance === null ? { type: 'DRAG_CANCEL' } : { type: 'DRAG_END', distance })
+          return actor.getSnapshot().matches({ mobile: 'closing' })
+        }}
         onQueryChange={setQuery}
         onSubmit={handleSubmit}
         onClose={onClose}
@@ -203,7 +177,7 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
               if (next instanceof Node && event.currentTarget.contains(next)) {
                 return
               }
-              setMenu(null)
+              send({ type: 'CLOSE_MENU' })
             }}
           >
             <button
@@ -212,13 +186,13 @@ export function DetailSearchPopup({ onClose, onSearch }: DetailSearchPopupProps)
               className="box-border flex h-control-md w-25 cursor-pointer items-center justify-between border-0 border-b border-divider bg-transparent pt-px pr-1 pb-0 pl-2 text-body2-bold leading-5 text-title focus-visible:rounded-4 focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2"
               role="combobox"
               aria-label="검색 조건"
-              aria-expanded={menu !== null}
+              aria-expanded={menu}
               aria-controls={menu ? 'detail-search-options' : undefined}
               aria-activedescendant={
                 activeOption ? `detail-option-${activeOption.value}` : undefined
               }
               aria-haspopup="listbox"
-              onClick={() => setMenu(menu ? null : {})}
+              onClick={() => send({ type: menu ? 'CLOSE_MENU' : 'OPEN_MENU' })}
               onKeyDown={handleSelectKeyDown}
             >
               <span className="relative top-px">{selectedLabel}</span>
