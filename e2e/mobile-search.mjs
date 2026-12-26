@@ -75,7 +75,7 @@ test('모바일 한 줄 검색, 검색 기록과 찜 화면', async (t) => {
   await page.setViewportSize({ width: 320, height: 640 })
   const query = '긴 검색어'.repeat(12)
   await search.fill(query)
-  await search.press('Enter')
+  await button(page, '검색').tap()
   await button(page, '상세검색').waitFor()
   await search.tap()
   const history = page.getByRole('list', { name: '검색 기록' })

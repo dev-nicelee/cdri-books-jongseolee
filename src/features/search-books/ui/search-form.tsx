@@ -111,12 +111,13 @@ export function SearchForm({
           <label className="sr-only" htmlFor="book-search-query">
             검색어
           </label>
-          <span
-            className="inline-flex size-7.5 flex-none text-title max-tablet:size-6 max-tablet:*:size-6"
-            aria-hidden="true"
+          <button
+            type="submit"
+            aria-label="검색"
+            className="-m-2 inline-flex flex-none cursor-pointer rounded-full p-2 text-title focus-visible:outline-2 focus-visible:outline-primary max-tablet:*:size-6"
           >
             {/* 검색 아이콘의 시각적 중심을 입력 글자에 맞춘다. */}
-            <svg viewBox="0 0 30 30" width="30" height="30">
+            <svg aria-hidden="true" viewBox="0 0 30 30" width="30" height="30">
               <circle
                 cx="13.9"
                 cy="14.9"
@@ -133,7 +134,7 @@ export function SearchForm({
                 strokeLinecap="round"
               />
             </svg>
-          </span>
+          </button>
           <input
             key={searchEntryKey}
             ref={inputRef}
